@@ -65,7 +65,8 @@ class PathOperatorsTest < Minitest::Test
 
   private def contours(*operators) = Fount.const_get(:Pen).new.tap { |pen| operators.each { |operator, operands| perform(operator, operands, pen) } }.contours
 
-  private def perform(operator, operands, pen) = Fount.const_get(:OperandStack).new.then do |stack|
+  private def perform(operator, operands, pen)
+    stack = Fount.const_get(:OperandStack).new
     operands.each { stack.push(it) }
     Fount.const_get(:PathOperators).new(stack, pen).perform(operator)
   end
