@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-27
+
 ### Removed
 
 - **Breaking:** `Fount::Font#path` no longer moves letters up or down by the cross-stream pairs of a `kern` table, so it shifts a letter only as the font file's `GPOS` table says.
@@ -118,7 +120,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Face#metrics` gives a face's measures in its design units.
 - `Fount::Malformed` is raised for a file that can't be read as a font.
 
-[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/motive-rb/Fount/releases/tag/v0.6.0
 [0.5.2]: https://github.com/motive-rb/Fount/releases/tag/v0.5.2
 [0.5.1]: https://github.com/motive-rb/Fount/releases/tag/v0.5.1
 [0.5.0]: https://github.com/motive-rb/Fount/releases/tag/v0.5.0
