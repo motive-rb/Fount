@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-27
+
 ### Added
 
 - `Fount::Font#path` gives the outline of a whole string at the font's size as a `Fount::Path`: its `commands` are moves, lines, cubic curves, and closes, with y going down. Each letter is where `letters` says it starts, shifted as the font file's pair kerning says, up and down by cross-stream pairs of a `kern` table too.
@@ -112,7 +114,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Face#metrics` gives a face's measures in its design units.
 - `Fount::Malformed` is raised for a file that can't be read as a font.
 
-[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/motive-rb/Fount/releases/tag/v0.5.2
 [0.5.1]: https://github.com/motive-rb/Fount/releases/tag/v0.5.1
 [0.5.0]: https://github.com/motive-rb/Fount/releases/tag/v0.5.0
 [0.4.2]: https://github.com/motive-rb/Fount/releases/tag/v0.4.2
