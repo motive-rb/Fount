@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-27
+
 ### Changed
 
 - **Breaking:** The last letter of `Fount::Font#letters` ends at `width` as closely as Floats add up, where 0.4.2 ends it there to the last bit of the Float in most fonts. Each letter starts where the one before it ended, so compare the end of the last letter with `width` within a small delta.
@@ -100,7 +102,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Face#metrics` gives a face's measures in its design units.
 - `Fount::Malformed` is raised for a file that can't be read as a font.
 
-[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.4.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/motive-rb/Fount/releases/tag/v0.5.0
 [0.4.2]: https://github.com/motive-rb/Fount/releases/tag/v0.4.2
 [0.4.1]: https://github.com/motive-rb/Fount/releases/tag/v0.4.1
 [0.4.0]: https://github.com/motive-rb/Fount/releases/tag/v0.4.0
