@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-27
+
 ### Added
 
 - `Fount::Font#letters` gives where each letter of a string starts and how far it moves the pen, kerning included, as a `Fount::Letter` for each character, with its `string`, `x`, and `advance`.
@@ -94,7 +96,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Face#metrics` gives a face's measures in its design units.
 - `Fount::Malformed` is raised for a file that can't be read as a font.
 
-[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/motive-rb/Fount/releases/tag/v0.4.2
 [0.4.1]: https://github.com/motive-rb/Fount/releases/tag/v0.4.1
 [0.4.0]: https://github.com/motive-rb/Fount/releases/tag/v0.4.0
 [0.3.0]: https://github.com/motive-rb/Fount/releases/tag/v0.3.0
