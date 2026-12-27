@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # Lines and curves moved by a Transform, which keeps their shape.
+  #
+  # Private to Fount: a caller can't name it.
+  class Relocation < Data
+    # What moves segments by +transform+.
+    def self.new: (Transform transform) -> instance
+
+    def initialize: (Transform transform) -> void
+
+    # What moves each point.
+    attr_reader transform: Transform
+
+    # Each of +segments+, moved.
+    def segments: (Array[Line | Curve] segments) -> Array[Line | Curve]
+
+    private def segment: (Line | Curve segment) -> (Line | Curve)
+
+    private def line: (Line line) -> Line
+
+    private def curve: (Curve curve) -> Curve
+
+    private def controls: (Curve curve) -> Array[Point]
+
+    private def point: (Point point) -> Point
+  end
+end

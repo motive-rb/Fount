@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The outline of a string, as Font#path gives it: moves, lines, cubic
+  # curves, and closes, in the unit of the font's size. It starts at 0 on the
+  # baseline, x goes right, and y goes down, as in a picture.
+  #
+  # Each command is an Array: <tt>[:move, x, y]</tt> starts a contour at a
+  # point, <tt>[:line, x, y]</tt> draws a straight line to one,
+  # <tt>[:cubic, x1, y1, x2, y2, x, y]</tt> a cubic Bézier curve to x, y with
+  # two control points, and <tt>[:close]</tt> a straight line back to the
+  # contour's start. Each contour starts with a move and ends with a close.
+  #
+  # Fill a path by the nonzero rule, all of it together.
+  class Path < Data
+    type command = [:move, Float, Float] | [:line, Float, Float] | [:cubic, Float, Float, Float, Float, Float, Float] | [:close]
+
+    # The path that +commands+ make.
+    def self.new: (Array[command] commands) -> instance
+                | (commands: Array[command]) -> instance
+
+    def initialize: (commands: Array[command]) -> void
+
+    # The path's commands, in order, in a frozen array.
+    attr_reader commands: Array[command]
+  end
+end

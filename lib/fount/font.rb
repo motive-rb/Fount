@@ -24,6 +24,10 @@ module Fount
 
     def letters(text) = compositor.run(text).letters(text.encode(Encoding::UTF_8).chars, measures.scale)
 
+    def path(text) = letterforms.path(placed(text), measures.scale)
+
     def outline(character) = letterforms.outline(character, measures.scale)
+
+    private def placed(text) = compositor.run(text).placed(measures.scale)
   end
 end

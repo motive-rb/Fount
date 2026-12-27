@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The commands of a Path, by where each goes in the path's coordinates.
+  #
+  # Private to Fount: a caller can't name it.
+  module Command
+    # The command that draws +segment+, a line or a cubic curve of the shape
+    # of a curve, from where the command before it ends.
+    def self.of: (Line | Curve segment) -> Path::command
+
+    private def self.curve: (Curve curve) -> Path::command
+
+    # The command that starts a contour at +to+.
+    def self.move: (Point to) -> Path::command
+
+    # The command that draws a straight line to +to+.
+    private def self.line: (Point to) -> Path::command
+
+    # The command that draws a cubic curve to +to+, with the control points
+    # +first+ and +second+.
+    private def self.cubic: (Point first, Point second, Point to) -> Path::command
+  end
+end

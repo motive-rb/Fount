@@ -5,25 +5,34 @@
 
 module Fount
   class ValueFormat < Data.define(:flags)
-    # The flags of a value record's horizontal and vertical placements,
-    # the fields before its horizontal advance in the record.
-    PLACEMENTS = 0x0003
+    # The flags of a value record's horizontal and vertical placements, and
+    # of its horizontal advance, which come in that order in the record.
+    X_PLACEMENT = 0x0001
+
+    Y_PLACEMENT = 0x0002
 
     ADVANCE = 0x0004
 
-    def size = 2 * flags.digits(2).count(1)
+    # A value format has 8 flags, each for a field of 2 bytes.
+    PAST_EVERY_FLAG = 0x0100
+
+    def size = offset(PAST_EVERY_FLAG)
 
     def moves? = flags.positive?
 
-    def record(bytes, at) = ValueRecord.new(advance(bytes, at))
+    def record(bytes, at) = read(bytes.from(at))
 
-    private def advance(bytes, at) = advances? ? bytes.int16_at(at + placements) : 0
+    private def read(record) = ValueRecord.new(placement(record), field(record, ADVANCE))
 
-    private def advances? = (flags & ADVANCE).positive?
+    private def placement(record) = Displacement.new(field(record, X_PLACEMENT), field(record, Y_PLACEMENT))
 
-    private def placements = 2 * placed.digits(2).count(1)
+    private def field(record, flag) = holds?(flag) ? record.int16_at(offset(flag)) : 0
 
-    private def placed = flags & PLACEMENTS
+    private def holds?(flag) = (flags & flag).positive?
+
+    private def offset(flag) = 2 * before(flag).digits(2).count(1)
+
+    private def before(flag) = flags & (flag - 1)
   end
   private_constant :ValueFormat
 end

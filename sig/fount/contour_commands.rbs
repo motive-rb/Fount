@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The commands that draw one closed contour of a Path.
+  #
+  # Private to Fount: a caller can't name it.
+  class ContourCommands < Data
+    # The commands of the contour that +segments+ make, in the path's
+    # coordinates.
+    def self.new: (Array[Line | Curve] segments) -> instance
+
+    def initialize: (Array[Line | Curve] segments) -> void
+
+    # The contour's lines and curves.
+    attr_reader segments: Array[Line | Curve]
+
+    # A move to the contour's start, a command for each segment, and a
+    # close, which draws the last segment when that is a line.
+    def to_a: () -> Array[Path::command]
+
+    private def start: () -> Point
+
+    private def drawn: () -> Array[Line | Curve]
+
+    private def closed_by_line?: () -> bool
+
+    private def closing: () -> (Line | Curve)
+  end
+end

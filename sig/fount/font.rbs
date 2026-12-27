@@ -6,7 +6,8 @@ module Fount
   # unit of #size, which can be pixels, points, or any other.
   class Font < Data
     # The font whose measures at its size are +measures+, and whose
-    # widths +compositor+ sets, and whose outlines +letterforms+ gives.
+    # widths +compositor+ sets, and whose outlines and paths +letterforms+
+    # gives.
     private def self.new: (Measures measures, Compositor compositor, Letterforms letterforms) -> instance
 
     def initialize: (Measures measures, Compositor compositor, Letterforms letterforms) -> void
@@ -65,6 +66,27 @@ module Fount
     #   font.letters("AVA").map(&:x)
     def letters: (String text) -> Array[Letter]
 
+    # The outline of +text+, as one Path: each letter drawn where #letters
+    # says it starts, shifted as the font file's pair kerning says. A font
+    # file can shift where a letter is drawn, across or up, without moving
+    # the pen. A Mac draws the letters there too, for text that goes from
+    # left to right without letters it joins or marks it attaches.
+    #
+    # The path starts at 0 on the baseline of +text+, so a string's path is
+    # the same wherever you draw it. A character with nothing to draw, such as
+    # a space, adds no commands, and a character the face lacks has the
+    # outline of the face's missing glyph.
+    #
+    # The letters go from left to right in the order of the characters, so
+    # right-to-left text, such as Hebrew, comes out reversed. Fount doesn't
+    # attach a combining mark to its letter or join letters, such as "fi".
+    #
+    # Raises Unsupported and Malformed as #outline does, for the glyph of any
+    # character of +text+. An empty string has an empty path.
+    #
+    #   font.path("Cutter").commands
+    def path: (String text) -> Path
+
     # The outline of the glyph of +character+, at the font's size.
     # A character the face lacks has the outline of the face's missing
     # glyph, and a character that has nothing to draw, such as a space, has
@@ -86,5 +108,8 @@ module Fount
     # subroutine each time it's called. The glyph is read from the font's data
     # again at each call.
     def outline: (String character) -> Outline
+
+    # The glyphs of +text+, where a path draws them.
+    private def placed: (String text) -> Array[PlacedGlyph]
   end
 end

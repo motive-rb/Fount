@@ -7,11 +7,14 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class Run < Data
-    # The run of glyphs whose advances are +advances+ and whose kerning is
+    # The run of +glyphs+, whose advances are +advances+ and whose kerning is
     # +kerning+, one of each for each glyph.
-    def self.new: (Array[Integer] advances, Array[ValueRecord] kerning) -> instance
+    def self.new: (Array[Integer] glyphs, Array[Integer] advances, Array[ValueRecord] kerning) -> instance
 
-    def initialize: (Array[Integer] advances, Array[ValueRecord] kerning) -> void
+    def initialize: (Array[Integer] glyphs, Array[Integer] advances, Array[ValueRecord] kerning) -> void
+
+    # Each glyph's index in the face.
+    attr_reader glyphs: Array[Integer]
 
     # Each glyph's advance.
     attr_reader advances: Array[Integer]
@@ -26,6 +29,12 @@ module Fount
     # The run's letters at +scale+, each standing for one of +characters+,
     # one for each glyph.
     def letters: (Array[String] characters, Float scale) -> Array[Letter]
+
+    # Each glyph where it is drawn at +scale+: where the pen is before it,
+    # shifted as its kerning says.
+    def placed: (Float scale) -> Array[PlacedGlyph]
+
+    private def placed_glyph: (Integer index, Float pen, Float scale) -> PlacedGlyph
 
     # The pen's move for each glyph, set in turn from 0.
     private def moves: (Float scale) -> Array[PenMove]

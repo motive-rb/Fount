@@ -19,6 +19,14 @@ module Fount
     # long.
     def outline: (String character, Float scale) -> Outline
 
+    # The path of the glyphs +placed+, with each design unit +scale+ long.
+    def path: (Array[PlacedGlyph] placed, Float scale) -> Path
+
+    # The outline of each of +glyphs+, at +scale+.
+    private def commands: (Array[PlacedGlyph] placed, Hash[Integer, Outline] shapes) -> Array[Path::command]
+
+    private def shapes: (Array[Integer] glyphs, Float scale) -> Hash[Integer, Outline]
+
     private def glyph: (String character) -> Integer
 
     private def glyphs: (String text) -> Array[Integer]

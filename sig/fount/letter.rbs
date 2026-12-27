@@ -19,7 +19,8 @@ module Fount
 
     # Where the letter starts, from the start of the string, in the unit of
     # the font's size. A font's kerning can also shift where a letter is drawn
-    # without moving the pen, and +x+ leaves that shift out.
+    # without moving the pen, and +x+ leaves that shift out, which Font#path
+    # has.
     attr_reader x: Float
 
     # How far the letter moves the pen, kerning included, in the unit of the

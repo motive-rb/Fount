@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # One glyph of a string, and where a path draws it.
+  #
+  # Private to Fount: a caller can't name it.
+  class PlacedGlyph < Data
+    # What turns an outline over, since its y goes up and a path's goes down.
+    TURNED: Transform
+
+    # The glyph +glyph+, drawn +shift+ from the path's start: right and down.
+    def self.new: (Integer glyph, [Float, Float] shift) -> instance
+
+    def initialize: (Integer glyph, [Float, Float] shift) -> void
+
+    # The glyph's index in the face.
+    attr_reader glyph: Integer
+
+    # How far right of the path's start, and how far below its baseline, the
+    # glyph is drawn.
+    attr_reader shift: [Float, Float]
+
+    # The commands that draw the glyph, by its outline in +shapes+.
+    def commands: (Hash[Integer, Outline] shapes) -> Array[Path::command]
+
+    private def drawn: (Contour contour) -> Array[Path::command]
+
+    private def moved: (Array[Line | Curve] segments) -> Array[Line | Curve]
+
+  end
+end

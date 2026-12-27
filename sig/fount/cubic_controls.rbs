@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The control points of the cubic curve that has a curve's shape.
+  #
+  # Private to Fount: a caller can't name it.
+  module CubicControls
+    # The 2 control points of +curve+'s shape as a cubic curve: its own when
+    # it has 2, and those worked out from its 1 when it is quadratic.
+    def self.of: (Curve curve) -> [Point, Point]
+
+    private def self.raised: (Curve curve, Point control) -> [Point, Point]
+
+    private def self.toward: (Point point, Point control) -> Point
+
+    private def self.between: (Float from, Float to) -> Float
+  end
+end
