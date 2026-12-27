@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A letter written with a combining accent, such as an e followed by U+0301, measures and draws as the letter written as one character, such as é, where the face has a glyph for it. It was set as two characters, which in some faces, such as Hoefler Text and Menlo, made the text too wide, with the accent beside its letter. `Fount::Font#width`, `letters`, `path`, and `outline`, and `Fount::Face#outline`, all do this, and `letters` gives one `Fount::Letter` for such a letter, whose `string` is what you wrote.
+
 ## [0.6.0] - 2026-12-27
 
 ### Removed

@@ -21,7 +21,7 @@ module Fount
     # The table's bytes.
     attr_reader bytes: Bytes
 
-    # The glyph of each character of +text+, in any encoding, and 0, the
+    # The glyph of each letter that #cast gives for +text+, and 0, the
     # missing glyph, for each one the face lacks.
     def glyphs: (String text) -> Array[Integer]
 

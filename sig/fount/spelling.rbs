@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # One letter as a string spells it: a grapheme cluster of the string,
+  # without its format characters, each of which is a spelling by itself.
+  #
+  # Private to Fount: a caller can't name it.
+  class Spelling < Data
+    # The spellings of +text+, a UTF-8 string, in order.
+    def self.each: (String text) -> Array[Spelling]
+
+    # The spelling +string+.
+    def self.new: (String string) -> instance
+
+    def initialize: (String string) -> void
+
+    # The characters of the spelling.
+    attr_reader string: String
+
+    # The letters that a face whose character map is +map+ casts for the
+    # spelling: one, when the face has a glyph for the whole letter, or else
+    # one for each character.
+    def cast: (GroupMapping | SegmentMapping | Unmapped map) -> Array[CastLetter]
+
+    private def apart: (GroupMapping | SegmentMapping | Unmapped map) -> Array[CastLetter]
+
+    # The letter of the whole spelling, when the face has a glyph for it, or
+    # else one for each character.
+    private def together: (GroupMapping | SegmentMapping | Unmapped map) -> Array[CastLetter]
+
+    # The letter of the whole spelling, set by one character's glyph: none
+    # when no one character stands for it.
+    private def whole: (GroupMapping | SegmentMapping | Unmapped map) -> Array[CastLetter]
+
+    # The one character for the spelling, if there is one.
+    private def composed: () -> Array[String]
+
+    private def candidates: () -> Array[String?]
+  end
+end

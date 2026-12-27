@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The characters that Unicode's Normalization Form C writes in parts
+  # though each is one character, such as the Devanagari qa, U+0958.
+  #
+  # Private to Fount: a caller can't name it.
+  module CompositionExclusions
+    # Their code points.
+    CODES: Array[Integer]
+
+    # Each character, by the characters of its parts.
+    BY_PARTS: Hash[String, String]
+  end
+end

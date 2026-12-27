@@ -51,13 +51,22 @@ module Fount
     # How wide +text+ is: the sum of its characters' advances and the
     # kerning between each pair of them. A character the face lacks is as
     # wide as the face's missing glyph.
+    #
+    # Unicode can write a letter as one character, such as é, or as several,
+    # such as an e and a combining accent. Where the face has a glyph for the
+    # whole letter, #width, #letters, #path, and #outline use that glyph for
+    # either. Where it doesn't, they measure and draw the parts apart, one
+    # character at a time.
+    #
+    #   font.width("Jose\u0301") == font.width("Jos\u00E9")
     def width: (String text) -> Float
 
     # A Letter for each character of +text+, in order, spaces included, with
-    # where each starts when the string is set from 0. Kerning counts as it
-    # does in #width, whichever letter of a pair the font file records it
-    # for. An empty string has no letters. A character the face lacks has the
-    # advance of the face's missing glyph.
+    # where each starts when the string is set from 0. Characters that #width
+    # measures with the glyph of one whole letter have one Letter between
+    # them. Kerning counts as it does in #width, whichever letter of a pair
+    # the font file records it for. An empty string has no letters. A
+    # character the face lacks has the advance of the face's missing glyph.
     #
     # The first letter starts at 0, each letter after it starts where the one
     # before it ended, and the last ends at <tt>width(text)</tt>, as closely
@@ -80,7 +89,9 @@ module Fount
     #
     # The letters go from left to right in the order of the characters, so
     # right-to-left text, such as Hebrew, comes out reversed. Fount doesn't
-    # attach a combining mark to its letter or join letters, such as "fi".
+    # join letters, such as "fi", or attach a combining mark to its letter:
+    # an accent stands over its letter where the face has a glyph for the
+    # whole letter, as #width describes.
     #
     # Raises Unsupported and Malformed as #outline does, for the glyph of any
     # character of +text+. An empty string has an empty path.
@@ -92,15 +103,18 @@ module Fount
     # A character the face lacks has the outline of the face's missing
     # glyph, and a character that has nothing to draw, such as a space, has
     # an empty one. An accented letter that the font file composes of other
-    # glyphs comes assembled.
+    # glyphs comes assembled. +character+ can be a letter written as several
+    # characters, where the face has a glyph for the whole letter, as #width
+    # describes.
     #
     # The outline is where Core Text puts it, unhinted, and its curves are
     # the font file's, which are quadratic in TrueType outlines and cubic in
     # CFF and CFF2 ones. A variable font's outlines are those of its default
     # instance.
     #
-    # Raises ArgumentError for a string that isn't 1 character long, such as
-    # an e followed by a combining accent; Unsupported for a face without
+    # Raises ArgumentError for a string that isn't 1 character or 1 such
+    # letter, such as "AV", or an e and a combining accent in a face without
+    # a glyph for é; Unsupported for a face without
     # any of those outlines, such as one of bitmaps alone; and Malformed for
     # an outline that can't be followed, such as that of a glyph composed of
     # itself. A CFF or CFF2 outline can't be followed either when the glyph's

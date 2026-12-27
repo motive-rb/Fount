@@ -11,10 +11,13 @@ module Fount
 
     def initialize: (string: String, x: Float, advance: Float) -> void
 
-    # The characters the letter stands for, in UTF-8. Each letter stands for
-    # one character, but a later version of Fount can measure letters that a
-    # typeface joins, such as "fi" drawn as one shape, as one Letter. So
-    # count characters in the string, not letters.
+    # The characters the letter stands for, in UTF-8, as the text has them,
+    # so the strings of a string's letters add up to it. A letter stands for
+    # one character, or for the several that write a letter the face has a
+    # glyph for, such as an e and a combining accent. A later version of
+    # Fount can also measure letters that a typeface joins, such as "fi"
+    # drawn as one shape, as one Letter. So count characters in the string,
+    # not letters.
     attr_reader string: String
 
     # Where the letter starts, from the start of the string, in the unit of

@@ -5,9 +5,9 @@
 
 module Fount
   class Compositor < Data.define(:tables, :kerning)
-    def run(text) = cast(text).then { set(text, it, it.map(&:glyph)) }
+    def run(text) = cast(text).then { set(it, it.map(&:glyph), CastLetter.characters(it)) }
 
-    private def set(text, cast, glyphs) = Run.of(cast, advances.advances(glyphs), adjustments(text, glyphs))
+    private def set(cast, glyphs, text) = Run.of(cast, advances.advances(glyphs), adjustments(text, glyphs))
 
     private def adjustments(text, glyphs) =
       # Chrome sets each run of a script apart, so no pair kerns across two

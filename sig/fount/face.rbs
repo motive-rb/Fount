@@ -28,13 +28,18 @@ module Fount
     # an empty one. An accented letter that the font file composes of other
     # glyphs comes assembled.
     #
+    # Unicode can write a letter as one character, such as é, or as several,
+    # such as an e and a combining accent. Where the face has a glyph for the
+    # whole letter, +character+ can be written either way.
+    #
     # The outline is where Core Text puts it, unhinted, and its curves are
     # the font file's, which are quadratic in TrueType outlines and cubic in
     # CFF and CFF2 ones. A variable font's outlines are those of its default
     # instance.
     #
-    # Raises ArgumentError for a string that isn't 1 character long, such as
-    # an e followed by a combining accent; Unsupported for a face without
+    # Raises ArgumentError for a string that isn't 1 character or 1 such
+    # letter, such as "AV", or an e and a combining accent in a face without
+    # a glyph for é; Unsupported for a face without
     # any of those outlines, such as one of bitmaps alone; and Malformed for
     # an outline that can't be followed, such as that of a glyph composed of
     # itself. A CFF or CFF2 outline can't be followed either when the glyph's

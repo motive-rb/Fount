@@ -11,7 +11,7 @@ module Fount
 
     def glyphs(text) = cast(text).map(&:glyph)
 
-    def cast(text) = mapping.then { |map| text.encode(Encoding::UTF_8).each_char.map { CastLetter.of(it, map) } }
+    def cast(text) = mapping.then { |map| Spelling.each(text.encode(Encoding::UTF_8)).flat_map { it.cast(map) } }
 
     private def mapping = choice&.mapping || UNMAPPED
 
