@@ -8,7 +8,7 @@ Gem::Specification.new do |spec|
   spec.version = "0.4.1"
   spec.authors = ["setdef"]
   spec.summary = "Type measured from the typeface itself, in pure Ruby: a face's ascent, descent, cap height, and the width of a string, read from its font file"
-  spec.homepage = "https://github.com/setdef/Fount"
+  spec.homepage = "https://github.com/motive-rb/Fount"
   spec.license = "AGPL-3.0-or-later"
   spec.required_ruby_version = ">= 4.0"
   spec.files = Dir["lib/**/*.rb", "sig/**/*.rbs", "README.md", "CHANGELOG.md", "LICENSES/{AGPL-3.0-or-later,CC-BY-SA-4.0}.txt"]
