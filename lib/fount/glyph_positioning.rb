@@ -5,9 +5,6 @@
 
 module Fount
   class GlyphPositioning < Data.define(:bytes)
-    # The scripts whose features stand in, in turn, for those of a script
-    # the table lacks: the default script, its tag in lowercase, which
-    # some fonts use, and Latin, as HarfBuzz tries them.
     FALLBACKS = %w[DFLT dflt latn].freeze
 
     KERNING = "kern"

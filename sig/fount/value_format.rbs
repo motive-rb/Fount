@@ -7,7 +7,9 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class ValueFormat < Data
-    # The flag of a record's horizontal placement.
+    # The flag of a record's horizontal placement. The flags of the
+    # horizontal and vertical placements, and of the horizontal advance,
+    # come in that order in the record.
     X_PLACEMENT: Integer
 
     # The flag of a record's vertical placement.
@@ -16,7 +18,8 @@ module Fount
     # The flag of a record's horizontal advance.
     ADVANCE: Integer
 
-    # The bit above the 8 flags of a format.
+    # The bit above the 8 flags of a format, each of them for a field of
+    # 2 bytes.
     PAST_EVERY_FLAG: Integer
 
     # The format whose flags are +flags+.

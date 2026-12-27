@@ -10,7 +10,8 @@ module Fount
     # How long a record is.
     SIZE: Integer
 
-    # "en" in UTF-16BE, the tag of English.
+    # "en" in UTF-16BE, as the table has it: a tag of English starts so,
+    # alone or before a subtag.
     ENGLISH: String
 
     # "en-" in UTF-16BE, the start of a tag of English with more subtags.
@@ -27,9 +28,9 @@ module Fount
     # The table's strings.
     attr_reader storage: Bytes
 
-    # Whether the tag is of English: "en", alone or followed by a hyphen and
-    # subtags, in any case. False for a tag that runs past the end of the
-    # table.
+    # Whether the tag is of English: "en", alone or followed by a hyphen
+    # and subtags, in any case, since in BCP 47 the case of a tag has no
+    # meaning. False for a tag that runs past the end of the table.
     def english?: () -> bool
 
     private def start: () -> String

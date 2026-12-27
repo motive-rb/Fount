@@ -7,8 +7,9 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class GlyphPositioning < Data
-    # The scripts whose features stand in, in turn, for those of a script
-    # the table lacks.
+    # The scripts whose features stand in, in turn, for those of a
+    # script the table lacks: the default script, its tag in lowercase,
+    # which some fonts use, and Latin, as HarfBuzz tries them.
     FALLBACKS: Array[String]
 
     # The tag of the kerning feature.

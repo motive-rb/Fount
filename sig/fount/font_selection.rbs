@@ -7,7 +7,9 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class FontSelection < Data
-    # What reads a glyph's font dictionary in each form, by its number.
+    # What reads a glyph's font dictionary in each form, by the number
+    # that starts the selection: a font dictionary for each glyph, for
+    # each range of glyphs, or for each range in wider numbers.
     FORMS: Hash[Integer, ^(Bytes bytes, Integer glyph) -> Integer]
 
     # The selection that +bytes+ start with.

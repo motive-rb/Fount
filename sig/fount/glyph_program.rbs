@@ -10,7 +10,8 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class GlyphProgram < Data
-    # How many operands compose an accented letter at the end of a program.
+    # How many operands compose an accented letter of two others at the
+    # end of a program, as endchar may in programs from before OpenType.
     ACCENT: Integer
 
     # A program that hasn't run, which calls +subroutines+, puts its operands

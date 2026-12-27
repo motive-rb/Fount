@@ -5,7 +5,6 @@
 
 module Fount
   module FixedNumbers
-    # A number's last 16 bits are its fraction.
     ONE = 65_536
 
     WHOLE = NumberForms::SHARED.transform_values { |form| -> (first, cursor) { form.call(first, cursor) * ONE } }

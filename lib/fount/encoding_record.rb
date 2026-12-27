@@ -7,8 +7,6 @@ module Fount
   class EncodingRecord < Data.define(:table, :at)
     SIZE = 8
 
-    # Windows' encodings of Unicode, platform 3's: its basic multilingual
-    # plane, 1, and its full repertoire, 10.
     WINDOWS_UNICODE = [1, 10].freeze
 
     def self.all(table) = Array.new(table.uint16_at(2)) { new(table, 4 + (SIZE * it)) }

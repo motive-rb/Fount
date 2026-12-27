@@ -5,10 +5,8 @@
 
 module Fount
   class OS2Table < Data.define(:bytes)
-    # The bits of fsSelection that say a face is italic, or oblique.
     SLANTED = 0x0201
 
-    # The weight classes that the OpenType specification allows.
     WEIGHTS = (1..1000)
 
     def weight =
@@ -16,10 +14,8 @@ module Fount
       # about its weight.
       bytes.uint16_at(4).then { it if WEIGHTS.cover?(it) }
 
-    # The weight class of a regular face.
     REGULAR_WEIGHT = 400
 
-    # The width class of a face of normal width.
     NORMAL_WIDTH = 5
 
     def width = bytes.uint16_at(6)

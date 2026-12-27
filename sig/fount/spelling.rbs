@@ -8,6 +8,11 @@ module Fount
   # Private to Fount: a caller can't name it.
   class Spelling < Data
     # The spellings of +text+, a UTF-8 string, in order.
+    #
+    # A grapheme cluster takes in a format character beside its letter,
+    # such as a zero width non-joiner, which would keep NFC from giving
+    # one character for the letter, so format characters are split off
+    # first.
     def self.each: (String text) -> Array[Spelling]
 
     # The spelling +string+.

@@ -7,7 +7,6 @@ module Fount
   class Storage < Data.define(:stack, :numbers)
     OPERATORS = { 0x0C14 => :put, 0x0C15 => :get }.freeze
 
-    # The places a program may store its numbers in.
     PLACES = 0..31
 
     def self.of(stack) = new(stack, PLACES.map { 0 })

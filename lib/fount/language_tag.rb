@@ -7,13 +7,10 @@ module Fount
   class LanguageTag < Data.define(:record, :storage)
     SIZE = 4
 
-    # A tag of English starts so: "en", alone or before a subtag, in the
-    # table's UTF-16BE.
     ENGLISH = "en".encode(Encoding::UTF_16BE).b.freeze
 
     SUBTAGGED = "en-".encode(Encoding::UTF_16BE).b.freeze
 
-    # In BCP 47, the case of a tag has no meaning.
     def english? = [ENGLISH, SUBTAGGED].include?(start.downcase)
 
     private def start = whole? ? storage.slice(offset, start_length) : ""

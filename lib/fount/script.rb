@@ -5,8 +5,6 @@
 
 module Fount
   module Script
-    # The OpenType tags of the scripts whose characters the gem sets one
-    # glyph each, by the Unicode scripts they cover.
     TAGS = {
       "latn" => /\p{Latin}/,
       "grek" => /\p{Greek}/,
@@ -18,13 +16,8 @@ module Fount
       "hang" => /\p{Hangul}/,
     }.freeze
 
-    # Characters of no script of their own, such as spaces, digits, and
-    # punctuation, and combining marks, which take the script of the
-    # characters around them.
     COMMON = /[\p{Common}\p{Inherited}]/
 
-    # The tag of the default script, which OpenType gives text of a script
-    # it has no tag for, or of no script at all.
     DEFAULT = "DFLT"
 
     def self.each(text) = filled(forward(text.encode(Encoding::UTF_8).each_char.map { of(it) }))

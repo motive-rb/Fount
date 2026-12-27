@@ -12,13 +12,23 @@ module Fount
 
     @depth: Integer
 
-    # How deep subroutines may nest.
+    # How deep subroutines may nest, by Adobe Technical Note 5177.
     DEPTH: Integer
 
     # How many bytes long a charstring or a subroutine may be.
+    #
+    # Adobe Technical Note 5177 sets it, and the OpenType specification
+    # gives CFF2 charstrings the same length.
     LENGTH: Integer
 
-    # How many bytes one glyph may run in all.
+    # How many bytes one glyph may run in all. Neither the depth nor the
+    # length limits this: subroutines that each call the next many times
+    # can stand for more code than a computer could run in years, so
+    # each byte counts as often as it runs. The size of the font is no
+    # part of the limit, since a crafted file can be as large as its
+    # author likes. The time and memory that one outline can take grow
+    # with this total, so it is only twice LENGTH: enough for the
+    # longest charstring and as much again in subroutines.
     TOTAL: Integer
 
     # The limit for one glyph.

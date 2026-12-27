@@ -7,8 +7,8 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class FlagRun < Data
-    # The bit that says the next byte is how many more points have the
-    # flag.
+    # The bit of a flag that says the next byte is how many more points
+    # have the flag.
     REPEATED: Integer
 
     # The runs that +bytes+ start with, as many as give +count+ points, at

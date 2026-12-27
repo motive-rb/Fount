@@ -7,8 +7,6 @@ module Fount
   class OpenTypeKernSubtable < Data.define(:bytes)
     include KernSubtables
 
-    # Of the coverage's low byte, its flags: horizontal, minimum, and
-    # cross-stream. A subtable kerns lines when it is horizontal alone.
     FLAGS = 0x07
 
     HORIZONTAL = 0x01

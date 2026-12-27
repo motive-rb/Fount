@@ -5,12 +5,8 @@
 
 module Fount
   class Matrix < Data.define(:bytes, :cells)
-    # Which of the numbers in a component's record is each of the four of
-    # its transform, by the bit of its flags that says so: one number for
-    # both axes, one for each, or all four.
     CELLS = { 0x0080 => [0, 1, 2, 3], 0x0040 => [0, nil, nil, 1], 0x0008 => [0, nil, nil, 0] }.freeze
 
-    # A 2.14 fixed-point number counts in 16384ths.
     ONE = 16384.0
 
     def self.of(bits, bytes) = new(bytes, CELLS.filter_map { |bit, cells| cells if bits.anybits?(bit) }.first.to_a)

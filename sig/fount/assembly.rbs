@@ -7,7 +7,9 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class Assembly < Data
-    # How many composite glyphs a component's glyph can be inside.
+    # How many composite glyphs a component's glyph can be inside: as
+    # deep as Core Text follows them. The OpenType specification doesn't
+    # set a depth, and a glyph composed of itself has no end.
     DEEPEST: Integer
 
     # An assembly from +outlines+ that hasn't read a glyph.

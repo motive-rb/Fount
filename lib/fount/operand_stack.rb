@@ -5,12 +5,8 @@
 
 module Fount
   class OperandStack
-    # The most operands that version 2 of the compact font format lets a
-    # program have at once. Version 1 has a limit of 48.
     LIMIT = 513
 
-    # The numbers of 32 bits, the longest that a dictionary or a charstring
-    # has.
     NUMBERS = -0x80000000..0x7FFFFFFF
 
     def initialize = @operands = []

@@ -5,8 +5,6 @@
 
 module Fount
   class Subtable < Data.define(:bytes)
-    # The formats read, the one preferred first: format 12 maps Unicode's
-    # full repertoire, and format 4 its basic multilingual plane.
     FORMATS = { 12 => GroupMapping, 4 => SegmentMapping }.freeze
 
     def readable? = FORMATS.key?(format)

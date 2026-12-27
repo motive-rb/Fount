@@ -7,7 +7,6 @@ module Fount
   class StyleOrder < Data.define(:italic)
     include Narrowing
 
-    # The gem doesn't tell italic faces from oblique ones.
     STYLES = { normal: false, italic: true, oblique: true }.freeze
 
     def self.of(style) = new(STYLES.fetch(style))

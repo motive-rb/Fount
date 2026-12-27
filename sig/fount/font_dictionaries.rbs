@@ -9,7 +9,8 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class FontDictionaries < Data
-    # The operator that says where the font dictionaries are.
+    # The operator of a top dictionary that says where the font
+    # dictionaries are.
     FONTS: Integer
 
     # The operator that says where the FontSelection is.

@@ -8,7 +8,7 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class ObjectIndex < Data
-    # An index without objects.
+    # An index without objects: a count of 0.
     EMPTY: ObjectIndex
 
     # The index that +bytes+ start with, whose count takes up +count_width+

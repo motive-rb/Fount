@@ -5,16 +5,10 @@
 
 module Fount
   class PrivateDictionary < Data.define(:font, :owner)
-    # The operator that says, in the dictionary that has a private one, how
-    # long that is, and where it is.
     PRIVATE = 18
 
-    # The operator that says where the subroutines are, from the start of the
-    # dictionary.
     SUBROUTINES = 19
 
-    # The operator that says which of a variable font's lists of regions its
-    # glyphs change in.
     VARIATION = 22
 
     def subroutines = entries.key?(SUBROUTINES) ? index(entries.offset(SUBROUTINES)) : ObjectIndex::EMPTY

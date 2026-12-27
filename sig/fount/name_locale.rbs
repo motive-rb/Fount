@@ -9,21 +9,30 @@ module Fount
   # Private to Fount: a caller can't name it.
   class NameLocale < Data
     # The character sets the gem reads strings in, by platform and
-    # encoding.
+    # encoding. It reads every encoding of Unicode's platform, 0, and
+    # Windows' Unicode encodings, in UTF-16BE, and the Macintosh's
+    # Roman, in Mac Roman.
     CHARSETS: Hash[Integer, Hash[Integer, String]]
 
-    # The platforms and languages of English.
+    # The platforms and languages of English: Windows' American English,
+    # and the Macintosh's English.
     ENGLISH: Array[Array[Integer]]
 
     # The first language ID that stands for a language tag, the table's
-    # first.
+    # first. IDs from this one on stand for the table's tags, in their
+    # order.
     TAGGED: Integer
 
     # The encodings the gem reads of a platform it doesn't read: none.
     UNREAD: Hash[Integer, String]
 
-    # The rank of each platform's strings, by platform and whether they're
-    # in English, in another language, or in one the record doesn't give.
+    # The rank of each platform's strings, by platform and whether
+    # they're in English, in another language, or in one the record
+    # doesn't give. A string of Unicode's platform, 0, without a tag
+    # doesn't say what language it is in, so it comes after Windows'
+    # English and before any other platform or language. One tagged as
+    # English comes there too, and one tagged as another language comes
+    # with Windows' others.
     RANKS: Hash[Array[Integer | Symbol], Integer]
 
     # The locale that the record +bytes+ starts with, in a table whose

@@ -14,12 +14,10 @@ module Fount
       # is in macStyle alone.
       (bytes.uint16_at(44) & BOLD).positive? ? 700 : 400
 
-    # The bit of macStyle that says a face is bold.
     BOLD = 0x0001
 
     def long_offsets? = bytes.int16_at(50) == 1
 
-    # The bit of macStyle that says a face is italic.
     ITALIC = 0x0002
   end
   private_constant :Header

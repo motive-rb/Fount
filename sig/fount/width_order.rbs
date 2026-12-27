@@ -9,7 +9,9 @@ module Fount
   class WidthOrder < Data
     include Narrowing
 
-    # The width class each width asks for.
+    # The width class each width asks for. CSS's keywords for a width,
+    # narrowest first, stand for the width classes 1 to 9 of the OS/2
+    # table.
     WIDTHS: Hash[Symbol, Integer]
 
     # The order for +width+, one of WIDTHS. Raises KeyError for any other.

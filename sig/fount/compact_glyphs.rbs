@@ -29,7 +29,8 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class CompactGlyphs < Data
-    # The operator that says where the glyphs' charstrings are.
+    # The operator of a top dictionary that says where the glyphs'
+    # charstrings are.
     CHARSTRINGS: Integer
 
     # The glyphs of +font+, whose programs may have +operators+ besides those

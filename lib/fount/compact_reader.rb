@@ -5,7 +5,6 @@
 
 module Fount
   class CompactReader < Data.define(:cursor, :forms)
-    # The first byte of an operator of two bytes.
     ESCAPE = 12
 
     def each_operator(stack, &) = (step(cursor.byte, stack, &) while cursor.more?)

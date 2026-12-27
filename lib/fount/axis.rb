@@ -5,7 +5,6 @@
 
 module Fount
   class Axis < Data.define(:short, :same)
-    # A step in 1 byte is its size alone, and the flag gives its sign.
     FORWARD = PackedStep.new(1, "C", 1)
 
     BACK = PackedStep.new(1, "C", -1)

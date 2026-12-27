@@ -8,8 +8,9 @@ module Fount
   class AppleKernSubtable < Data
     include KernSubtables
 
-    # The flags of the coverage that say whether the subtable kerns lines:
-    # vertical, cross-stream, and variation.
+    # The flags in the coverage's high byte that say whether the
+    # subtable kerns lines: vertical, cross-stream, and variation. It
+    # kerns lines when it has none of them.
     FLAGS: Integer
 
     # Each subtable of the kerning table +table+.

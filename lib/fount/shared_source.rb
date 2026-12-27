@@ -5,11 +5,6 @@
 
 module Fount
   class SharedSource
-    # How many times a file's size its faces may read of it. The OpenType
-    # specification advises against tables that overlap, and in the fonts that
-    # macOS and Windows come with, all of the tables of all of a file's faces,
-    # each counted once, are no longer than the file. Twice that leaves room
-    # for a sound font that has some overlap.
     ROOM = 2
 
     def initialize(source)

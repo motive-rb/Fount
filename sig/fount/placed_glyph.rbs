@@ -6,7 +6,8 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class PlacedGlyph < Data
-    # What turns an outline over, since its y goes up and a path's goes down.
+    # What turns an outline over, since its y goes up from the baseline
+    # and a path's goes down.
     TURNED: Transform
 
     # The glyph of +sort+, where a path draws it when the pen is at +pen+, at

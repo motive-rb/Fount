@@ -8,8 +8,9 @@ module Fount
   class OpenTypeKernSubtable < Data
     include KernSubtables
 
-    # The flags of the coverage that say whether the subtable kerns lines:
-    # horizontal, minimum, and cross-stream.
+    # The flags in the coverage's low byte that say whether the subtable
+    # kerns lines: horizontal, minimum, and cross-stream. It kerns lines
+    # when it is horizontal alone.
     FLAGS: Integer
 
     # The flag of a subtable that kerns horizontal lines.

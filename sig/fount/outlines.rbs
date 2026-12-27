@@ -18,7 +18,13 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   module Outlines
-    # What reads the outlines in each table that may hold them, by its tag.
+    # What reads the outlines in each table that may hold them, by its
+    # tag, the one preferred first.
+    #
+    # Every outline is filled by the nonzero rule, CFF ones too, though
+    # the OpenType specification's page on CFF2 gives CFF the even-odd
+    # rule: by that rule, a glyph whose contours overlap has holes where
+    # they do. FreeType fills CFF outlines by the nonzero rule.
     SOURCES: Hash[String, ^(Tables tables) -> _Outlined]
 
     # The outlines of the face whose tables are +tables+: its TrueType

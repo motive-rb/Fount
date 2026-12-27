@@ -5,9 +5,6 @@
 
 module Fount
   class FontSelection < Data.define(:bytes)
-    # The forms of a selection, by the number that starts it: a font
-    # dictionary for each glyph, for each range of glyphs, or for each range in
-    # wider numbers.
     FORMS = {
       0 => -> (bytes, glyph) { UnsignedNumbers.new(bytes, 1)[glyph] },
       3 => -> (bytes, glyph) { FontRanges.new(bytes, 2, 1).font(glyph) },

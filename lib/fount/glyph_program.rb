@@ -5,8 +5,6 @@
 
 module Fount
   class GlyphProgram < Data.define(:subroutines, :limit, :stack, :hints, :performers)
-    # How many operands endchar has when it composes an accented letter of two
-    # others, as it may in programs from before OpenType.
     ACCENT = 4
 
     def self.of(subroutines, stack, performers) = new(subroutines, RunLimit.new, stack, StemHints.new, performers)

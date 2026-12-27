@@ -5,15 +5,10 @@
 
 module Fount
   class FaceNames
-    # Name IDs 16 and 17 are a face's typographic family and subfamily,
-    # and 1 and 2 its family and subfamily, which a face of a family of
-    # more than four styles names differently.
     FAMILY = [16, 1].freeze
 
     STYLE = [17, 2].freeze
 
-    # The subfamilies, name ID 2, of the four styles that the OpenType
-    # specification links into one family, in either of its words for them.
     BASIC_STYLES = ["regular", "italic", "oblique", "bold", "bold italic", "bold oblique"].freeze
 
     def initialize(table)

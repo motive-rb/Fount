@@ -7,13 +7,15 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class VariationStore < Data
-    # The operator that says where the store is.
+    # The operator of a top dictionary that says where the store is,
+    # after its length.
     STORE: Integer
 
     # How many bytes the store's length takes up, before the store.
     LENGTH_WIDTH: Integer
 
-    # The store of a font without variations, which has no lists.
+    # The store of a font without variations, which has no list of
+    # regions.
     NONE: VariationStore
 
     # The store of +font+, or NONE when it doesn't have one.

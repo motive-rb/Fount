@@ -10,7 +10,9 @@ module Fount
     # it is: vmoveto, rmoveto, and hmoveto.
     MOVES: Hash[Integer, ^(Array[Integer] operands) -> Displacement]
 
-    # How many operands of flex draw its two curves.
+    # How many operands of flex draw its two curves. The one after them
+    # says how flat the curves must be before a rasterizer may draw them
+    # as a line, and is no part of the outline.
     FLEX: Integer
 
     # What each other operator draws: rlineto, hlineto, vlineto, rrcurveto,

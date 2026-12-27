@@ -7,8 +7,6 @@ module Fount
   class WidthOrder < Data.define(:width)
     include Narrowing
 
-    # CSS's keywords for a width, narrowest first, stand for the width
-    # classes 1 to 9 of the OS/2 table.
     WIDTHS = %i[ultra_condensed extra_condensed condensed semi_condensed normal semi_expanded expanded extra_expanded ultra_expanded].each.with_index(1).to_h.freeze
 
     def self.of(width) = new(WIDTHS.fetch(width))

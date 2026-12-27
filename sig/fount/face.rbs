@@ -17,6 +17,9 @@ module Fount
     private attr_reader kerning: Kerning
 
     # The face at +size+, in any unit: the Font that measures it.
+    #
+    # A Font takes what only a face holds, so this is how to get one:
+    # Font.new is private.
     def at: (Float | Integer size) -> Font
 
     # The face's measures in its design units.
@@ -65,6 +68,9 @@ module Fount
     # tag, or with the number of a tag the font file doesn't have, is in
     # another language, and one for the Unicode platform then comes with
     # those for Windows in another language.
+    #
+    # The faces of a collection can share their names, so the string is
+    # a copy, which you may change.
     def family: () -> String
 
     # The face's style, such as "Demi Bold Italic": its typographic

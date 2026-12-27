@@ -5,11 +5,6 @@
 
 module Fount
   module Outlines
-    # What reads the outlines in each table that may hold them, the one
-    # preferred first. Every outline is filled by the nonzero rule, CFF ones
-    # too, though the OpenType specification's page on CFF2 gives CFF the
-    # even-odd rule: by that rule, a glyph whose contours overlap has holes
-    # where they do. FreeType fills CFF outlines by the nonzero rule.
     SOURCES = {
       "glyf" => -> (tables) { TrueTypeOutlines.new(tables) },
       "CFF2" => -> (tables) { CompactOutlines.new(CompactGlyphs.of(VariableCompactFont.new(tables["CFF2"]), Blending)) },

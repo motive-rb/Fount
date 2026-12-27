@@ -8,19 +8,22 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class StyleWords < Data
-    # The weight class of each word for one, with the parts of a compound
-    # joined.
+    # The weight class of each of the OpenType specification's words for
+    # one, with the parts of a compound joined. Regular is left out,
+    # since it leaves a face's weight as it is.
     WEIGHTS: Hash[String, Integer]
 
-    # A word for a weight class, the parts of a compound joined by a space,
-    # a hyphen, or nothing.
+    # A word for a weight class, the parts of a compound joined by a
+    # space, a hyphen, or nothing. A compound comes whole, so that Extra
+    # Bold is never Bold.
     WEIGHT: Regexp
 
     # A word for a slant.
     SLANT: Regexp
 
     # Where a word ends without a space: before a capital that follows a
-    # lowercase letter.
+    # lowercase letter, as in BoldOblique, which macOS's Mshtakan has
+    # for a style name.
     WORD_END: Regexp
 
     # What the words of the style names +styles+ give.

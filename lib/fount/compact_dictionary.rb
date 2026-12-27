@@ -5,8 +5,6 @@
 
 module Fount
   class CompactDictionary < Data.define(:entries)
-    # A real number is written in digits of 4 bits, up to one of 15. None of
-    # the entries that Fount reads has one, so its digits are skipped.
     REAL = -> (_, cursor) { 0.tap { nil until cursor.byte.digits(16).include?(15) } }
 
     FORMS = { **NumberForms::SHARED, 29 => -> (_, cursor) { cursor.long }, 30 => REAL }.freeze

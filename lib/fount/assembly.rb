@@ -5,9 +5,6 @@
 
 module Fount
   class Assembly < Data.define(:outlines, :assembled, :depth)
-    # How deep Core Text follows glyphs composed of composed glyphs. The
-    # OpenType specification doesn't set a depth, and a glyph composed of
-    # itself has no end.
     DEEPEST = 16
 
     def self.of(outlines) = new(outlines, {}, 0)

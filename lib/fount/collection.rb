@@ -5,8 +5,6 @@
 
 module Fount
   class Collection < Data.define(:source, :header)
-    # The tag a font collection starts with. A font file that holds one
-    # face starts with its table directory instead.
     TAG = "ttcf"
 
     def self.of(source) = new(source, source.read(0, 12))

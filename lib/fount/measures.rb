@@ -5,8 +5,6 @@
 
 module Fount
   class Measures < Data.define(:metrics, :size)
-    # Core Text rounds each measure of a line to a 65536th of an em, as a
-    # 16.16 fixed-point number, before it scales it to a size.
     FIXED = 65536.0
 
     def em = size.to_f

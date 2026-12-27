@@ -5,13 +5,10 @@
 
 module Fount
   class VariationStore < Data.define(:bytes)
-    # The operator of a top dictionary that says where the store is, after its
-    # length.
     STORE = 24
 
     LENGTH_WIDTH = 2
 
-    # The store of a font without variations, with no list of regions.
     NONE = new(Bytes.of("\0" * 8))
 
     def self.of(font) = font.dictionary.key?(STORE) ? new(stored(font)) : NONE

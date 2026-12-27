@@ -5,7 +5,6 @@
 
 module Fount
   class FontFolder < Data.define(:path)
-    # The extensions of TrueType and OpenType font files and collections.
     EXTENSIONS = %w[.ttf .otf .ttc .otc].freeze
 
     def files = names.map { ListedFile.new(File.join(path, it)) }

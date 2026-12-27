@@ -10,7 +10,7 @@ module Fount
     # The method for each operator: put and get.
     OPERATORS: Hash[Integer, Symbol]
 
-    # The places that a number may be stored in.
+    # The places that a program may store its numbers in.
     PLACES: Range[Integer]
 
     # Storage for the operands of +stack+, with 0 in every place.

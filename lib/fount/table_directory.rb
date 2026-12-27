@@ -5,8 +5,6 @@
 
 module Fount
   class TableDirectory < Data.define(:bytes)
-    # The sfnt versions of TrueType outlines, of CFF outlines, and Apple's
-    # two other names for TrueType outlines.
     VERSIONS = [0x00010000, 0x4F54544F, 0x74727565, 0x74797031].freeze
 
     def self.read(source, offset) = of(source, offset, face(source, offset).uint16_at(4))

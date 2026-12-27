@@ -7,7 +7,7 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   module FixedNumbers
-    # The number 1.
+    # The number 1. A number's last 16 bits are its fraction.
     ONE: Integer
 
     # The forms of number that a dictionary has too, by first byte.

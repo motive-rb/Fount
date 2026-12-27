@@ -7,7 +7,6 @@ module Fount
   class VariableCompactFont < Data.define(:bytes)
     VERSION = 2
 
-    # How many bytes the count of an index takes up.
     COUNT_WIDTH = 4
 
     def dictionary = CompactDictionary.read(bytes.slice(header_size, dictionary_size))

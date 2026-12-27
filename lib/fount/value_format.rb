@@ -5,15 +5,12 @@
 
 module Fount
   class ValueFormat < Data.define(:flags)
-    # The flags of a value record's horizontal and vertical placements, and
-    # of its horizontal advance, which come in that order in the record.
     X_PLACEMENT = 0x0001
 
     Y_PLACEMENT = 0x0002
 
     ADVANCE = 0x0004
 
-    # A value format has 8 flags, each for a field of 2 bytes.
     PAST_EVERY_FLAG = 0x0100
 
     def size = offset(PAST_EVERY_FLAG)

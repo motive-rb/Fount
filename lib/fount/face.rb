@@ -8,15 +8,12 @@ module Fount
     private_class_method :new, :[]
     private :tables, :kerning
 
-    # A Font takes what only a face holds, so its constructor is private.
     def at(size) = Font.__send__(:new, Measures.new(metrics, size), compositor, letterforms)
 
     def outline(character) = letterforms.outline(character, 1.0)
 
     def metrics = tables.metrics
 
-    # The faces of a collection can share their names, so a caller gets
-    # copies, which it may change.
     def family = names.family.dup
 
     def style = names.style.dup

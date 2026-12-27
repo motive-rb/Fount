@@ -7,7 +7,9 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class Subtable < Data
-    # The mapping of each format read, the one preferred first.
+    # The mapping of each format read, the one preferred first: format
+    # 12 maps Unicode's full repertoire, and format 4 its basic
+    # multilingual plane.
     FORMATS: Hash[Integer, singleton(GroupMapping) | singleton(SegmentMapping)]
 
     # The subtable whose bytes are +bytes+.

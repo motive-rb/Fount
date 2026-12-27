@@ -8,7 +8,8 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class Collection < Data
-    # The tag a font collection starts with.
+    # The tag a font collection starts with. A font file that holds one
+    # face starts with its table directory instead.
     TAG: String
 
     # The start of the font file +source+.

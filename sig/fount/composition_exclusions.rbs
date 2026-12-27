@@ -7,7 +7,9 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   module CompositionExclusions
-    # Their code points.
+    # Their code points: the characters that CompositionExclusions.txt
+    # of the Unicode Character Database keeps Normalization Form C from
+    # composing. Unicode's stability policy keeps the list as it is.
     CODES: Array[Integer]
 
     # Each character, by the characters of its parts.

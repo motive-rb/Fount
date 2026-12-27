@@ -5,9 +5,6 @@
 
 module Fount
   module CompositionExclusions
-    # The characters that CompositionExclusions.txt of the Unicode Character
-    # Database keeps Normalization Form C from composing. Unicode's stability
-    # policy keeps the list as it is.
     CODES = [
       0x0958..0x095F,
       0x09DC..0x09DD,
@@ -44,7 +41,6 @@ module Fount
       0x1D1BB..0x1D1C0,
     ].flat_map(&:to_a).freeze
 
-    # Each of them, by the characters of its parts.
     BY_PARTS = CODES.to_h { [it.chr(Encoding::UTF_8).unicode_normalize(:nfd), it.chr(Encoding::UTF_8)] }.freeze
   end
   private_constant :CompositionExclusions

@@ -7,8 +7,10 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class CodeRun < Data
-    # What the run does at each operator that says what runs next, or what
-    # to skip.
+    # What the run does at each operator that says what runs next, or
+    # what to skip. hstem, 1, vstem, 3, hstemhm, 18, and vstemhm, 23,
+    # declare stem hints. hintmask, 19, and cntrmask, 20, have a mask of
+    # them in the bytes after them.
     CONTROLS: Hash[Integer, Symbol]
 
     # The run of the code at +cursor+ as a piece of +program+.

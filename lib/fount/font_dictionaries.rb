@@ -5,8 +5,6 @@
 
 module Fount
   class FontDictionaries < Data.define(:font, :top)
-    # The operators of a top dictionary that say where its font dictionaries
-    # are, and which of them each glyph has.
     FONTS = 0x0C24
     SELECTION = 0x0C25
 

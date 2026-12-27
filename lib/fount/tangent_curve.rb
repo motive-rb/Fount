@@ -7,7 +7,6 @@ module Fount
   class TangentCurve < Data.define(:operands, :axes)
     include PathOperands
 
-    # How many operands it has.
     SIZE = 4
 
     def stroke(lead = 0, tail = 0) = [along(0, lead), Displacement.new(operand(1), operand(2)), along(-1, tail)]

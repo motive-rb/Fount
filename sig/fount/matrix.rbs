@@ -7,11 +7,12 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class Matrix < Data
-    # Which of a record's numbers is each of a transform's four, by the bit
-    # of its flags that says so, and nil for one that is 0.
+    # Which of a record's numbers is each of a transform's four, by the
+    # bit of its flags that says so, and nil for one that is 0: one
+    # number for both axes, one for each, or all four.
     CELLS: Hash[Integer, Array[Integer?]]
 
-    # 1, as a 2.14 fixed-point number counts it.
+    # 1, as a 2.14 fixed-point number counts it, in 16384ths.
     ONE: Float
 
     # The numbers that +bytes+ start with, as the flags +bits+ say.

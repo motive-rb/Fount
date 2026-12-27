@@ -7,7 +7,10 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class Composition
-    # The most points a glyph can be composed of.
+    # The most points a glyph can be composed of. A maximum profile
+    # table, 'maxp', counts the points of a face's largest composite
+    # glyph in 16 bits, so a sound font file can't compose a glyph of
+    # more.
     LIMIT: Integer
 
     @contours: Array[Array[Point]]

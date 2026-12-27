@@ -11,9 +11,6 @@ module Fount
       22 => -> (operands) { Moves.new(operands).across },
     }.freeze
 
-    # How many operands of flex are part of the outline. The one after them
-    # says how flat its curves must be before a rasterizer may draw them as a
-    # line.
     FLEX = 12
 
     STROKES = {

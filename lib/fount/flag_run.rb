@@ -5,8 +5,6 @@
 
 module Fount
   class FlagRun < Data.define(:bytes, :wanted)
-    # The bit of a flag that says how many more points have it is in the
-    # next byte.
     REPEATED = 0x08
 
     def self.all(bytes, count) = Enumerator.produce(new(bytes, count)) { it.last? ? raise(StopIteration) : it.following }.to_a

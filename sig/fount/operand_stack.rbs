@@ -9,10 +9,12 @@ module Fount
   class OperandStack
     @operands: Array[Integer]
 
-    # The most operands there may be at once.
+    # The most operands there may be at once, as version 2 of the
+    # compact font format allows. Version 1 has a limit of 48.
     LIMIT: Integer
 
-    # The operands there may be: numbers of 32 bits.
+    # The operands there may be: numbers of 32 bits, the longest that a
+    # dictionary or a charstring has.
     NUMBERS: Range[Integer]
 
     # An empty stack.

@@ -8,13 +8,16 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class PrivateDictionary < Data
-    # The operator that says how long a private dictionary is, and where.
+    # The operator that says, in the dictionary that has a private one,
+    # how long that is, and where it is.
     PRIVATE: Integer
 
-    # The operator that says where the subroutines are.
+    # The operator that says where the subroutines are, from the start
+    # of the dictionary.
     SUBROUTINES: Integer
 
-    # The operator that says which list of regions the glyphs change in.
+    # The operator that says which of a variable font's lists of regions
+    # the glyphs change in.
     VARIATION: Integer
 
     # The private dictionary that +owner+, a font dictionary of +font+ or its

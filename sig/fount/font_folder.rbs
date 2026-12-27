@@ -6,7 +6,8 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class FontFolder < Data
-    # The extensions of the files it holds that are fonts.
+    # The extensions of the files it holds that are fonts: TrueType and
+    # OpenType font files and collections.
     EXTENSIONS: Array[String]
 
     # The directory at +path+.

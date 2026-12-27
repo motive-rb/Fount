@@ -8,7 +8,8 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class Axis < Data
-    # A step right or up, in 1 byte.
+    # A step right or up, in 1 byte, which gives its size alone: the
+    # flag gives its sign.
     FORWARD: PackedStep
 
     # A step left or down, in 1 byte.

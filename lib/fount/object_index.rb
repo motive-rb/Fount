@@ -17,7 +17,6 @@ module Fount
 
     private def body = bytes.from(count_width)
 
-    # An index without objects: a count of 0.
     EMPTY = new(Bytes.of("\0\0"), 2)
   end
   private_constant :ObjectIndex

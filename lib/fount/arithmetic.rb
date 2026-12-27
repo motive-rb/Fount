@@ -7,8 +7,6 @@ module Fount
   class Arithmetic < Data.define(:stack)
     ONE = FixedNumbers::ONE
 
-    # A product of two numbers with 16 bits of fraction has 32, and a quotient
-    # or a square root loses 16, so each is put right by ONE.
     ON_ONE = {
       0x0C05 => -> (number) { number.zero? ? ONE : 0 },
       0x0C09 => -> (number) { [number, -number].max },

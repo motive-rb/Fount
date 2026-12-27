@@ -7,8 +7,6 @@ module Fount
   class AppleKernSubtable < Data.define(:bytes)
     include KernSubtables
 
-    # Of the coverage's high byte, its flags: vertical, cross-stream, and
-    # variation. A subtable kerns lines when it has none of them.
     FLAGS = 0xE0
 
     def self.all(table) = new(table.from(8)).and_following(table.uint32_at(4))

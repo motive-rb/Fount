@@ -7,14 +7,17 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   module Script
-    # The tags of the scripts the gem tells apart, by the characters of
-    # each.
+    # The OpenType tags of the scripts whose characters the gem sets one
+    # glyph each, by the Unicode scripts they cover.
     TAGS: Hash[String, Regexp]
 
-    # The characters of no script of their own.
+    # The characters of no script of their own, such as spaces, digits,
+    # and punctuation, and combining marks, which take the script of the
+    # characters around them.
     COMMON: Regexp
 
-    # The tag of the default script.
+    # The tag of the default script, which OpenType gives text of a
+    # script it has no tag for, or of no script at all.
     DEFAULT: String
 
     # The script of each character of +text+, in any encoding: its own,

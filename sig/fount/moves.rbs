@@ -16,7 +16,9 @@ module Fount
     # The operands, from the first to the last.
     attr_reader operands: Array[Integer]
 
-    # hmoveto: a move to the right.
+    # hmoveto: a move to the right. The first operator of a charstring
+    # may have the glyph's width before its operands, so a move counts
+    # its operands from the last.
     def across: () -> Displacement
 
     # vmoveto: a move upward.

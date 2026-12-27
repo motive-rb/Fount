@@ -17,6 +17,11 @@ module Fount
     @names: Hash[Bytes, FaceNames]
 
     # How many times the file's size the parts read of it may add up to.
+    # The OpenType specification advises against tables that overlap,
+    # and in the fonts that macOS and Windows come with, all of the
+    # tables of all of a file's faces, each counted once, are no longer
+    # than the file. Twice that leaves room for a sound font that has
+    # some overlap.
     ROOM: Integer
 
     # What the faces of the font file +source+ share.

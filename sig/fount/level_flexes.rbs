@@ -19,7 +19,9 @@ module Fount
     # The operands, from the first to the last.
     attr_reader operands: Array[Integer]
 
-    # hflex: a pair that is level at its start and its end too.
+    # hflex: a pair that is level at its start and its end too. Each
+    # operand that the operator leaves out is put in its place: the 0 of
+    # a level tangent, or what takes the curves back down.
     def level: () -> Array[stroke]
 
     # hflex1: a pair that may start and end at a tilt.

@@ -5,9 +5,6 @@
 
 module Fount
   class Composition
-    # A maximum profile table, 'maxp', counts the points of a face's
-    # largest composite glyph in 16 bits, so a sound font file can't
-    # compose a glyph of more.
     LIMIT = 65535
 
     attr_reader :contours

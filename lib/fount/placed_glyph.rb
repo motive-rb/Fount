@@ -5,7 +5,6 @@
 
 module Fount
   class PlacedGlyph < Data.define(:glyph, :shift)
-    # An outline's y goes up from the baseline, and a path's goes down.
     TURNED = Transform.of([[1.0, 0.0], [0.0, -1.0]])
 
     def self.of(sort, pen, scale) = new(sort.glyph, sort.kerning.shift(pen, scale))

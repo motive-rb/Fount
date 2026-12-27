@@ -7,8 +7,6 @@ module Fount
   class LevelFlexes < Data.define(:operands)
     include PathOperands
 
-    # Each operand that an operator leaves out is put in its place: the 0 of a
-    # level tangent, or what takes the curves back down.
     def level = with(operands: undoing_rise.insert(1, 0)).tilted
 
     def tilted = Strokes.new([*level_at_joint, back_down]).curves

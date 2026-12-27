@@ -5,8 +5,6 @@
 
 module Fount
   class CharacterMap < Data.define(:bytes)
-    # A face without a Unicode map maps every character to the missing
-    # glyph, 0.
     UNMAPPED = Unmapped.new(0)
 
     def glyphs(text) = cast(text).map(&:glyph)

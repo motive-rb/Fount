@@ -7,18 +7,36 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class GenericFamilies < Data
-    # The families on macOS of each generic family.
+    # The families on macOS of each generic family. Those from serif to
+    # math are the ones Chrome or Firefox uses by default. The ui
+    # families are the system font and that font's serif, monospaced,
+    # and rounded designs, which WebKit uses for them.
     MACOS: Hash[Symbol, Array[String]]
 
-    # The families on Windows of each generic family it has a usual choice
-    # for.
+    # The families on Windows of each generic family it has a usual
+    # choice for. Those from serif to math are the ones Chrome or
+    # Firefox uses by default. Segoe UI is the menu font Windows has by
+    # default. A person's choice of another is in the registry, which
+    # would be a second way of reading the system for one generic family
+    # on one platform.
     WINDOWS: Hash[Symbol, Array[String]]
 
     # The families of CSS's sans-serif on Linux and other systems.
     SANS_SERIF: Array[String]
 
-    # The families on Linux and other systems of each generic family they
-    # have a usual choice for.
+    # The families on Linux and other systems of each generic family
+    # they have a usual choice for.
+    #
+    # Fount doesn't read fontconfig's configuration, which chooses a
+    # family by matching patterns over many files: a reader of part of
+    # that language would often choose otherwise than fontconfig, in
+    # ways nobody could predict. These are common families that its
+    # stock configuration prefers, those for serif, sans-serif, and
+    # monospace in its order, with the Liberation families that stand in
+    # for Times New Roman, Arial, and Courier New, Z003, which stands in
+    # for ITC Zapf Chancery, and the interface fonts of GNOME and
+    # Ubuntu. The math families are instead some of those Firefox tries,
+    # in its order.
     OTHERS: Hash[Symbol, Array[String]]
 
     # The families of +platform+.

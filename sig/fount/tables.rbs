@@ -30,6 +30,9 @@ module Fount
     def names: () -> FaceNames
 
     # The face whose tables these are.
+    #
+    # A Face's constructor is private, since it takes the tables, which
+    # a caller can't name, so only the tables make one.
     def face: () -> Face
 
     # The face's measures in design units.

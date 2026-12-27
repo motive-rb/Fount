@@ -7,7 +7,9 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class CompactDictionary < Data
-    # A number in decimal digits, which reads as 0.
+    # A real number, written in digits of 4 bits, up to one of 15, which
+    # reads as 0. None of the entries that Fount reads has one, so its
+    # digits are skipped.
     REAL: number_form
 
     # The forms of a dictionary's numbers, by first byte.

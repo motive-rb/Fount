@@ -6,7 +6,9 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class Measures < Data
-    # One em, as a 16.16 fixed-point number counts it.
+    # One em, as a 16.16 fixed-point number counts it. Core Text rounds
+    # each measure of a line to a 65536th of an em before it scales it
+    # to a size.
     FIXED: Float
 
     # The measures of the face whose design-unit measures are +metrics+,

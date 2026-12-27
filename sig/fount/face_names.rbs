@@ -19,14 +19,19 @@ module Fount
     @strings: Hash[Array[Integer], Hash[Integer, Array[String]]]
 
     # The name IDs of a face's typographic family and family, in the
-    # order in which the gem reads them.
+    # order in which the gem reads them. Name IDs 16 and 17 are a face's
+    # typographic family and subfamily, and 1 and 2 its family and
+    # subfamily, which a face of a family of more than four styles names
+    # differently.
     FAMILY: Array[Integer]
 
     # The name IDs of a face's typographic subfamily and subfamily, in the
     # order in which the gem reads them.
     STYLE: Array[Integer]
 
-    # The name ID 2 strings of the four basic styles, in lowercase.
+    # The name ID 2 strings of the four basic styles, in lowercase:
+    # those that the OpenType specification links into one family, in
+    # either of its words for them.
     BASIC_STYLES: Array[String]
 
     # The names in the naming table +table+. The table's family names are read

@@ -5,8 +5,6 @@
 
 module Fount
   class CompactGlyphs < Data.define(:font, :top_dictionary, :operators)
-    # The operator of a top dictionary that says where the glyphs' charstrings
-    # are.
     CHARSTRINGS = 17
 
     def self.of(font, operators) = new(font, font.dictionary, operators)

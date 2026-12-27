@@ -5,7 +5,6 @@
 
 module Fount
   class LanguageSystem < Data.define(:bytes)
-    # What a language system without a required feature has in its place.
     NO_FEATURE = 0xFFFF
 
     def self.default(script) = script.uint16_at(0).zero? ? nil : new(script.table(0))

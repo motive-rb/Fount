@@ -19,8 +19,6 @@ module Fount
 
     def names = @source.names(self["name"])
 
-    # A Face and a Metrics take the tables a caller can't name, so their
-    # constructors are private, and only the tables make them.
     def face = Face.__send__(:new, self, Kerning.new(self))
 
     def metrics = Metrics.__send__(:new, self)

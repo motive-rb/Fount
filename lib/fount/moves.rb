@@ -7,8 +7,6 @@ module Fount
   class Moves < Data.define(:operands)
     include PathOperands
 
-    # The first operator of a charstring may have the glyph's width before its
-    # operands, so a move counts its operands from the last.
     def across = Displacement.across(operand(-1))
 
     def up = Displacement.up(operand(-1))

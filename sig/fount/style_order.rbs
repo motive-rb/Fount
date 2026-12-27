@@ -9,7 +9,8 @@ module Fount
   class StyleOrder < Data
     include Narrowing
 
-    # Whether each style asks for an italic face.
+    # Whether each style asks for an italic face. The gem doesn't tell
+    # italic faces from oblique ones.
     STYLES: Hash[Symbol, bool]
 
     # The order for +style+: :normal, :italic, or :oblique. Raises KeyError
