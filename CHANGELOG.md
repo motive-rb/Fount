@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Fount::Font#letters` gives where each letter of a string starts and how far it moves the pen, kerning included, as a `Fount::Letter` for each character, with its `string`, `x`, and `advance`.
+
 ## [0.4.1] - 2026-12-27
 
 ### Added

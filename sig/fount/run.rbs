@@ -23,6 +23,13 @@ module Fount
     # pen ends up after each glyph is set in turn from 0.
     def width: (Float scale) -> Float
 
+    # The run's letters at +scale+, each standing for one of +characters+,
+    # one for each glyph.
+    def letters: (Array[String] characters, Float scale) -> Array[Letter]
+
+    # The pen's move for each glyph, set in turn from 0.
+    private def moves: (Float scale) -> Array[PenMove]
+
     private def sorts: () -> Array[Sort]
   end
 end

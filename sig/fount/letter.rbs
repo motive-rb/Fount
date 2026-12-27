@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # One letter of a string set in a Font, as Font#letters gives it: the
+  # characters it stands for, where it starts, and how far it moves the pen.
+  class Letter < Data
+    # The letter of +string+ that starts at +x+ and moves the pen +advance+.
+    def self.new: (string: String, x: Float, advance: Float) -> instance
+                | (String string, Float x, Float advance) -> instance
+
+    def initialize: (string: String, x: Float, advance: Float) -> void
+
+    # The characters the letter stands for, in UTF-8. Each letter stands for
+    # one character, but a later version of Fount can measure letters that a
+    # typeface joins, such as "fi" drawn as one shape, as one Letter. So
+    # count characters in the string, not letters.
+    attr_reader string: String
+
+    # Where the letter starts, from the start of the string, in the unit of
+    # the font's size. A font's kerning can also shift where a letter is drawn
+    # without moving the pen, and +x+ leaves that shift out.
+    attr_reader x: Float
+
+    # How far the letter moves the pen, kerning included, in the unit of the
+    # font's size.
+    attr_reader advance: Float
+  end
+end

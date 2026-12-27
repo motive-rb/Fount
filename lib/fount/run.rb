@@ -10,6 +10,13 @@ module Fount
       # doesn't.
       sorts.reduce(0.0) { |pen, sort| sort.set(pen, scale) }
 
+    def letters(characters, scale) = moves(scale).each_with_index.map { |move, index| move.letter(characters.fetch(index)) }
+
+    private def moves(scale)
+      pen = 0.0
+      sorts.map { |sort| sort.move(pen, scale).tap { pen = it.to } }
+    end
+
     private def sorts = advances.each_with_index.map { |advance, index| Sort.new(advance, kerning.fetch(index)) }
   end
   private_constant :Run

@@ -22,6 +22,8 @@ module Fount
 
     def width(text) = compositor.run(text).width(measures.scale)
 
+    def letters(text) = compositor.run(text).letters(text.encode(Encoding::UTF_8).chars, measures.scale)
+
     def outline(character) = letterforms.outline(character, measures.scale)
   end
 end

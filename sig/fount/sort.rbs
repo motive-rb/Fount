@@ -23,5 +23,8 @@ module Fount
     # size of a design unit: moved by its advance scaled, and then by its
     # kerning scaled.
     def set: (Float pen, Float scale) -> Float
+
+    # The pen's move when the glyph is set at +pen+, at +scale+.
+    def move: (Float pen, Float scale) -> PenMove
   end
 end

@@ -10,6 +10,8 @@ module Fount
       # each scaled to the size, and moving it in that order keeps every bit
       # of where the pen ends up.
       pen + (advance * scale) + (kerning * scale)
+
+    def move(pen, scale) = PenMove.new(pen, set(pen, scale))
   end
   private_constant :Sort
 end

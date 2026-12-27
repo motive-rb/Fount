@@ -10,7 +10,7 @@ require "test_helper"
 class SurfaceTest < Minitest::Test
   include Casting
 
-  PUBLIC = %i[Contour Curve Face Font FontFile Library Line Malformed Metrics Outline Point Unsupported].freeze
+  PUBLIC = %i[Contour Curve Face Font FontFile Letter Library Line Malformed Metrics Outline Point Unsupported].freeze
 
   def test_a_caller_can_name_only_the_public_classes = assert_equal PUBLIC, Fount.constants.sort
 
