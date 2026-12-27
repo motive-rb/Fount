@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-27
+
 ### Added
 
 - `Fount::Library#face` takes one of CSS's generic families as a Symbol, such as `:system_ui` or `:monospace`, and gives a face of a family that stands for it on your system. A String is still a family's name.
@@ -88,7 +90,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Face#metrics` gives a face's measures in its design units.
 - `Fount::Malformed` is raised for a file that can't be read as a font.
 
-[Unreleased]: https://github.com/setdef/Fount/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/motive-rb/Fount/releases/tag/v0.4.1
 [0.4.0]: https://github.com/setdef/Fount/releases/tag/v0.4.0
 [0.3.0]: https://github.com/setdef/Fount/releases/tag/v0.3.0
 [0.2.0]: https://github.com/setdef/Fount/releases/tag/v0.2.0
