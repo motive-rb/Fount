@@ -64,6 +64,54 @@ url = "https://github.com/setdef/Alibi/releases/download/v0.5.3/alibi-x64-mingw-
 url_api = "https://api.github.com/repos/setdef/Alibi/releases/assets/835731992"
 provenance = "github-attestations"
 
+[[tools."github:setdef/Conveyance"]]
+version = "0.2.8"
+backend = "github:setdef/Conveyance"
+specifiers = ["0.2.8"]
+
+[tools."github:setdef/Conveyance".options]
+asset_pattern = "Conveyance-x86_64-linux.tar.gz"
+
+[tools."github:setdef/Conveyance"."platforms.linux-x64"]
+checksum = "sha256:50d9819caee567cd722c78c71812bcf559a0e59ed8f6f1fd0ad550a491012944"
+url = "https://github.com/setdef/Conveyance/releases/download/v0.2.8/Conveyance-x86_64-linux.tar.gz"
+url_api = "https://api.github.com/repos/setdef/Conveyance/releases/assets/952958294"
+provenance = "github-attestations"
+
+[[tools."github:setdef/Conveyance"]]
+version = "0.2.8"
+backend = "github:setdef/Conveyance"
+specifiers = ["0.2.8"]
+
+[tools."github:setdef/Conveyance".options]
+asset_pattern = "Conveyance-arm64-darwin.tar.gz"
+
+[tools."github:setdef/Conveyance"."platforms.macos-arm64"]
+checksum = "sha256:f9cd85ada2189b7217487b5facee7f40b2f8aef1f6c98421836e6df4eda70900"
+url = "https://github.com/setdef/Conveyance/releases/download/v0.2.8/Conveyance-arm64-darwin.tar.gz"
+url_api = "https://api.github.com/repos/setdef/Conveyance/releases/assets/952957638"
+provenance = "github-attestations"
+
+[[tools."github:setdef/Conveyance"]]
+version = "0.2.8"
+backend = "github:setdef/Conveyance"
+specifiers = ["0.2.8"]
+
+[tools."github:setdef/Conveyance".options]
+asset_pattern = "Conveyance-x64-mingw-ucrt.zip"
+
+[tools."github:setdef/Conveyance"."platforms.windows-arm64"]
+checksum = "sha256:8fd009d812aba3d5546208d42144dc602f5dfdf753569c6bb7d689faa0487629"
+url = "https://github.com/setdef/Conveyance/releases/download/v0.2.8/Conveyance-x64-mingw-ucrt.zip"
+url_api = "https://api.github.com/repos/setdef/Conveyance/releases/assets/952957877"
+provenance = "github-attestations"
+
+[tools."github:setdef/Conveyance"."platforms.windows-x64"]
+checksum = "sha256:8fd009d812aba3d5546208d42144dc602f5dfdf753569c6bb7d689faa0487629"
+url = "https://github.com/setdef/Conveyance/releases/download/v0.2.8/Conveyance-x64-mingw-ucrt.zip"
+url_api = "https://api.github.com/repos/setdef/Conveyance/releases/assets/952957877"
+provenance = "github-attestations"
+
 [[tools."github:setdef/CrossLint"]]
 version = "0.5.0"
 backend = "github:setdef/CrossLint"
