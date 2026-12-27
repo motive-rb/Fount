@@ -10,6 +10,8 @@ module Fount
 
     # How far up each of +glyphs+ is shifted: by the pairs before it.
     def shifts(glyphs)
+      # Core Text keeps a shift for every glyph after the pair, until a pair
+      # resets it.
       shift = 0
       [0, *glyphs.each_cons(2).map { shift = shifted(shift, it) }]
     end
