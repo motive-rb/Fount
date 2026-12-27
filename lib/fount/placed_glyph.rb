@@ -8,6 +8,8 @@ module Fount
     # An outline's y goes up from the baseline, and a path's goes down.
     TURNED = Transform.of([[1.0, 0.0], [0.0, -1.0]])
 
+    def self.of(sort, pen, scale) = new(sort.glyph, sort.kerning.shift(pen, scale))
+
     def commands(shapes) = shapes.fetch(glyph).contours.flat_map { drawn(it) }
 
     private def drawn(contour) = ContourCommands.new(moved(contour.segments)).to_a

@@ -23,7 +23,9 @@ module Fount
     # +text+ set in the face.
     def run: (String text) -> Run
 
-    private def glyphs: (String text) -> Array[Integer]
+    private def set: (String text, Array[CastLetter] cast, Array[Integer] glyphs) -> Run
+
+    private def cast: (String text) -> Array[CastLetter]
 
     private def adjustments: (String text, Array[Integer] glyphs) -> Array[ValueRecord]
 

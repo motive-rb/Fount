@@ -7,10 +7,13 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class PenMove < Data
-    # The move of the pen from +from+ to +to+.
-    def self.new: (Float from, Float to) -> instance
+    # The move of the pen from +from+ to +to+ as it sets +sort+.
+    def self.new: (Sort sort, Float from, Float to) -> instance
 
-    def initialize: (Float from, Float to) -> void
+    def initialize: (Sort sort, Float from, Float to) -> void
+
+    # The sort the move sets.
+    attr_reader sort: Sort
 
     # Where the pen is before the move.
     attr_reader from: Float
@@ -18,8 +21,11 @@ module Fount
     # Where the pen is after the move.
     attr_reader to: Float
 
-    # The letter of +string+ that moves the pen so: it starts at #from, and
-    # its advance is how far the pen goes from there to #to.
-    def letter: (String string) -> Letter
+    # The letter that moves the pen so: it starts at #from, and its advance
+    # is how far the pen goes from there to #to.
+    def letter: () -> Letter
+
+    # The sort's glyph where it is drawn at +scale+.
+    def placed: (Float scale) -> PlacedGlyph
   end
 end

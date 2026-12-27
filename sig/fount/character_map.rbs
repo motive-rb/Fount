@@ -25,6 +25,10 @@ module Fount
     # missing glyph, for each one the face lacks.
     def glyphs: (String text) -> Array[Integer]
 
+    # Each letter of +text+, in any encoding, as the face casts it: in UTF-8,
+    # with the glyph that sets it.
+    def cast: (String text) -> Array[CastLetter]
+
     private def mapping: () -> (GroupMapping | SegmentMapping | Unmapped)
 
     private def choice: () -> Subtable?

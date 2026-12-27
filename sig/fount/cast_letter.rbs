@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A letter as a face casts it: what of a string one glyph of the face sets,
+  # and that glyph.
+  #
+  # Private to Fount: a caller can't name it.
+  class CastLetter < Data
+    # The letter of +character+, set by the glyph that +map+ gives it.
+    def self.of: (String character, GroupMapping | SegmentMapping | Unmapped map) -> CastLetter
+
+    # The letter of +string+ that the glyph at index +glyph+ sets.
+    def self.new: (String string, Integer glyph) -> instance
+
+    def initialize: (String string, Integer glyph) -> void
+
+    # What of the text the glyph sets, in UTF-8.
+    attr_reader string: String
+
+    # The glyph's index in the face.
+    attr_reader glyph: Integer
+  end
+end

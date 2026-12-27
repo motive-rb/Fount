@@ -2,43 +2,34 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  # Glyphs set in a line, in design units: how far each moves the pen,
-  # its advance, and the kerning after it.
+  # A string set in a line: the sorts of its letters, in order.
   #
   # Private to Fount: a caller can't name it.
   class Run < Data
-    # The run of +glyphs+, whose advances are +advances+ and whose kerning is
-    # +kerning+, one of each for each glyph.
-    def self.new: (Array[Integer] glyphs, Array[Integer] advances, Array[ValueRecord] kerning) -> instance
+    # The run of the letters +cast+, whose advances are +advances+ and whose
+    # kerning is +kerning+, one of each for each letter.
+    def self.of: (Array[CastLetter] cast, Array[Integer] advances, Array[ValueRecord] kerning) -> Run
 
-    def initialize: (Array[Integer] glyphs, Array[Integer] advances, Array[ValueRecord] kerning) -> void
+    # The run of +sorts+.
+    def self.new: (Array[Sort] sorts) -> instance
 
-    # Each glyph's index in the face.
-    attr_reader glyphs: Array[Integer]
+    def initialize: (Array[Sort] sorts) -> void
 
-    # Each glyph's advance.
-    attr_reader advances: Array[Integer]
-
-    # What kerning adds to each glyph.
-    attr_reader kerning: Array[ValueRecord]
+    # A sort for each letter of the string.
+    attr_reader sorts: Array[Sort]
 
     # How wide the run is at +scale+, the size of a design unit: where the
-    # pen ends up after each glyph is set in turn from 0.
+    # pen ends up after each sort is set in turn from 0.
     def width: (Float scale) -> Float
 
-    # The run's letters at +scale+, each standing for one of +characters+,
-    # one for each glyph.
-    def letters: (Array[String] characters, Float scale) -> Array[Letter]
+    # The run's letters at +scale+, one for each sort.
+    def letters: (Float scale) -> Array[Letter]
 
     # Each glyph where it is drawn at +scale+: where the pen is before it,
     # shifted as its kerning says.
     def placed: (Float scale) -> Array[PlacedGlyph]
 
-    private def placed_glyph: (Integer index, Float pen, Float scale) -> PlacedGlyph
-
-    # The pen's move for each glyph, set in turn from 0.
+    # The pen's move for each sort, set in turn from 0.
     private def moves: (Float scale) -> Array[PenMove]
-
-    private def sorts: () -> Array[Sort]
   end
 end

@@ -5,7 +5,9 @@
 
 module Fount
   class Compositor < Data.define(:tables, :kerning)
-    def run(text) = glyphs(text).then { Run.new(it, advances.advances(it), adjustments(text, it)) }
+    def run(text) = cast(text).then { set(text, it, it.map(&:glyph)) }
+
+    private def set(text, cast, glyphs) = Run.of(cast, advances.advances(glyphs), adjustments(text, glyphs))
 
     private def adjustments(text, glyphs) =
       # Chrome sets each run of a script apart, so no pair kerns across two
@@ -14,7 +16,7 @@ module Fount
 
     private def kerned(script, glyphs) = kerning.for(script).adjustments(glyphs)
 
-    private def glyphs(text) = CharacterMap.new(tables["cmap"]).glyphs(text)
+    private def cast(text) = CharacterMap.new(tables["cmap"]).cast(text)
 
     private def advances = HorizontalMetrics.of(tables)
   end

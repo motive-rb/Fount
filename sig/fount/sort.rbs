@@ -8,10 +8,14 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class Sort < Data
-    # The glyph that moves the pen +advance+, with +kerning+ added to it.
-    def self.new: (Integer advance, ValueRecord kerning) -> instance
+    # The letter +cast+, whose glyph moves the pen +advance+, with +kerning+
+    # added to it.
+    def self.new: (CastLetter cast, Integer advance, ValueRecord kerning) -> instance
 
-    def initialize: (Integer advance, ValueRecord kerning) -> void
+    def initialize: (CastLetter cast, Integer advance, ValueRecord kerning) -> void
+
+    # The letter the sort sets, and its glyph.
+    attr_reader cast: CastLetter
 
     # How far the glyph moves the pen.
     attr_reader advance: Integer
@@ -26,6 +30,12 @@ module Fount
 
     # The pen's move when the glyph is set at +pen+, at +scale+.
     def move: (Float pen, Float scale) -> PenMove
+
+    # What of the text the sort sets.
+    def string: () -> String
+
+    # The index in the face of the glyph the sort sets.
+    def glyph: () -> Integer
 
     private def kerned: () -> Integer
   end

@@ -22,7 +22,7 @@ module Fount
 
     def width(text) = compositor.run(text).width(measures.scale)
 
-    def letters(text) = compositor.run(text).letters(text.encode(Encoding::UTF_8).chars, measures.scale)
+    def letters(text) = compositor.run(text).letters(measures.scale)
 
     def path(text) = letterforms.path(placed(text), measures.scale)
 

@@ -9,7 +9,9 @@ module Fount
     # glyph, 0.
     UNMAPPED = Unmapped.new(0)
 
-    def glyphs(text) = mapping.then { |map| text.encode(Encoding::UTF_8).codepoints.map { map.glyph(it) } }
+    def glyphs(text) = cast(text).map(&:glyph)
+
+    def cast(text) = mapping.then { |map| text.encode(Encoding::UTF_8).each_char.map { CastLetter.of(it, map) } }
 
     private def mapping = choice&.mapping || UNMAPPED
 
