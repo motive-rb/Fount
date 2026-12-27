@@ -24,9 +24,9 @@ module Fount
     attr_reader subtables: Array[_PairAdjustment]
 
     # +adjustments+, one for each of +glyphs+, with the lookup's added.
-    def apply: (Array[Integer] glyphs, Array[Integer] adjustments) -> Array[Integer]
+    def apply: (Array[Integer] glyphs, Array[ValueRecord] adjustments) -> Array[ValueRecord]
 
-    private def pass: (Array[Integer] glyphs, Array[Integer] adjusted) -> bool
+    private def pass: (Array[Integer] glyphs, Array[ValueRecord] adjusted) -> bool
 
     private def adjustment: (Array[Integer] pair) -> Adjustment
 

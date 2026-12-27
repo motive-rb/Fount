@@ -10,17 +10,17 @@ module Fount
     # The adjustment of a pair a subtable doesn't adjust.
     NONE: Adjustment
 
-    # The adjustment that adds +first+ to the first glyph's advance and
-    # +second+ to the second's, and sets the pair whole when +whole+.
-    def self.new: (Integer first, Integer second, bool whole) -> instance
+    # The adjustment that adds +first+ to the first glyph and +second+ to
+    # the second, and sets the pair whole when +whole+.
+    def self.new: (ValueRecord first, ValueRecord second, bool whole) -> instance
 
-    def initialize: (Integer first, Integer second, bool whole) -> void
+    def initialize: (ValueRecord first, ValueRecord second, bool whole) -> void
 
-    # What it adds to the first glyph's advance.
-    attr_reader first: Integer
+    # What it adds to the first glyph.
+    attr_reader first: ValueRecord
 
-    # What it adds to the second glyph's advance.
-    attr_reader second: Integer
+    # What it adds to the second glyph.
+    attr_reader second: ValueRecord
 
     # Whether it sets the pair whole, so that the next pair starts after
     # the second glyph.
@@ -28,6 +28,6 @@ module Fount
 
     # Adds to the adjustments of the glyphs at +index+ and after it in
     # +adjustments+, and answers #whole.
-    def add: (Array[Integer] adjustments, Integer index) -> bool
+    def add: (Array[ValueRecord] adjustments, Integer index) -> bool
   end
 end

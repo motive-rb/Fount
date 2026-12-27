@@ -5,8 +5,8 @@ module Fount
   # The kerning of a script: what each glyph of a run of it adds to its
   # advance.
   interface _Kerning
-    # The kerning after each of +glyphs+, one for each.
-    def adjustments: (Array[Integer] glyphs) -> Array[Integer]
+    # What kerning adds to each of +glyphs+, one for each.
+    def adjustments: (Array[Integer] glyphs) -> Array[ValueRecord]
   end
 
   # Which of a face's tables kerns each script.

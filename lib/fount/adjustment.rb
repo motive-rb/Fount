@@ -11,7 +11,7 @@ module Fount
       whole
     end
 
-    NONE = new(0, 0, false)
+    NONE = new(ValueRecord::NONE, ValueRecord::NONE, false)
   end
   private_constant :Adjustment
 end

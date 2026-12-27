@@ -8,7 +8,7 @@ module Fount
     def adjustments(glyphs) =
       # Each lookup adjusts the glyphs as the lookups before it left them, in
       # the order of the lookup list.
-      lookups.reduce(Array.new(glyphs.size, 0)) { |adjusted, lookup| lookup.apply(glyphs, adjusted) }
+      lookups.reduce(Array.new(glyphs.size, ValueRecord::NONE)) { |adjusted, lookup| lookup.apply(glyphs, adjusted) }
   end
   private_constant :PairKerning
 end

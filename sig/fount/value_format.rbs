@@ -28,9 +28,11 @@ module Fount
     # Whether a record in the format holds any value.
     def moves?: () -> bool
 
-    # The horizontal advance of the record at +at+ of +bytes+, or 0 for a
-    # format without one.
-    def advance: (Bytes bytes, Integer at) -> Integer
+    # What the record at +at+ of +bytes+ adds to its glyph: its horizontal
+    # advance, or 0 for a format without one.
+    def record: (Bytes bytes, Integer at) -> ValueRecord
+
+    private def advance: (Bytes bytes, Integer at) -> Integer
 
     private def advances?: () -> bool
 

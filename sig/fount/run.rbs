@@ -9,15 +9,15 @@ module Fount
   class Run < Data
     # The run of glyphs whose advances are +advances+ and whose kerning is
     # +kerning+, one of each for each glyph.
-    def self.new: (Array[Integer] advances, Array[Integer] kerning) -> instance
+    def self.new: (Array[Integer] advances, Array[ValueRecord] kerning) -> instance
 
-    def initialize: (Array[Integer] advances, Array[Integer] kerning) -> void
+    def initialize: (Array[Integer] advances, Array[ValueRecord] kerning) -> void
 
     # Each glyph's advance.
     attr_reader advances: Array[Integer]
 
-    # The kerning after each glyph: what it adds to the glyph's advance.
-    attr_reader kerning: Array[Integer]
+    # What kerning adds to each glyph.
+    attr_reader kerning: Array[ValueRecord]
 
     # How wide the run is at +scale+, the size of a design unit: where the
     # pen ends up after each glyph is set in turn from 0.

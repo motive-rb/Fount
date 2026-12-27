@@ -23,8 +23,8 @@ module Fount
     # How the records adjust the pair.
     def adjustment: () -> Adjustment
 
-    private def first: () -> Integer
+    private def first: () -> ValueRecord
 
-    private def second: () -> Integer
+    private def second: () -> ValueRecord
   end
 end

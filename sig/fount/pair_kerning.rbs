@@ -15,8 +15,7 @@ module Fount
     # The lookups, in the order of the lookup list.
     attr_reader lookups: Array[PairLookup]
 
-    # The kerning after each of +glyphs+: what each lookup adds to its
-    # advance.
-    def adjustments: (Array[Integer] glyphs) -> Array[Integer]
+    # What each lookup adds to each of +glyphs+, together.
+    def adjustments: (Array[Integer] glyphs) -> Array[ValueRecord]
   end
 end

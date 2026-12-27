@@ -21,7 +21,7 @@ module Fount
 
     def adjustments(glyphs) =
       # The last glyph kerns with nothing after it.
-      [*glyphs.each_cons(2).map { |pair| kerning(pair) }, 0]
+      [*glyphs.each_cons(2).map { |pair| ValueRecord.new(kerning(pair)) }, ValueRecord::NONE]
 
     private def kerning(pair) = @kerning.fetch(pair) { @kerning[pair] = sets.sum { it.value(pair) } }
   end

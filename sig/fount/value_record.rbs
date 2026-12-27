@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What kerning adds to one glyph, in design units, as a value record of a
+  # glyph positioning table says it.
+  #
+  # Private to Fount: a caller can't name it.
+  class ValueRecord < Data
+    # The record of a glyph that kerning leaves as it is.
+    NONE: ValueRecord
+
+    # The record that adds +advance+ to a glyph's advance.
+    def self.new: (Integer advance) -> instance
+
+    def initialize: (Integer advance) -> void
+
+    # What it adds to the glyph's advance.
+    attr_reader advance: Integer
+
+    # This record and then +other+, added together.
+    def +: (ValueRecord other) -> ValueRecord
+  end
+end

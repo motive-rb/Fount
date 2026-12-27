@@ -9,9 +9,11 @@ module Fount
       # Core Text moves the pen by a glyph's advance and then by its kerning,
       # each scaled to the size, and moving it in that order keeps every bit
       # of where the pen ends up.
-      pen + (advance * scale) + (kerning * scale)
+      pen + (advance * scale) + (kerned * scale)
 
     def move(pen, scale) = PenMove.new(pen, set(pen, scale))
+
+    private def kerned = kerning.advance
   end
   private_constant :Sort
 end

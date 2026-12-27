@@ -25,13 +25,12 @@ module Fount
     # How long a pair's two records are.
     def size: () -> Integer
 
-    # The horizontal advance of the first glyph's record, at +at+ of
-    # +bytes+.
-    def first_advance: (Bytes bytes, Integer at) -> Integer
+    # The first glyph's record, at +at+ of +bytes+.
+    def first_record: (Bytes bytes, Integer at) -> ValueRecord
 
-    # The horizontal advance of the second glyph's record, which follows
-    # the first glyph's at +at+ of +bytes+.
-    def second_advance: (Bytes bytes, Integer at) -> Integer
+    # The second glyph's record, which follows the first glyph's at +at+ of
+    # +bytes+.
+    def second_record: (Bytes bytes, Integer at) -> ValueRecord
 
     # Whether a pair is set whole: whether its second glyph's record holds
     # any value.

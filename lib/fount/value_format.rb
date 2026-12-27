@@ -15,7 +15,9 @@ module Fount
 
     def moves? = flags.positive?
 
-    def advance(bytes, at) = advances? ? bytes.int16_at(at + placements) : 0
+    def record(bytes, at) = ValueRecord.new(advance(bytes, at))
+
+    private def advance(bytes, at) = advances? ? bytes.int16_at(at + placements) : 0
 
     private def advances? = (flags & ADVANCE).positive?
 

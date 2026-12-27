@@ -9,12 +9,12 @@ module Fount
 
     def size = first.size + second.size
 
-    def first_advance(bytes, at) =
+    def first_record(bytes, at) =
       # A pair's value records lie one after the other, the first glyph's
       # first, each as its value format lays it out.
-      first.advance(bytes, at)
+      first.record(bytes, at)
 
-    def second_advance(bytes, at) = second.advance(bytes, at + first.size)
+    def second_record(bytes, at) = second.record(bytes, at + first.size)
 
     def whole? =
       # A pair whose second glyph's record holds values is set whole.

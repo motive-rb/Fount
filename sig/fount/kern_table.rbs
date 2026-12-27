@@ -22,9 +22,9 @@ module Fount
     # The pairs each subtable kerns.
     attr_reader sets: Array[KernPairs]
 
-    # The kerning after each of +glyphs+: between it and the next, and 0
-    # after the last.
-    def adjustments: (Array[Integer] glyphs) -> Array[Integer]
+    # What kerning adds to each of +glyphs+: to its advance, the kerning
+    # between it and the next, and nothing to the last.
+    def adjustments: (Array[Integer] glyphs) -> Array[ValueRecord]
 
     private def kerning: (Array[Integer] pair) -> Integer
   end

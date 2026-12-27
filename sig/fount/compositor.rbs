@@ -25,9 +25,9 @@ module Fount
 
     private def glyphs: (String text) -> Array[Integer]
 
-    private def adjustments: (String text, Array[Integer] glyphs) -> Array[Integer]
+    private def adjustments: (String text, Array[Integer] glyphs) -> Array[ValueRecord]
 
-    private def kerned: (String script, Array[Integer] glyphs) -> Array[Integer]
+    private def kerned: (String script, Array[Integer] glyphs) -> Array[ValueRecord]
 
     private def advances: () -> HorizontalMetrics
   end
