@@ -76,7 +76,8 @@ jobs:
 
       # The issue is the open one by github-actions[bot] whose text starts with
       # MARKER, which GitHub doesn't show. GitHub refuses a text of more than
-      # 65,536 characters.
+      # 65,536 characters, so the text lists whole defects, as far as they fit
+      # in 60,000 characters, and says when that isn't all of them.
       - name: Open, update, or close the issue
         timeout-minutes: 5
         env:
@@ -110,8 +111,16 @@ jobs:
               | ($before[0][:$start.column - 1] + .replacement + $before[-1][$end.column - 1:] | split("\n")) as $after
               | "[\($path), line \($start.line)](\(env.FILES)/\($path)#L\($start.line)):\n\n```diff\n\($before | map("-" + .) | join("\n"))\n\($after | map("+" + .) | join("\n"))\n```\n"]
             | select(length > 0)
-            | "\(env.MARKER)\nThe tests pass with each of these defects in the code. Poka-Yoke Mutation made them, \(length) in all, in [this run](\(env.RUN)).\n\nAnswer each one with a test that fails while the defect is there, or with a change to the code. Where neither can work, permit the defect, with an alibi in `.config/alibi/pym-permit-never.kdl`. `mise run mutation` checks your answers.\n\nEach weekly run brings this list up to date, and the first that finds none closes the issue.\n\n\(join("\n"))"
-            | .[:60000]' mutation.json >issue.md
+            | . as $defects
+            | reduce .[] as $defect ({listed: [], size: 0};
+                ($defect | length + 1) as $more
+                | if .size + $more > 60000 then . else .listed += [$defect] | .size += $more end)
+            | .listed as $listed
+            | (if ($listed | length) == ($defects | length)
+               then "The tests pass with each of these defects in the code. Poka-Yoke Mutation made them, \($defects | length) in all, in [this run](\(env.RUN))."
+               else "The tests pass with \($defects | length) defects that Poka-Yoke Mutation made in the code, in [this run](\(env.RUN)). GitHub limits how long an issue can be, so only \($listed | length) of them are listed here. The `mutation` artifact of that run has every one."
+               end) as $summary
+            | "\(env.MARKER)\n\($summary)\n\nAnswer each one with a test that fails while the defect is there, or with a change to the code. Where neither can work, permit the defect, with an alibi in `.config/alibi/pym-permit-never.kdl`. `mise run mutation` checks your answers.\n\nEach weekly run brings this list up to date, and the first that finds none closes the issue.\n\n\($listed | join("\n"))"' mutation.json >issue.md
 
           if [[ -s issue.md && -n ${issue} ]]; then
             echo "Updating issue ${issue} of ${GH_REPO}" >&2

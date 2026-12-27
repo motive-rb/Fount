@@ -108,6 +108,10 @@ platforms.windows-arm64.asset_pattern = "pym-*-aarch64-mingw-ucrt.gem"
 python = "3.15.3"
 uv = "0.14.0"
 
+# jq runs the program by which .github/workflows/mutation.yml writes its issue,
+# for the test of it (tasks/test/mutation_issue_test.rb).
+jq = "1.8.2"
+
 # ShellCheck lints the shell scripts under bin/ and .githooks/ (rake
 # shellcheck).
 shellcheck = "0.12.0"
