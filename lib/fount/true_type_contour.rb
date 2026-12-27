@@ -5,9 +5,9 @@
 
 module Fount
   class TrueTypeContour < Data.define(:points)
-    def contour = Contour.new(points, Path.new(path).segments)
+    def contour = Contour.new(points, PointRing.new(ring).segments)
 
-    private def path = complete.first.on_curve? ? complete : complete.rotate(-1)
+    private def ring = complete.first.on_curve? ? complete : complete.rotate(-1)
 
     private def complete = pairs.flat_map { Neighbors.new(it).completed }
 

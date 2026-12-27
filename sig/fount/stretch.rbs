@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  # The part of a Path from one point on the curve up to the next.
+  # The part of a PointRing from one point on the curve up to the next.
   #
   # Private to Fount: a caller can't name it.
   class Stretch < Data

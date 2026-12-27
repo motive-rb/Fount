@@ -9,7 +9,7 @@ How Fount turns a glyph's bytes into an `Outline`, and why the code for it is di
 
 ## Two formats, one form
 
-A TrueType description lists points, or lists other glyphs to compose. A CFF or CFF2 charstring is a program that has to be run. Fount has separate code for each, up to one form that both give: an array of points for each contour. [`Assembly`](../../../lib/fount/assembly.rb) gives it for a TrueType glyph, and [`CompactGlyphs`](../../../lib/fount/compact_glyphs.rb) for a CFF one. From there on the code is shared: a `Transform` scales the points, and a `Path` works out the lines and curves between them.
+A TrueType description lists points, or lists other glyphs to compose. A CFF or CFF2 charstring is a program that has to be run. Fount has separate code for each, up to one form that both give: an array of points for each contour. [`Assembly`](../../../lib/fount/assembly.rb) gives it for a TrueType glyph, and [`CompactGlyphs`](../../../lib/fount/compact_glyphs.rb) for a CFF one. From there on the code is shared: a `Transform` scales the points, and a `PointRing` works out the lines and curves between them.
 
 A composite glyph and a subroutine look like one idea, since a font uses each to record a shape once. They stay apart because what they reuse differs. A component is a whole glyph, which the glyph that uses it places and transforms. A subroutine is a piece of a program, which can leave operands for its caller, or end the program.
 

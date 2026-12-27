@@ -15,7 +15,7 @@ module Fount
 
     def outline(glyph, scale) = Outline.new(contours(glyph, Transform.scale(scale / FixedNumbers::ONE)))
 
-    private def contours(glyph, transform) = transform.contours(glyphs.contours(glyph)).map { Path.new(it).contour }
+    private def contours(glyph, transform) = transform.contours(glyphs.contours(glyph)).map { PointRing.new(it).contour }
 
     private def heights(glyph) = glyphs.contours(glyph).flatten(1).map(&:y)
   end

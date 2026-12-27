@@ -19,7 +19,7 @@ module Fount
     # and the implied ones.
     def contour: () -> Contour
 
-    private def path: () -> Array[Point]
+    private def ring: () -> Array[Point]
 
     private def complete: () -> Array[Point]
 
