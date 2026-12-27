@@ -18,17 +18,8 @@ module Fount
     # Where the pen is after the move.
     attr_reader to: Float
 
-    # The letter of +string+ that moves the pen so. Its start and advance add
-    # up to #to, to the last bit, unless the move takes the pen back more
-    # than half way to 0.
+    # The letter of +string+ that moves the pen so: it starts at #from, and
+    # its advance is how far the pen goes from there to #to.
     def letter: (String string) -> Letter
-
-    # Where the letter starts: #from, or one bit off it.
-    private def start: () -> Float
-
-    # Whether #step added to #from gives #to.
-    private def reached?: () -> bool
-
-    private def step: () -> Float
   end
 end

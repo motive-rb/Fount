@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** The last letter of `Fount::Font#letters` ends at `width` as closely as Floats add up, where 0.4.2 ends it there to the last bit of the Float in most fonts. Each letter starts where the one before it ended, so compare the end of the last letter with `width` within a small delta.
+
 ## [0.4.2] - 2026-12-27
 
 ### Added

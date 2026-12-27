@@ -58,9 +58,9 @@ module Fount
     # for. An empty string has no letters. A character the face lacks has the
     # advance of the face's missing glyph.
     #
-    # The first letter starts at 0, and the last one's +x+ and +advance+ add
-    # up to <tt>width(text)</tt>, to the last bit of the Float, unless the
-    # font's kerning takes the pen back more than half way to 0.
+    # The first letter starts at 0, each letter after it starts where the one
+    # before it ended, and the last ends at <tt>width(text)</tt>, as closely
+    # as Floats add up.
     #
     #   font.letters("AVA").map(&:x)
     def letters: (String text) -> Array[Letter]
