@@ -145,7 +145,7 @@ platforms.windows-arm64.asset_pattern = "crosslint-*-windows-x86_64.zip"
 # belongs on its declaration in sig/ (rake conveyance, .config/conveyance/). It
 # has no build for Linux on ARM64.
 [tools."github:setdef/Conveyance"]
-version = "0.2.8"
+version = "0.2.9"
 os = ["linux/x64", "macos", "windows"]
 strip_components = 1
 bin_path = "."
