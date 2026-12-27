@@ -3,8 +3,7 @@
 
 module Fount
   # A face's kerning table, 'kern', in OpenType's layout or Apple's: the
-  # pairs of glyphs its horizontal subtables in format 0 kern, and those its
-  # cross-stream ones shift.
+  # pairs of glyphs its horizontal subtables in format 0 kern.
   #
   # Private to Fount: a caller can't name it.
   class KernTable
@@ -13,29 +12,19 @@ module Fount
     # The kerning of the table whose bytes are +bytes+.
     def self.of: (Bytes bytes) -> KernTable
 
-    private def self.kerned: (Array[OpenTypeKernSubtable | AppleKernSubtable] subtables) -> Array[KernPairs]
-
-    private def self.crossed: (Array[OpenTypeKernSubtable | AppleKernSubtable] subtables) -> CrossStream
-
     # The subtables of the table whose bytes are +bytes+.
     def self.subtables: (Bytes bytes) -> Array[OpenTypeKernSubtable | AppleKernSubtable]
 
-    # The kerning of the pairs of +sets+, each added to the others, and the
-    # shifts of +cross_stream+. It keeps the kerning of each pair it has set.
-    def initialize: (Array[KernPairs] sets, ?CrossStream cross_stream) -> void
-
-    # The pairs that shift what follows them.
-    attr_reader cross_stream: CrossStream
+    # The kerning of the pairs of +sets+, each added to the others. It
+    # keeps the kerning of each pair it has set.
+    def initialize: (Array[KernPairs] sets) -> void
 
     # The pairs each subtable kerns.
     attr_reader sets: Array[KernPairs]
 
     # What kerning adds to each of +glyphs+: to its advance, the kerning
-    # between it and the next, and nothing to the last; and to where it is
-    # drawn, its cross-stream shift.
+    # between it and the next, and nothing to the last.
     def adjustments: (Array[Integer] glyphs) -> Array[ValueRecord]
-
-    private def advances: (Array[Integer] glyphs) -> Array[Integer]
 
     private def kerning: (Array[Integer] pair) -> Integer
   end

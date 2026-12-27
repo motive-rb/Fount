@@ -39,23 +39,11 @@ class PathTest < Minitest::Test
 
   def test_a_shift_leaves_where_letters_start_as_it_was = assert_equal [0.0, 600.0], face(shifted([[100, 50, 0], []], [7, 0])).at(1000).letters("AV").map(&:x)
 
-  # A cross-stream subtable of a kerning table shifts what follows a pair up
-  # or down, and each shift adds to those before it.
+  # A kerning table's cross-stream subtable moves the letters after a pair up
+  # or down on a Mac. A path's letters are shifted as GPOS alone says.
   { open_type: 0x05, apple: 0x40 }.each do |layout, cross_stream|
-    define_method(:"test_#{layout}_cross_stream_kerning_shifts_what_follows_a_pair_until_reset") do
-      foundry = LETTERS.with(kern: [[cross_stream, { "AV" => 70, "VA" => -30, "VV" => -32_768 }]], kern_layout: layout)
-
-      assert_equal triangle(0) + triangle(600, -70) + triangle(1180, -40) + triangle(1780, -110) + triangle(2360), path("AVAVV", foundry).commands
-    end
+    define_method(:"test_#{layout}_cross_stream_kerning_shifts_nothing") { assert_equal triangle(0) + triangle(600), path("AV", LETTERS.with(kern: [[cross_stream, { "AV" => 70 }]], kern_layout: layout)).commands }
   end
-
-  def test_each_cross_stream_subtable_adds_its_shift = assert_equal triangle(0) + triangle(600, -90), path("AV", LETTERS.with(kern: [[0x05, { "AV" => 70 }], [0x05, { "AV" => 20 }]])).commands
-
-  { "a minimum" => [:open_type, 0x07], "a vertical" => [:open_type, 0x04], "a variation of apples" => [:apple, 0x60] }.each do |name, (layout, coverage)|
-    define_method(:"test_#{name.tr(' ', '_')}_subtable_shifts_nothing") { assert_equal triangle(0) + triangle(600), path("AV", LETTERS.with(kern: [[coverage, { "AV" => 70 }]], kern_layout: layout)).commands }
-  end
-
-  def test_a_face_whose_positioning_kerns_takes_no_shift_from_its_kerning_table = assert_equal triangle(0) + triangle(570), path("AV", LETTERS.with(gpos: Positioning.new(lookups: [[GlyphPairs.new(pairs: { "AV" => -30 })]]), kern: [[0x05, { "AV" => 70 }]])).commands
 
   def test_a_path_is_at_the_fonts_size = assert_equal [:move, 10.0, 0.0], face(LETTERS).at(100).path("A").commands.first
 

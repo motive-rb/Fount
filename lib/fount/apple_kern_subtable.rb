@@ -8,17 +8,12 @@ module Fount
     include KernSubtables
 
     # Of the coverage's high byte, its flags: vertical, cross-stream, and
-    # variation. A subtable kerns lines when it has none of them, and shifts
-    # them up and down when it is cross-stream alone.
+    # variation. A subtable kerns lines when it has none of them.
     FLAGS = 0xE0
-
-    CROSS_STREAM = 0x40
 
     def self.all(table) = new(table.from(8)).and_following(table.uint32_at(4))
 
     def kerning? = format.zero? && (coverage & FLAGS).zero?
-
-    def crossing? = format.zero? && (coverage & FLAGS) == CROSS_STREAM
 
     def pairs = KernPairs.new(bytes.from(header))
 

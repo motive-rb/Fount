@@ -67,10 +67,11 @@ module Fount
     def letters: (String text) -> Array[Letter]
 
     # The outline of +text+, as one Path: each letter drawn where #letters
-    # says it starts, shifted as the font file's pair kerning says. A font
-    # file can shift where a letter is drawn, across or up, without moving
-    # the pen. A Mac draws the letters there too, for text that goes from
-    # left to right without letters it joins or marks it attaches.
+    # says it starts, shifted as the pair kerning of the font file's GPOS
+    # table says. That kerning can shift where a letter is drawn, across or
+    # up, without moving the pen. A Mac draws the letters there too, for text
+    # that goes from left to right without letters it joins or marks it
+    # attaches.
     #
     # The path starts at 0 on the baseline of +text+, so a string's path is
     # the same wherever you draw it. A character with nothing to draw, such as

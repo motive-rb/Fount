@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- **Breaking:** `Fount::Font#path` no longer moves letters up or down by the cross-stream pairs of a `kern` table, so it shifts a letter only as the font file's `GPOS` table says.
+
 ## [0.5.2] - 2026-12-27
 
 ### Added
