@@ -5,6 +5,8 @@
 
 module Fount
   class ValueRecord < Data.define(:placement, :advance)
+    def self.kerned(advance, up) = new(Displacement.new(0, up), advance)
+
     def +(other) = ValueRecord.new(placement + other.placement, advance + other.advance)
 
     def shift(pen, scale) =

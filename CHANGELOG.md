@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `Fount::Font#path` gives the outline of a whole string at the font's size as a `Fount::Path`: its `commands` are moves, lines, cubic curves, and closes, with y going down. Each letter is where `letters` says it starts, shifted as the font file's pair kerning says.
+- `Fount::Font#path` gives the outline of a whole string at the font's size as a `Fount::Path`: its `commands` are moves, lines, cubic curves, and closes, with y going down. Each letter is where `letters` says it starts, shifted as the font file's pair kerning says, up and down by cross-stream pairs of a `kern` table too.
 
 ## [0.5.0] - 2026-12-27
 

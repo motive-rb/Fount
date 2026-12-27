@@ -10,6 +10,10 @@ module Fount
     # The record of a glyph that kerning leaves as it is.
     NONE: ValueRecord
 
+    # The record that adds +advance+ to a glyph's advance, and shifts where
+    # it is drawn +up+.
+    def self.kerned: (Integer advance, Integer up) -> ValueRecord
+
     # The record that shifts where a glyph is drawn by +placement+, and adds
     # +advance+ to its advance.
     def self.new: (Displacement placement, Integer advance) -> instance

@@ -15,6 +15,9 @@ module Fount
     # The flag of a subtable that kerns horizontal lines.
     HORIZONTAL: Integer
 
+    # The flags of a subtable that shifts horizontal lines up and down.
+    CROSS_STREAM: Integer
+
     # Each subtable of the kerning table +table+.
     def self.all: (Bytes table) -> Array[OpenTypeKernSubtable]
 
@@ -30,7 +33,11 @@ module Fount
     # horizontal subtable of kerning values, in format 0.
     def kerning?: () -> bool
 
-    # The pairs the subtable kerns.
+    # Whether the subtable shifts lines up and down, without moving the pen:
+    # a cross-stream subtable of a horizontal line, in format 0.
+    def crossing?: () -> bool
+
+    # The pairs the subtable kerns or shifts.
     def pairs: () -> KernPairs
 
     # How long the subtable's header is, in bytes.

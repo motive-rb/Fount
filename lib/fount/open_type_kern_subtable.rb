@@ -8,14 +8,19 @@ module Fount
     include KernSubtables
 
     # Of the coverage's low byte, its flags: horizontal, minimum, and
-    # cross-stream. A subtable kerns lines when it is horizontal alone.
+    # cross-stream. A subtable kerns lines when it is horizontal alone, and
+    # shifts them up and down when it is cross-stream too.
     FLAGS = 0x07
 
     HORIZONTAL = 0x01
 
+    CROSS_STREAM = 0x05
+
     def self.all(table) = new(table.from(4)).and_following(table.uint16_at(2))
 
     def kerning? = format.zero? && (coverage & FLAGS) == HORIZONTAL
+
+    def crossing? = format.zero? && (coverage & FLAGS) == CROSS_STREAM
 
     def pairs = KernPairs.new(bytes.from(header))
 
