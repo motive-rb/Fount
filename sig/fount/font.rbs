@@ -3,8 +3,8 @@
 
 module Fount
   # A face at a size, as a font of metal type was: its measures in the
-  # unit of #size, which can be pixels, points, or any other.
-  class Font < Data
+  # unit of #em, its size, which can be pixels, points, or any other.
+  class Font
     private def self.new: () -> bot
 
     # How long an em is: the size.
@@ -129,6 +129,18 @@ module Fount
     # subroutine each time it's called. The glyph is read from the font's data
     # again at each call.
     def outline: (String character) -> Outline
+
+    # Whether +other+ is a Font of an equal Face at the same size. A size
+    # of 100 and one of 100.0 are the same.
+    #
+    #   face.at(100) == face.at(100.0) # => true
+    def ==: (untyped other) -> bool
+
+    # The same as #==, so equal fonts are one Hash key.
+    def eql?: (untyped other) -> bool
+
+    # The same for equal fonts.
+    def hash: () -> Integer
 
     # The font on one line: its class, what its Face prints, and its size:
     #

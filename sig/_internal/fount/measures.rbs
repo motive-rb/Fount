@@ -23,9 +23,6 @@ module Fount
     # The size, in any unit: how long an em is.
     attr_reader size: Float | Integer
 
-    # How long an em is: the size.
-    def em: () -> Float
-
     # How far the face reaches above its baseline: the face's ascender in
     # its horizontal header, rounded to a 65536th of an em, as Core Text
     # rounds it.

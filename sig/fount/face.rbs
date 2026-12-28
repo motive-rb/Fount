@@ -4,7 +4,7 @@
 module Fount
   # One face of a typeface, such as Avenir Next Bold, as a font file
   # holds it.
-  class Face < Data
+  class Face
     private def self.new: () -> bot
 
     # The face at +size+, in any unit: the Font that measures it.
@@ -131,6 +131,19 @@ module Fount
     #   library.face(:system_ui, weight: 700).variations["wght"] # => 400.0
     #   library.face("Times New Roman").variations               # => {}
     def variations: () -> Hash[String, Float]
+
+    # Whether +other+ is the same face of the same font file: of a file of
+    # the same path, and in the same place in it. That holds however each
+    # was found, through a Library or a FontFile.
+    #
+    #   Fount::FontFile.new(path).faces.first == Fount::FontFile.new(path).faces.first # => true
+    def ==: (untyped other) -> bool
+
+    # The same as #==, so equal faces are one Hash key.
+    def eql?: (untyped other) -> bool
+
+    # The same for equal faces.
+    def hash: () -> Integer
 
     # The face on one line: its class, family, style, and weight, and for a
     # face from a variable font, the other settings it measures, by their tags:

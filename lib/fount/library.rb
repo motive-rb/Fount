@@ -10,7 +10,7 @@ module Fount
     attr_reader :directories
 
     def initialize(directories = FontDirectories.standard.all)
-      @directories = directories
+      @directories = directories.dup.freeze
       @generic_families = GenericFamilies.standard
       @files = nil
       @faces = {}

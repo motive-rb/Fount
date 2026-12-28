@@ -15,7 +15,9 @@ module Fount
     # it reads, and each face it gives.
     def initialize: (?Array[String] directories) -> void
 
-    # The directories, in the order the library looks in them.
+    # The directories, in the order the library looks in them, in a frozen
+    # array. It's the library's copy of what it was given, so changing that
+    # array later doesn't change where the library looks.
     attr_reader directories: Array[String]
 
     # The face of +family+, of +width+, of +weight+, and in +style+,

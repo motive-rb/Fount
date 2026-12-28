@@ -2,28 +2,29 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class Face
+  # Face is a Data class, without the members and with that Data would offer.
+  # Only Fount's own signatures say so, so that a caller's type checker
+  # doesn't offer either.
+  class Face < Sealed::Record
     include Printed
     include Readable
 
     private def self.readable: () -> Array[Symbol]
 
-    # The face whose tables are `tables`, and whose text `compositor`
-    # sets. Only its font file makes one.
-    def initialize: (Tables tables, Compositor compositor) -> void
+    # Only its font file makes one.
+    def initialize: (FiledFace filed) -> void
 
-    # The face's tables, each read from the font file when first needed.
-    private attr_reader tables: Tables
+    # The face as its file holds it, which is what equality looks at.
+    private attr_reader filed: FiledFace
 
-    # What sets text in the face, at any size. It keeps what it has read.
-    private attr_reader compositor: Compositor
-
-    private def letterforms: () -> Letterforms
+    # The face's tables.
+    private def tables: () -> Tables
 
     private def identity: () -> Identity
 
     private def names: () -> FaceNames
 
     private def printed: () -> Array[String]
+
   end
 end

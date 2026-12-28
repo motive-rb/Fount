@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  class Point
+    # What #on_curve? answers, under the name the point is made with.
+    private attr_reader on_curve: bool
+  end
+end

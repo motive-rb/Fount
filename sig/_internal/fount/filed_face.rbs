@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A face as its font file holds it: what a Face and its Fonts share. Two
+  # are equal when they're in the same place.
+  #
+  # Private to Fount: a caller can't name it.
+  class FiledFace < Sealed::Record
+    # The face whose tables are +tables+. Its place alone makes it equal to
+    # another, so that a face read twice is one face, and what it has read
+    # stays out of the comparison.
+    def self.new: (tables: Tables) -> instance
+
+    def initialize: (tables: Tables) -> void
+
+    # The file's path, and the byte where the face's table directory starts.
+    attr_reader place: [String, Integer]
+
+    # The face's tables, each read from the font file when first needed.
+    attr_reader tables: Tables
+
+    # What sets text in the face, at any size. It keeps what it has read.
+    attr_reader compositor: Compositor
+
+    # The shapes of the face's characters.
+    def letterforms: () -> Letterforms
+
+    # The face's measures at +size+.
+    def measures: (Float size) -> Measures
+  end
+end

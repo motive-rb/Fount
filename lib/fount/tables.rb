@@ -5,10 +5,11 @@
 
 module Fount
   class Tables
-    def self.read(source, offset) = new(source, TableDirectory.read(source, offset))
+    def self.read(source, offset) = new(source, offset, TableDirectory.read(source, offset))
 
-    def initialize(source, directory)
+    def initialize(source, offset, directory)
       @source = source
+      @offset = offset
       @directory = directory
       @read = {}
     end
@@ -19,7 +20,9 @@ module Fount
 
     def names = @source.names(self["name"])
 
-    def face = Face.__send__(:new, self, Compositor.new(self))
+    def place = [@source.path, @offset]
+
+    def face = Face.__send__(:new, FiledFace.new(tables: self))
 
     def metrics = Metrics.__send__(:new, self)
   end

@@ -7,8 +7,6 @@ module Fount
   class Measures < Data.define(:metrics, :size)
     FIXED = 65536.0
 
-    def em = size.to_f
-
     def ascent = line(metrics.ascender)
 
     def descent = line(-metrics.descender)

@@ -2,14 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class FontFile
+  # FontFile is a Data class, without the members and with that Data would offer.
+  # Only Fount's own signatures say so, so that a caller's type checker
+  # doesn't offer either.
+  class FontFile < Sealed::Record
     include Printed
-    include Readable
-
-    private def self.readable: () -> Array[Symbol]
-
-    # Where the file is.
-    private attr_reader path: String
 
     private def printed: () -> Array[String]
   end

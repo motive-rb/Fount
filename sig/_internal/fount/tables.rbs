@@ -9,6 +9,8 @@ module Fount
   class Tables
     @source: SharedSource
 
+    @offset: Integer
+
     @directory: TableDirectory
 
     @read: Hash[String, Bytes?]
@@ -17,8 +19,8 @@ module Fount
     # of +source+, or Malformed when no face starts there.
     def self.read: (SharedSource source, Integer offset) -> Tables
 
-    # The tables that +directory+ finds in +source+.
-    def initialize: (SharedSource source, TableDirectory directory) -> void
+    # The tables that +directory+, at byte +offset+, finds in +source+.
+    def initialize: (SharedSource source, Integer offset, TableDirectory directory) -> void
 
     # The table tagged +tag+, or Malformed when the face has none.
     def []: (String tag) -> Bytes
@@ -28,6 +30,10 @@ module Fount
 
     # What the face's naming table calls it, or Malformed when it has none.
     def names: () -> FaceNames
+
+    # The file's path, and the byte where the face's table directory starts:
+    # two reads of one face have the same place.
+    def place: () -> [String, Integer]
 
     # The face whose tables these are.
     #

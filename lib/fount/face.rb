@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class Face < Data.define(:tables, :compositor)
+  class Face < Sealed.define(:filed)
     private_class_method :new, :[]
-    private :tables, :compositor
+    private :filed
 
     include Printed
     include Readable
@@ -15,9 +15,9 @@ module Fount
 
     private_class_method :readable
 
-    def at(size) = Font.__send__(:new, Measures.new(metrics, size), compositor, letterforms)
+    def at(size) = Font.__send__(:new, filed, Float(size))
 
-    def outline(character) = letterforms.outline(character, 1.0)
+    def outline(character) = filed.letterforms.outline(character, 1.0)
 
     def metrics = tables.metrics
 
@@ -37,7 +37,7 @@ module Fount
 
     def variations = VariationTable.of(tables).defaults
 
-    private def letterforms = Letterforms.new(tables)
+    private def tables = filed.tables
 
     private def identity = Identity.new(tables)
 

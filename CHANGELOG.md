@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** `Fount::Font`, `Fount::Face`, `Fount::Metrics`, and `Fount::FontFile` no longer have `members` or `with`. `members` listed private parts, and `with` made a broken object. Get another size of a font with `face.at(size)`.
+- **Breaking:** `Fount::FontFile` has a public `path`, as you gave it, and no longer has `to_h` or pattern matching.
+- **Breaking:** A `Fount::Point` is made with `on_curve:`, and its `to_h` and pattern matching say `on_curve`, where they were `on_curve?:`. `on_curve?` still asks it.
+- **Breaking:** `Fount::Library#directories` gives a frozen array, the library's copy of what you gave it, so changing either no longer changes where the library looks.
+
+### Fixed
+
+- Two `Fount::Face` objects for the same face of the same font file are equal, and one Hash key, however you found each. A face read twice from its file was two that weren't equal.
+- Two `Fount::Font` objects are equal when their faces are and their sizes are the same number, so `face.at(100)` and `face.at(100.0)` are one Hash key.
+
 ## [0.7.3] - 2026-12-28
 
 ### Fixed

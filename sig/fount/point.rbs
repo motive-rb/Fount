@@ -6,10 +6,16 @@ module Fount
   # origin, and y increases upward from the baseline, both in the
   # outline's unit.
   class Point < Data
-    # The point at +x+ and +y+, on the curve when +on_curve+.
+    # The point at +x+ and +y+, on the curve when +on_curve+. #to_h and
+    # pattern matching give +on_curve+ by that name, and #on_curve? asks it.
     def self.new: (Float | Integer x, Float | Integer y, bool on_curve) -> instance
+                | (x: Float | Integer, y: Float | Integer, on_curve: bool) -> instance
 
-    def initialize: (Float | Integer x, Float | Integer y, bool on_curve) -> void
+    # The same as ::new.
+    def self.[]: (Float | Integer x, Float | Integer y, bool on_curve) -> instance
+               | (x: Float | Integer, y: Float | Integer, on_curve: bool) -> instance
+
+    def initialize: (x: Float | Integer, y: Float | Integer, on_curve: bool) -> void
 
     # How far right of the glyph's origin the point is. It is a Float in an
     # outline Fount gives.

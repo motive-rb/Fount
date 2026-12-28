@@ -5,7 +5,7 @@
 
 require "test_helper"
 
-# What to_h and pattern matching give of the objects that hold font tables.
+# What to_h and pattern matching give of a font, a face, and its metrics.
 class MatchingTest < Minitest::Test
   include Casting
 
@@ -16,8 +16,6 @@ class MatchingTest < Minitest::Test
   def test_a_faces_hash_is_what_tells_it_from_another = assert_equal({ family: "Proof Sans", style: "Bold", weight: 700, width: :normal, italic: false, variations: {} }, face(BOLD).to_h)
 
   def test_a_faces_metrics_hash_is_its_measures = assert_equal({ units_per_em: 1000, ascender: 800, descender: -200, line_gap: 90, cap_height: 700, x_height: 500 }, face(BOLD).metrics.to_h)
-
-  def test_a_font_files_hash_has_nothing_private = assert_empty Fount::FontFile.new("proof.ttf").to_h
 
   def test_a_face_matches_by_what_tells_it_from_another = assert_pattern { face(BOLD) => { family: "Proof Sans", italic: false } }
 

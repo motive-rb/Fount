@@ -5,11 +5,19 @@ module Fount
   # A TrueType or OpenType font file: one that holds one face, such as a
   # .ttf or .otf file, or a font collection, such as a .ttc file, which
   # holds several.
-  class FontFile < Data
+  class FontFile
     # The font file at +path+, which is read only when its faces are.
     def self.new: (String path) -> instance
+                | (path: String) -> instance
 
-    def initialize: (String path) -> void
+    # The same as ::new.
+    def self.[]: (String path) -> instance
+               | (path: String) -> instance
+
+    def initialize: (path: String) -> void
+
+    # The file's path, as it was given.
+    attr_reader path: String
 
     # The faces the file holds, in the order a collection lists them.
     # Raises Malformed when the file isn't a font.
@@ -25,13 +33,5 @@ module Fount
 
     # Prints #inspect for `pp` and `irb`, in place of what the object holds.
     def pretty_print: (untyped printer) -> void
-
-    # An empty Hash: a font file has nothing to read by name, since its path
-    # is private.
-    def to_h: () -> Hash[Symbol, untyped]
-            | [K, V] () { (Symbol, untyped) -> [K, V] } -> Hash[K, V]
-
-    # An empty Hash, whatever `keys` has, as pattern matching asks for them.
-    def deconstruct_keys: (Array[Symbol]? keys) -> Hash[Symbol, untyped]
   end
 end

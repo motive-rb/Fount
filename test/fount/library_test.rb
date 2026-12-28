@@ -127,6 +127,17 @@ class LibraryTest < Minitest::Test
     assert_in_delta 65.0, library("user", "system").face("Proof Sans").at(100).cap_height
   end
 
+  def test_a_library_looks_where_it_was_told_though_the_array_it_was_given_changes
+    family("Proof Sans", 400)
+    directories = [File.join(@folder, "fonts")]
+    library = Fount::Library.new(directories)
+    directories.clear
+
+    assert_equal 400, library.face("Proof Sans").weight
+  end
+
+  def test_the_directories_a_library_gives_cant_be_changed = assert_predicate library.directories, :frozen?
+
   def test_a_family_the_directories_lack_is_a_key_error
     family("Proof Sans", 400)
 

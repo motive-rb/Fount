@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class Metrics < Data.define(:tables)
+  class Metrics < Sealed.define(:tables)
     private_class_method :new, :[]
     private :tables
 

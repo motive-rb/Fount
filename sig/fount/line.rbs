@@ -6,8 +6,13 @@ module Fount
   class Line < Data
     # The line from +from+ to +to+.
     def self.new: (Point from, Point to) -> instance
+                | (from: Point, to: Point) -> instance
 
-    def initialize: (Point from, Point to) -> void
+    # The same as ::new.
+    def self.[]: (Point from, Point to) -> instance
+               | (from: Point, to: Point) -> instance
+
+    def initialize: (from: Point, to: Point) -> void
 
     # Where the line starts.
     attr_reader from: Point

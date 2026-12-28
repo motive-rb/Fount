@@ -6,6 +6,11 @@ module Fount
   class Contour < Data
     # The contour that +points+ describe and +segments+ trace.
     def self.new: (Array[Point] points, Array[Line | Curve] segments) -> instance
+                | (points: Array[Point], segments: Array[Line | Curve]) -> instance
+
+    # The same as ::new.
+    def self.[]: (Array[Point] points, Array[Line | Curve] segments) -> instance
+               | (points: Array[Point], segments: Array[Line | Curve]) -> instance
 
     def initialize: (points: Array[Point], segments: Array[Line | Curve]) -> void
 

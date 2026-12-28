@@ -4,7 +4,7 @@
 module Fount
   # A face's measures, in its design units, of which #units_per_em make
   # an em, as its tables give them. A Font gives them at a size.
-  class Metrics < Data
+  class Metrics
     private def self.new: () -> bot
 
     # How many design units make an em.

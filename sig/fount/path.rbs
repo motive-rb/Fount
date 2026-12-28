@@ -20,6 +20,10 @@ module Fount
     def self.new: (Array[command] commands) -> instance
                 | (commands: Array[command]) -> instance
 
+    # The same as ::new.
+    def self.[]: (Array[command] commands) -> instance
+               | (commands: Array[command]) -> instance
+
     def initialize: (commands: Array[command]) -> void
 
     # The path's commands, in order, in a frozen array.

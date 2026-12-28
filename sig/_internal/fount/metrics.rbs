@@ -2,7 +2,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class Metrics
+  # Metrics is a Data class, without the members and with that Data would offer.
+  # Only Fount's own signatures say so, so that a caller's type checker
+  # doesn't offer either.
+  class Metrics < Sealed::Record
     include Printed
     include Readable
 

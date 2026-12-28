@@ -6,8 +6,12 @@ module Fount
   # characters it stands for, where it starts, and how far it moves the pen.
   class Letter < Data
     # The letter of +string+ that starts at +x+ and moves the pen +advance+.
-    def self.new: (string: String, x: Float, advance: Float) -> instance
-                | (String string, Float x, Float advance) -> instance
+    def self.new: (String string, Float x, Float advance) -> instance
+                | (string: String, x: Float, advance: Float) -> instance
+
+    # The same as ::new.
+    def self.[]: (String string, Float x, Float advance) -> instance
+               | (string: String, x: Float, advance: Float) -> instance
 
     def initialize: (string: String, x: Float, advance: Float) -> void
 

@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class Font < Data.define(:measures, :compositor, :letterforms)
+  class Font < Sealed.define(:filed, :em)
     private_class_method :new, :[]
-    private :measures, :compositor, :letterforms
+    private :filed
 
     include Printed
     include Readable
@@ -14,8 +14,6 @@ module Fount
     def self.readable = %i[em ascent descent line_gap cap_height x_height]
 
     private_class_method :readable
-
-    def em = measures.em
 
     def ascent = measures.ascent
 
@@ -35,10 +33,14 @@ module Fount
 
     def outline(character) = letterforms.outline(character, scale)
 
-    private def run(text) = compositor.run(text)
+    private def run(text) = filed.compositor.run(text)
 
     private def scale = measures.scale
 
-    private def printed = [*Caption.new(letterforms.tables).parts, "at #{em}"]
+    private def measures = filed.measures(em)
+
+    private def letterforms = filed.letterforms
+
+    private def printed = [*Caption.new(filed.tables).parts, "at #{em}"]
   end
 end

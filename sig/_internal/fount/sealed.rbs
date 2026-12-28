@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # Data classes whose members are their own business.
+  #
+  # Private to Fount: a caller can't name it.
+  module Sealed
+    # A class that Data.define gives for +members+, without +members+ and
+    # +with+.
+    def self.define: (*Symbol members) -> untyped
+
+    private def self.seal: (untyped data) -> void
+
+    # What a class that #define gives is, as far as a type checker needs to
+    # know. No constant of the name exists when the gem runs.
+    class Record < Data
+      # Takes each member by name.
+      def initialize: (**untyped members) -> void
+    end
+  end
+end

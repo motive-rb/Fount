@@ -9,6 +9,11 @@ module Fount
   class Curve < Data
     # The curve from +from+ to +to+ that +controls+ shape.
     def self.new: (Point from, Array[Point] controls, Point to) -> instance
+                | (from: Point, controls: Array[Point], to: Point) -> instance
+
+    # The same as ::new.
+    def self.[]: (Point from, Array[Point] controls, Point to) -> instance
+               | (from: Point, controls: Array[Point], to: Point) -> instance
 
     def initialize: (from: Point, controls: Array[Point], to: Point) -> void
 

@@ -2,32 +2,33 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class Font
+  # Font is a Data class, without the members and with that Data would offer.
+  # Only Fount's own signatures say so, so that a caller's type checker
+  # doesn't offer either.
+  class Font < Sealed::Record
     include Printed
     include Readable
 
     private def self.readable: () -> Array[Symbol]
 
-    # The font whose measures at its size are `measures`, whose widths
-    # `compositor` sets, and whose outlines and paths `letterforms` gives.
     # Only Face#at makes one.
-    def initialize: (Measures measures, Compositor compositor, Letterforms letterforms) -> void
+    def initialize: (FiledFace filed, Float em) -> void
 
-    # The face's measures at the font's size.
-    private attr_reader measures: Measures
-
-    # What sets text in the face, in design units: the advance of each of
-    # its characters' glyphs, and the kerning after each.
-    private attr_reader compositor: Compositor
-
-    # The shapes of the face's characters.
-    private attr_reader letterforms: Letterforms
+    # The face as its file holds it, which with the font's size is what
+    # equality looks at.
+    private attr_reader filed: FiledFace
 
     # +text+ set in the face, in design units.
     private def run: (String text) -> Run
 
     # How long a design unit is at the font's size.
     private def scale: () -> Float
+
+    # The face's measures at the font's size.
+    private def measures: () -> Measures
+
+    # The shapes of the face's characters.
+    private def letterforms: () -> Letterforms
 
     private def printed: () -> Array[String]
   end
