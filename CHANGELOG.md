@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-28
+
 ### Changed
 
 - **Breaking:** `Fount::Font`, `Fount::Face`, `Fount::Metrics`, and `Fount::FontFile` no longer have `members` or `with`. `members` listed private parts, and `with` made a broken object. Get another size of a font with `face.at(size)`.
@@ -192,7 +194,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Face#metrics` gives a face's measures in its design units.
 - `Fount::Malformed` is raised for a file that can't be read as a font.
 
-[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.7.3...HEAD
+[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/motive-rb/Fount/releases/tag/v0.8.0
 [0.7.3]: https://github.com/motive-rb/Fount/releases/tag/v0.7.3
 [0.7.2]: https://github.com/motive-rb/Fount/releases/tag/v0.7.2
 [0.7.1]: https://github.com/motive-rb/Fount/releases/tag/v0.7.1
