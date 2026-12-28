@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What to_h and pattern matching give of an object: what it answers in
+  # public. A Data object gives its members, which here are private and hold
+  # the font file's tables. A class that includes this lists the names in a
+  # private class method, +readable+.
+  module Readable : Object
+    # The method that answers each name that isn't its own.
+    ASKED_BY: Hash[Symbol, Symbol]
+
+    # What someone can read of the object, by name.
+    def to_h: () -> Hash[Symbol, untyped]
+            | [K, V] () { (Symbol, untyped) -> [K, V] } -> Hash[K, V]
+
+    # The values of those of +keys+ that someone can read, or of all of them
+    # when +keys+ is nil, as pattern matching asks for them.
+    def deconstruct_keys: (Array[Symbol]? keys) -> Hash[Symbol, untyped]
+
+    # The names of what someone can read.
+    private def readable: () -> Array[Symbol]
+  end
+end

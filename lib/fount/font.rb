@@ -9,6 +9,11 @@ module Fount
     private :measures, :compositor, :letterforms
 
     include Printed
+    include Readable
+
+    def self.readable = %i[em ascent descent line_gap cap_height x_height]
+
+    private_class_method :readable
 
     def em = measures.em
 

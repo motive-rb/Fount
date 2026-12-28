@@ -11,6 +11,12 @@ module Fount
     #   #<Fount::FontFile "/Library/Fonts/Arial Unicode.ttf">
     include Printed
 
+    # to_h and pattern matching give nothing of a font file, whose path is
+    # private.
+    include Readable
+
+    private def self.readable: () -> Array[Symbol]
+
     # The font file at +path+, which is read only when its faces are.
     def self.new: (String path) -> instance
 

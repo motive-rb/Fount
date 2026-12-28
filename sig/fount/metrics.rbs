@@ -5,13 +5,15 @@ module Fount
   # A face's measures, in its design units, of which #units_per_em make
   # an em, as its tables give them. A Font gives them at a size.
   class Metrics < Data
-    # The measures, in the order they print.
-    MEASURES: Array[Symbol]
-
     # Metrics print their measures:
     #
     #   #<Fount::Metrics units_per_em 1000, ascender 800, ...>
     include Printed
+
+    # to_h and pattern matching give the measures.
+    include Readable
+
+    private def self.readable: () -> Array[Symbol]
 
     # The measures that the tables of +tables+ give.
     private def self.new: (Tables tables) -> instance

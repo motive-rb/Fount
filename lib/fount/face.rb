@@ -9,6 +9,11 @@ module Fount
     private :tables, :compositor
 
     include Printed
+    include Readable
+
+    def self.readable = %i[family style weight width italic variations]
+
+    private_class_method :readable
 
     def at(size) = Font.__send__(:new, Measures.new(metrics, size), compositor, letterforms)
 

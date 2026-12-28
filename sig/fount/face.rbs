@@ -11,6 +11,13 @@ module Fount
     #   #<Fount::Face Helvetica Neue Bold, weight 700>
     include Printed
 
+    # to_h and pattern matching give what tells the face from another:
+    # +family+, +style+, +weight+, +width+, +italic+, as #italic? says, and
+    # +variations+.
+    include Readable
+
+    private def self.readable: () -> Array[Symbol]
+
     # The face whose tables are +tables+, and whose text +compositor+
     # sets.
     private def self.new: (Tables tables, Compositor compositor) -> instance

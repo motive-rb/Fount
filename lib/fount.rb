@@ -6,6 +6,7 @@
 require_relative "fount/malformed"
 require_relative "fount/unsupported"
 require_relative "fount/printed"
+require_relative "fount/readable"
 require_relative "fount/bytes"
 require_relative "fount/extent"
 require_relative "fount/open_source"

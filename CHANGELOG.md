@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** `to_h` and pattern matching give what you can read in public, and nothing private. A `Fount::Font` gives `em`, `ascent`, `descent`, `line_gap`, `cap_height`, and `x_height`, where it gave `measures`, `compositor`, and `letterforms`. A `Fount::Face` gives `family`, `style`, `weight`, `width`, `italic`, and `variations`, where it gave `tables` and `compositor`. A face's `metrics` give their measures, where they gave `tables`. A `Fount::FontFile` gives nothing, where it gave `path`.
+
 ## [0.6.6] - 2026-12-28
 
 ### Changed

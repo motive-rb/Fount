@@ -8,6 +8,11 @@ module Fount
     private :path
 
     include Printed
+    include Readable
+
+    def self.readable = []
+
+    private_class_method :readable
 
     def faces = FaceSet.of(Source.new(path)).faces
 

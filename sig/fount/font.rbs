@@ -10,6 +10,16 @@ module Fount
     #   #<Fount::Font Helvetica Neue Bold, weight 700, at 24.0>
     include Printed
 
+    # to_h and pattern matching give the font's measures, by the names of
+    # #em, #ascent, #descent, #line_gap, #cap_height, and #x_height:
+    #
+    #   case font
+    #   in { ascent:, descent: } then ascent + descent
+    #   end
+    include Readable
+
+    private def self.readable: () -> Array[Symbol]
+
     # The font whose measures at its size are +measures+, and whose
     # widths +compositor+ sets, and whose outlines and paths +letterforms+
     # gives.

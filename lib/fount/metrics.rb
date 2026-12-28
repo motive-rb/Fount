@@ -8,9 +8,12 @@ module Fount
     private_class_method :new, :[]
     private :tables
 
-    MEASURES = %i[units_per_em ascender descender line_gap cap_height x_height].freeze
-
     include Printed
+    include Readable
+
+    def self.readable = %i[units_per_em ascender descender line_gap cap_height x_height]
+
+    private_class_method :readable
 
     def units_per_em = header.units_per_em
 
@@ -30,6 +33,6 @@ module Fount
 
     private def os2_table = tables.found("OS/2")&.then { OS2Table.new(it) }
 
-    private def printed = MEASURES.map { |measure| Printed.words { "#{measure} #{public_send(measure)}" } }
+    private def printed = readable.map { |measure| Printed.words { "#{measure} #{public_send(measure)}" } }
   end
 end
