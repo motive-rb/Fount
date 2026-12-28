@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-28
+
 ### Added
 
 - `Fount::Face#variations` gives the weight, width, and other settings of a variable font that a face measures and draws, by the tag of each axis, such as `{ "wght" => 400.0 }`. It's empty for a font that doesn't vary, so when you ask `Fount::Library#face` for a weight, check `variations.any?`: when it's true, the font file may have that weight although the face is of another.
@@ -130,7 +132,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Face#metrics` gives a face's measures in its design units.
 - `Fount::Malformed` is raised for a file that can't be read as a font.
 
-[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/motive-rb/Fount/releases/tag/v0.6.2
 [0.6.1]: https://github.com/motive-rb/Fount/releases/tag/v0.6.1
 [0.6.0]: https://github.com/motive-rb/Fount/releases/tag/v0.6.0
 [0.5.2]: https://github.com/motive-rb/Fount/releases/tag/v0.5.2
