@@ -21,7 +21,7 @@ module Fount
     attr_reader formats: ValueFormats
 
     # How the records adjust the pair.
-    def adjustment: () -> Adjustment
+    def adjustment: () -> _Adjustment
 
     private def first: () -> ValueRecord
 

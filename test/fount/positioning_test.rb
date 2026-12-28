@@ -59,6 +59,8 @@ class PositioningTest < Minitest::Test
 
   def test_a_later_subtable_kerns_a_pair_the_first_lacks = assert_in_delta 91.0, kerned(Positioning.new(lookups: [[GlyphPairs.new(pairs: { "AV" => -30 }), GlyphPairs.new(pairs: { "To" => -90 })]])).width("To")
 
+  def test_a_pair_that_the_first_subtable_leaves_as_it_is_isnt_kerned_by_a_later_one = assert_in_delta 100.0, kerned(Positioning.new(lookups: [[GlyphPairs.new(pairs: { "AV" => 0 }), GlyphPairs.new(pairs: { "AV" => -50 })]])).width("AV")
+
   def test_each_lookup_adds_its_kerning = assert_in_delta 95.0, kerned(Positioning.new(features: [["kern", [0, 1]]], lookups: [AV, [GlyphPairs.new(pairs: { "AV" => -20 })]])).width("AV")
 
   def test_a_lookup_shared_by_two_kerning_features_kerns_once = assert_in_delta 97.0, kerned(Positioning.new(scripts: { "latn" => [0, 1] }, features: [["kern", [0]], ["kern", [0]]], lookups: [AV])).width("AV")

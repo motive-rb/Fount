@@ -16,14 +16,14 @@ module Fount
 
     def initialize(sets)
       @sets = sets
-      @kerning = {}
+      @records = KeptPairs.new { ValueRecord.kerned(kerning(it)) }
     end
 
     def adjustments(glyphs) =
       # The last glyph kerns with nothing after it.
-      [*glyphs.each_cons(2).map { |pair| ValueRecord.new(Displacement.new(0, 0), kerning(pair)) }, ValueRecord::NONE]
+      [*@records.among(glyphs), ValueRecord::NONE]
 
-    private def kerning(pair) = @kerning.fetch(pair) { @kerning[pair] = sets.sum { it.value(pair) } }
+    private def kerning(pair) = sets.sum { it.value(pair) }
   end
   private_constant :KernTable
 end

@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What a face has read about pairs of glyphs.
+  #
+  # Private to Fount: a caller can't name it.
+  class KeptPairs[V]
+    # How many pairs it keeps at most.
+    ROOM: Integer
+
+    # A number above that of any glyph.
+    GLYPHS: Integer
+
+    @kept: Hash[Integer, V]
+
+    # The block gives what there is to keep about a pair: a glyph and the
+    # glyph after it.
+    def initialize: () { (Array[Integer] pair) -> V } -> void
+
+    # What there is about each of +glyphs+ and the glyph after it, one for
+    # each but the last.
+    def among: (Array[Integer] glyphs) -> Array[V]
+
+    private def of: (Integer first, Integer second) -> V
+  end
+end

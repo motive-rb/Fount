@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- A face keeps the kerning of a limited number of pairs of characters, so a program that measures text for hours doesn't use more and more memory for it. It kept every pair it had measured.
+
 ## [0.6.2] - 2026-12-28
 
 ### Added

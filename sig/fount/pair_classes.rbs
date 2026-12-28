@@ -17,7 +17,7 @@ module Fount
 
     # How the subtable adjusts +pair+, or nil for a pair whose first glyph
     # it doesn't cover.
-    def adjustment: (Array[Integer] pair) -> Adjustment?
+    def adjustment: (Array[Integer] pair) -> _Adjustment?
 
     private def covered: (Integer glyph) -> Integer?
 

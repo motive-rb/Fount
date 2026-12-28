@@ -9,21 +9,19 @@ module Fount
 
     def initialize(subtables)
       @subtables = subtables
-      @adjustments = {}
+      @adjustments = KeptPairs.new { adjustment(it) }
     end
 
-    def apply(glyphs, adjustments) = adjustments.dup.tap { |adjusted| pass(glyphs, adjusted) }
-
-    private def pass(glyphs, adjusted) =
+    def apply(glyphs, adjusted)
       # The next pair the lookup tries starts at the second glyph of the
       # pair before, unless that pair was set whole.
-      glyphs.each_cons(2).with_index.reduce(false) { |whole, (pair, index)| whole ? false : adjustment(pair).add(adjusted, index) }
+      whole = false
+      @adjustments.among(glyphs).each_with_index { |adjustment, index| whole = !whole && adjustment.add(adjusted, index) }
+    end
 
-    private def adjustment(pair) = @adjustments.fetch(pair) { @adjustments[pair] = first_adjustment(pair) }
-
-    private def first_adjustment(pair) =
+    private def adjustment(pair) =
       # The first subtable with an adjustment for a pair gives it.
-      subtables.lazy.filter_map { it.adjustment(pair) }.first || Adjustment::NONE
+      subtables.lazy.filter_map { it.adjustment(pair) }.first || NoAdjustment
   end
   private_constant :PairLookup
 end

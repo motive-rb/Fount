@@ -2,13 +2,25 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
+  # What a lookup does to a pair of glyphs.
+  interface _Adjustment
+    # Adds to the adjustments of the glyphs at +index+ and after it in
+    # +adjustments+, and answers whether that sets the pair whole.
+    def add: (Array[ValueRecord] adjustments, Integer index) -> bool
+  end
+
   # How a pair adjustment adjusts a pair of glyphs' advances, and whether
   # it sets the pair whole.
   #
   # Private to Fount: a caller can't name it.
   class Adjustment < Data
-    # The adjustment of a pair a subtable doesn't adjust.
-    NONE: Adjustment
+    # An adjustment that changes nothing.
+    NOTHING: Adjustment
+
+    # The adjustment that adds +first+ to the first glyph and +second+ to
+    # the second, and sets the pair whole when +whole+: NoAdjustment when that
+    # changes nothing.
+    def self.of: (ValueRecord first, ValueRecord second, bool whole) -> _Adjustment
 
     # The adjustment that adds +first+ to the first glyph and +second+ to
     # the second, and sets the pair whole when +whole+.

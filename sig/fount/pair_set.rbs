@@ -20,7 +20,7 @@ module Fount
 
     # How the set adjusts the pair whose second glyph is +second+, or nil
     # for a glyph it lacks.
-    def adjustment: (Integer second) -> Adjustment?
+    def adjustment: (Integer second) -> _Adjustment?
 
     private def values: (Integer index) -> Values
 

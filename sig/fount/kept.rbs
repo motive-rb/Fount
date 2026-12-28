@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What a face keeps of what it has read, in a limited amount of memory.
+  #
+  # Private to Fount: a caller can't name it.
+  module Kept
+    # A Hash that gives the block's value for a key, and keeps it. It drops
+    # what it has kept before it would have more than +room+ values.
+    def self.up_to: [V] (Integer room) { (untyped key) -> V } -> Hash[untyped, V]
+  end
+end

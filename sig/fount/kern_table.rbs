@@ -7,7 +7,7 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class KernTable
-    @kerning: Hash[Array[Integer], Integer]
+    @records: KeptPairs[ValueRecord]
 
     # The kerning of the table whose bytes are +bytes+.
     def self.of: (Bytes bytes) -> KernTable
@@ -16,7 +16,7 @@ module Fount
     def self.subtables: (Bytes bytes) -> Array[OpenTypeKernSubtable | AppleKernSubtable]
 
     # The kerning of the pairs of +sets+, each added to the others. It
-    # keeps the kerning of each pair it has set.
+    # keeps the kerning of the pairs it has set.
     def initialize: (Array[KernPairs] sets) -> void
 
     # The pairs each subtable kerns.

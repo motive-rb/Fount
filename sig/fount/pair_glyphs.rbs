@@ -16,7 +16,7 @@ module Fount
     attr_reader bytes: Bytes
 
     # How the subtable adjusts +pair+, or nil for a pair it lacks.
-    def adjustment: (Array[Integer] pair) -> Adjustment?
+    def adjustment: (Array[Integer] pair) -> _Adjustment?
 
     private def covered: (Integer glyph) -> Integer?
 

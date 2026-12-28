@@ -5,7 +5,7 @@
 
 module Fount
   class Values < Data.define(:bytes, :at, :formats)
-    def adjustment = Adjustment.new(first, second, formats.whole?)
+    def adjustment = Adjustment.of(first, second, formats.whole?)
 
     private def first = formats.first_record(bytes, at)
 

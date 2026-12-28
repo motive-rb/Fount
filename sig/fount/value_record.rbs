@@ -10,6 +10,10 @@ module Fount
     # The record of a glyph that kerning leaves as it is.
     NONE: ValueRecord
 
+    # The record that adds +advance+ to a glyph's advance, and draws the glyph
+    # where the pen is.
+    def self.kerned: (Integer advance) -> ValueRecord
+
     # The record that shifts where a glyph is drawn by +placement+, and adds
     # +advance+ to its advance.
     def self.new: (Displacement placement, Integer advance) -> instance
@@ -28,6 +32,8 @@ module Fount
     # How far a path moves a glyph set with the pen at +pen+, at +scale+:
     # right, and down.
     def shift: (Float pen, Float scale) -> [Float, Float]
+
+    private def plus: (Displacement shift, Integer units) -> ValueRecord
 
     private def across: (Float scale) -> Float
 

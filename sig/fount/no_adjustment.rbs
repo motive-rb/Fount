@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # How a lookup adjusts a pair of glyphs that it leaves as they are, as it
+  # does most pairs: an Adjustment that takes no time to add.
+  #
+  # Private to Fount: a caller can't name it.
+  module NoAdjustment
+    # Adds nothing to +_adjustments+, and answers false, since the pair isn't
+    # set whole.
+    def self.add: (Array[ValueRecord] _adjustments, Integer _index) -> bool
+  end
+end
