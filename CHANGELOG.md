@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-28
+
 ### Changed
 
 - **Breaking:** `Fount::Library#face` raises `ArgumentError`, not `KeyError`, for a width, a style, or a generic family that isn't one of those it takes, and its message lists them. `KeyError` now means only that no face of the family is there, so if you rescued it for a wrong argument, rescue `ArgumentError`.
@@ -198,7 +200,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Face#metrics` gives a face's measures in its design units.
 - `Fount::Malformed` is raised for a file that can't be read as a font.
 
-[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/motive-rb/Fount/releases/tag/v0.9.0
 [0.8.0]: https://github.com/motive-rb/Fount/releases/tag/v0.8.0
 [0.7.3]: https://github.com/motive-rb/Fount/releases/tag/v0.7.3
 [0.7.2]: https://github.com/motive-rb/Fount/releases/tag/v0.7.2
