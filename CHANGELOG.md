@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.5] - 2026-12-28
+
 ### Changed
 
 - A `Fount::Face` and a `Fount::Font` print on one line, such as `#<Fount::Font Helvetica Neue Bold, weight 700, at 24.0>`, where they printed every table read from the font file, hundreds of thousands of characters.
@@ -148,7 +150,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Face#metrics` gives a face's measures in its design units.
 - `Fount::Malformed` is raised for a file that can't be read as a font.
 
-[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.6.4...HEAD
+[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.6.5...HEAD
+[0.6.5]: https://github.com/motive-rb/Fount/releases/tag/v0.6.5
 [0.6.4]: https://github.com/motive-rb/Fount/releases/tag/v0.6.4
 [0.6.3]: https://github.com/motive-rb/Fount/releases/tag/v0.6.3
 [0.6.2]: https://github.com/motive-rb/Fount/releases/tag/v0.6.2
