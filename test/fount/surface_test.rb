@@ -30,7 +30,7 @@ class SurfaceTest < Minitest::Test
 
   def test_a_face_doesnt_give_the_tables_it_reads = refute_respond_to face, :tables
 
-  def test_a_face_doesnt_give_the_kerning_it_reads = refute_respond_to face, :kerning
+  def test_a_face_doesnt_give_what_sets_its_text = refute_respond_to face, :compositor
 
   def test_a_font_is_made_only_from_a_face = refute_respond_to Fount::Font, :new
 

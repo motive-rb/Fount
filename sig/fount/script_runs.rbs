@@ -6,30 +6,19 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class ScriptRuns < Data
-    # The runs of +text+.
-    def self.of: (String text) -> ScriptRuns
+    # The runs of the text that +sorts+ set.
+    def self.new: (Array[Sort] sorts) -> instance
 
-    # The runs of the characters whose scripts are +scripts+.
-    def self.new: (Array[String] scripts) -> instance
+    def initialize: (Array[Sort] sorts) -> void
 
-    def initialize: (Array[String] scripts) -> void
+    # The sort of each letter of the text.
+    attr_reader sorts: Array[Sort]
 
-    # The script of each character.
-    attr_reader scripts: Array[String]
+    # Each run's script, and its sorts. A character of no script takes the
+    # script of the characters around it, or in a text without any script, the
+    # default one.
+    def each: () -> Enumerator[[String, Array[Sort]], void]
 
-    # Each run's script, and the range of its characters' indices.
-    def each: () -> Array[[String, Range[Integer]]]
-
-    private def runs: () -> Array[Range[Integer]]
-
-    private def run: (Integer index) -> Range[Integer]
-
-    private def boundaries: () -> Array[Integer]
-
-    private def changes: () -> Array[Integer]
-
-    private def same?: (Integer index) -> bool
-
-    private def script_at: (Integer index) -> String
+    private def first: () -> String
   end
 end

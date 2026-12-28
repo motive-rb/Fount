@@ -36,6 +36,10 @@ class ReadingKerningTest < Minitest::Test
 
   def test_a_face_reads_a_pair_of_its_kerning_table_once = assert_no_rereads("kern", KERNED)
 
+  def test_a_face_reads_the_glyph_of_a_letter_once = assert_no_rereads("cmap", KERNED)
+
+  def test_a_face_reads_the_advance_of_a_letter_once = assert_no_rereads("hmtx", KERNED)
+
   def test_a_face_reads_the_kerning_of_a_pair_it_has_not_set_before
     face = face(POSITIONED)
     face.at(10).width("AV")

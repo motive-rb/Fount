@@ -59,6 +59,13 @@ module Fount
     # character at a time.
     #
     #   font.width("Jose\u0301") == font.width("Jos\u00E9")
+    #
+    # The first text you measure in a face can take longer than the rest,
+    # because Fount reads each letter, and the kerning of each pair of them,
+    # from the font file the first time a text has it. The Face keeps them for
+    # its fonts of every size, so measure with one Face instead of reading its
+    # font file again. It keeps a limited number, so its memory doesn't go on
+    # growing.
     def width: (String text) -> Float
 
     # A Letter for each character of +text+, in order, spaces included, with

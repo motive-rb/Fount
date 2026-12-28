@@ -49,6 +49,8 @@ class AccentsTest < Minitest::Test
 
   def test_a_letter_with_an_accent_that_no_one_character_has_is_set_in_parts = assert_equal ["e", ACUTE, "\u0302"], font.letters("e#{ACUTE}\u0302").map(&:string)
 
+  def test_a_letter_with_more_accents_than_any_one_character_has_is_set_in_parts = assert_equal ["V", "e", *[ACUTE] * 9], font.letters("Ve#{ACUTE * 9}").map(&:string)
+
   def test_the_accents_of_a_letter_can_be_written_in_either_order
     font = font(Foundry.new(glyphs: { "ệ" => 500 }))
 

@@ -2,17 +2,16 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  # One glyph set in a Run, as a sort is one piece of metal type: how far
-  # it moves the pen, its advance, and the kerning after it, in design
-  # units.
+  # One letter of a face and how far its glyph moves the pen, its advance, in
+  # design units: what one piece of metal type is. A text can use a sort many
+  # times.
   #
   # Private to Fount: a caller can't name it.
   class Sort < Data
-    # The letter +cast+, whose glyph moves the pen +advance+, with +kerning+
-    # added to it.
-    def self.new: (CastLetter cast, Integer advance, ValueRecord kerning) -> instance
+    # The letter +cast+, whose glyph moves the pen +advance+.
+    def self.new: (CastLetter cast, Integer advance) -> instance
 
-    def initialize: (CastLetter cast, Integer advance, ValueRecord kerning) -> void
+    def initialize: (CastLetter cast, Integer advance) -> void
 
     # The letter the sort sets, and its glyph.
     attr_reader cast: CastLetter
@@ -20,23 +19,19 @@ module Fount
     # How far the glyph moves the pen.
     attr_reader advance: Integer
 
-    # What kerning adds to the glyph.
-    attr_reader kerning: ValueRecord
-
     # Where the pen is after the glyph is set at +pen+, at +scale+, the
-    # size of a design unit: moved by its advance scaled, and then by its
-    # kerning scaled.
-    def set: (Float pen, Float scale) -> Float
+    # size of a design unit: moved by its advance scaled, and then by what
+    # +kerning+ adds scaled.
+    def set: (Float pen, ValueRecord kerning, Float scale) -> Float
 
-    # The pen's move when the glyph is set at +pen+, at +scale+.
-    def move: (Float pen, Float scale) -> PenMove
-
-    # What of the text the sort sets.
+    # What of the text the sort sets, as a copy.
     def string: () -> String
+
+    # The OpenType tag of the letter's script, or nil for a character of no
+    # script.
+    def script: () -> String?
 
     # The index in the face of the glyph the sort sets.
     def glyph: () -> Integer
-
-    private def kerned: () -> Integer
   end
 end

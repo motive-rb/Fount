@@ -7,25 +7,30 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class PenMove < Data
-    # The move of the pen from +from+ to +to+ as it sets +sort+.
-    def self.new: (Sort sort, Float from, Float to) -> instance
+    # The move of the pen as it sets +sort+, which +kerning+ adjusts: from the
+    # first of +stops+ to the second.
+    def self.new: (Sort sort, ValueRecord kerning, Array[Float] stops) -> instance
 
-    def initialize: (Sort sort, Float from, Float to) -> void
+    def initialize: (Sort sort, ValueRecord kerning, Array[Float] stops) -> void
 
     # The sort the move sets.
     attr_reader sort: Sort
 
-    # Where the pen is before the move.
-    attr_reader from: Float
+    # What kerning adds to the sort.
+    attr_reader kerning: ValueRecord
 
-    # Where the pen is after the move.
-    attr_reader to: Float
+    # Where the pen is before the move, and after it.
+    attr_reader stops: Array[Float]
 
-    # The letter that moves the pen so: it starts at #from, and its advance
-    # is how far the pen goes from there to #to.
+    # The letter that moves the pen so: it starts where the pen is before the
+    # move, and its advance is how far the pen goes.
     def letter: () -> Letter
 
     # The sort's glyph where it is drawn at +scale+.
     def placed: (Float scale) -> PlacedGlyph
+
+    private def from: () -> Float
+
+    private def to: () -> Float
   end
 end

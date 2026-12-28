@@ -20,15 +20,6 @@ module Fount
 
     DEFAULT = "DFLT"
 
-    def self.each(text) = filled(forward(text.encode(Encoding::UTF_8).each_char.map { of(it) }))
-
-    def self.filled(scripts) =
-      # A character of no script takes the script of the one before it, or
-      # at the start of the text, of the first that has one.
-      (scripts.compact.first || DEFAULT).then { |first| scripts.map { it || first } }
-
-    def self.forward(scripts) = scripts.each_with_object([]) { |script, filled| filled << (script || filled.last) }
-
     def self.of(char) = COMMON.match?(char) ? nil : tag(char)
 
     def self.tag(char) = TAGS.find { |_, pattern| pattern.match?(char) }&.first || DEFAULT

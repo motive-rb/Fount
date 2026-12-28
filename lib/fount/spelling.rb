@@ -5,8 +5,6 @@
 
 module Fount
   class Spelling < Data.define(:string)
-    def self.each(text) = text.split(/(\p{Cf})/).flat_map { it.to_s.grapheme_clusters }.map { new(it) }
-
     def cast(map) = (string.length > 1) ? together(map) : apart(map)
 
     private def together(map) = whole(map).reject(&:missing?).then { it.empty? ? apart(map) : it }

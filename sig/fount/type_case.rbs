@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The sorts of a face, as a printer's type case has a compartment for each
+  # letter. A letter is cast the first time a text has it, and kept.
+  #
+  # Private to Fount: a caller can't name it.
+  class TypeCase
+    # How many spellings of letters it keeps the sorts of, at most.
+    ROOM: Integer
+
+    @tables: Tables
+
+    @sorts: Hash[String, Array[Sort]]
+
+    # The type case of the face whose tables are +tables+.
+    def initialize: (Tables tables) -> void
+
+    # The sorts that set +text+, a string in any encoding, in order.
+    def sorts: (String text) -> Array[Sort]
+
+    private def cast: (String spelling) -> Array[Sort]
+
+    private def letters: (String spelling) -> Array[CastLetter]
+
+    private def advances: () -> HorizontalMetrics
+  end
+end

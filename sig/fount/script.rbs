@@ -20,17 +20,6 @@ module Fount
     # script it has no tag for, or of no script at all.
     DEFAULT: String
 
-    # The script of each character of +text+, in any encoding: its own,
-    # the default script for a script the gem doesn't tell apart, or for
-    # a character of no script, the script of the characters around it.
-    def self.each: (String text) -> Array[String]
-
-    # +scripts+, each nil the first script of them, or the default.
-    def self.filled: (Array[String?] scripts) -> Array[String]
-
-    # +scripts+, each nil the script before it, if there is one.
-    def self.forward: (Array[String?] scripts) -> Array[String?]
-
     # The script of +char+, or nil for a character of no script.
     def self.of: (String char) -> String?
 

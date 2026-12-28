@@ -4,21 +4,20 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class Compositor < Data.define(:tables, :kerning)
-    def run(text) = cast(text).then { set(it, it.map(&:glyph), CastLetter.characters(it)) }
+  class Compositor
+    def initialize(tables)
+      @type_case = TypeCase.new(tables)
+      @kerning = Kerning.new(tables)
+    end
 
-    private def set(cast, glyphs, text) = Run.of(cast, advances.advances(glyphs), adjustments(text, glyphs))
+    def run(text) = @type_case.sorts(text).then { Run.new(it, kerning(it)) }
 
-    private def adjustments(text, glyphs) =
+    private def kerning(sorts) =
       # Chrome sets each run of a script apart, so no pair kerns across two
       # runs.
-      ScriptRuns.of(text).each.flat_map { |script, run| kerned(script, glyphs[run].to_a) }
+      ScriptRuns.new(sorts).each.flat_map { |script, run| kerned(script, run.map(&:glyph)) }
 
-    private def kerned(script, glyphs) = kerning.for(script).adjustments(glyphs)
-
-    private def cast(text) = CharacterMap.new(tables["cmap"]).cast(text)
-
-    private def advances = HorizontalMetrics.of(tables)
+    private def kerned(script, glyphs) = @kerning.for(script).adjustments(glyphs)
   end
   private_constant :Compositor
 end

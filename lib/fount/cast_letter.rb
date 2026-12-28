@@ -4,10 +4,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class CastLetter < Data.define(:string, :character, :glyph)
-    def self.of(character, map, string = character) = new(string, character, map.glyph(character.ord))
-
-    def self.characters(letters) = letters.map(&:character).join
+  class CastLetter < Data.define(:string, :glyph, :script)
+    def self.of(character, map, string = character) = new(string, map.glyph(character.ord), Script.of(character))
 
     def missing? = glyph.zero?
   end

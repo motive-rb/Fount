@@ -4,21 +4,22 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class Run < Data.define(:sorts)
-    def self.of(cast, advances, kerning) = new(cast.each_with_index.map { |letter, index| Sort.new(letter, advances.fetch(index), kerning.fetch(index)) })
-
-    def width(scale) =
-      # Array#sum would compensate for rounding as it adds, which Core Text
-      # doesn't.
-      sorts.reduce(0.0) { |pen, sort| sort.set(pen, scale) }
+  class Run < Data.define(:sorts, :kerning)
+    def width(scale) = stops(scale).fetch(-1)
 
     def letters(scale) = moves(scale).map(&:letter)
 
     def placed(scale) = moves(scale).map { it.placed(scale) }
 
-    private def moves(scale)
+    private def moves(scale) = stops(scale).each_cons(2).map.with_index { |stops, index| move(index, stops) }
+
+    private def move(index, stops) = PenMove.new(sorts.fetch(index), kerning.fetch(index), stops)
+
+    private def stops(scale)
+      # Array#sum would compensate for rounding as it adds, which Core Text
+      # doesn't.
       pen = 0.0
-      sorts.map { |sort| sort.move(pen, scale).tap { pen = it.to } }
+      [pen, *sorts.map.with_index { |sort, index| pen = sort.set(pen, kerning.fetch(index), scale) }]
     end
   end
   private_constant :Run

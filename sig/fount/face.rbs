@@ -5,16 +5,17 @@ module Fount
   # One face of a typeface, such as Avenir Next Bold, as a font file
   # holds it.
   class Face < Data
-    # The face whose tables are +tables+, and whose kerning is +kerning+.
-    private def self.new: (Tables tables, Kerning kerning) -> instance
+    # The face whose tables are +tables+, and whose text +compositor+
+    # sets.
+    private def self.new: (Tables tables, Compositor compositor) -> instance
 
-    def initialize: (Tables tables, Kerning kerning) -> void
+    def initialize: (Tables tables, Compositor compositor) -> void
 
     # The face's tables, each read from the font file when first needed.
     private attr_reader tables: Tables
 
-    # The face's kerning, which keeps what it has read.
-    private attr_reader kerning: Kerning
+    # What sets text in the face, at any size. It keeps what it has read.
+    private attr_reader compositor: Compositor
 
     # The face at +size+, in any unit: the Font that measures it.
     #
@@ -139,8 +140,6 @@ module Fount
     #   library.face(:system_ui, weight: 700).variations["wght"] # => 400.0
     #   library.face("Times New Roman").variations               # => {}
     def variations: () -> Hash[String, Float]
-
-    private def compositor: () -> Compositor
 
     private def letterforms: () -> Letterforms
 

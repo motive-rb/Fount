@@ -19,7 +19,7 @@ module Fount
 
     def names = @source.names(self["name"])
 
-    def face = Face.__send__(:new, self, Kerning.new(self))
+    def face = Face.__send__(:new, self, Compositor.new(self))
 
     def metrics = Metrics.__send__(:new, self)
   end

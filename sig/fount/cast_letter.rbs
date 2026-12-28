@@ -11,27 +11,24 @@ module Fount
     # sets.
     def self.of: (String character, GroupMapping | SegmentMapping | Unmapped map, ?String string) -> CastLetter
 
-    # The characters whose glyphs set +letters+, as one string.
-    def self.characters: (Array[CastLetter] letters) -> String
-
     # Whether the face lacks the letter's character, so its glyph is the
     # missing glyph.
     def missing?: () -> bool
 
-    # The letter of +string+ that the glyph at index +glyph+, the glyph of
-    # +character+, sets.
-    def self.new: (String string, String character, Integer glyph) -> instance
+    # The letter of +string+ that the glyph at index +glyph+ sets, whose
+    # character is of the script tagged +script+.
+    def self.new: (String string, Integer glyph, String? script) -> instance
 
-    def initialize: (String string, String character, Integer glyph) -> void
+    def initialize: (String string, Integer glyph, String? script) -> void
 
     # What of the text the glyph sets, in UTF-8.
     attr_reader string: String
 
-    # The character whose glyph sets it: #string, or the one character for
-    # the whole letter that #string spells.
-    attr_reader character: String
-
     # The glyph's index in the face.
     attr_reader glyph: Integer
+
+    # The OpenType tag of the script of the character whose glyph sets it, or
+    # nil for a character of no script.
+    attr_reader script: String?
   end
 end

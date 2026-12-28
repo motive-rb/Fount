@@ -7,8 +7,6 @@ module Fount
   class HorizontalMetrics < Data.define(:bytes, :count)
     def self.of(tables) = new(tables["hmtx"], HorizontalHeader.new(tables["hhea"]).metric_count)
 
-    def advances(glyphs) = glyphs.map { advance(it) }
-
     def advance(glyph) =
       # A glyph past the long metrics is as wide as the last of them.
       bytes.uint16_at(4 * [glyph, last].min)

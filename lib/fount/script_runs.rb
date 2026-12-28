@@ -4,22 +4,15 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class ScriptRuns < Data.define(:scripts)
-    def self.of(text) = new(Script.each(text))
+  class ScriptRuns < Data.define(:sorts)
+    def each
+      # A character of no script takes the script of the one before it, or
+      # at the start of the text, of the first that has one.
+      script = first
+      sorts.chunk { script = it.script || script }
+    end
 
-    def each = runs.map { |run| [scripts.fetch(run.begin), run] }
-
-    private def runs = (0...(boundaries.size - 1)).map { run(it) }
-
-    private def run(index) = (boundaries.fetch(index))...(boundaries.fetch(index + 1))
-
-    private def boundaries = [0, *changes, scripts.size].uniq
-
-    private def changes = (1...(scripts.size)).reject { same?(it) }
-
-    private def same?(index) = script_at(index) == script_at(index - 1)
-
-    private def script_at(index) = scripts.fetch(index)
+    private def first = sorts.find(&:script)&.script || Script::DEFAULT
   end
   private_constant :ScriptRuns
 end

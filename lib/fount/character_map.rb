@@ -9,7 +9,7 @@ module Fount
 
     def glyphs(text) = cast(text).map(&:glyph)
 
-    def cast(text) = mapping.then { |map| Spelling.each(text.encode(Encoding::UTF_8)).flat_map { it.cast(map) } }
+    def cast(text) = mapping.then { |map| Spellings.in(text.encode(Encoding::UTF_8)).flat_map { Spelling.new(it).cast(map) } }
 
     private def mapping = choice&.mapping || UNMAPPED
 

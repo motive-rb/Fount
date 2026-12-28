@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # How a text spells each of its letters: as one character, or as several.
+  #
+  # Private to Fount: a caller can't name it.
+  module Spellings
+    # What can follow the first character of a letter that Unicode also has as
+    # one character: a combining mark, or a vowel or a last consonant of a
+    # script whose letters join into syllables, such as Hangul.
+    FOLLOWING: Regexp
+
+    # The most characters that Unicode takes to write such a letter.
+    LONGEST: Integer
+
+    # The spelling of each letter of +text+, a UTF-8 string, in order, each no
+    # longer than LONGEST.
+    #
+    # A grapheme cluster takes in a format character beside its letter,
+    # such as a zero width non-joiner, which would keep NFC from giving
+    # one character for the letter, so format characters are split off
+    # first.
+    def self.in: (String text) -> Array[String]
+
+    def self.spelled: (String cluster) -> Array[String]
+
+    def self.clusters: (String text) -> Array[String]
+  end
+end

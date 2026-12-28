@@ -23,9 +23,6 @@ module Fount
     # How many glyphs have advances of their own: the long metrics.
     attr_reader count: Integer
 
-    # The advance of each of +glyphs+.
-    def advances: (Array[Integer] glyphs) -> Array[Integer]
-
     # The advance of +glyph+: its own, or the last of the long metrics'
     # for a glyph past them. Raises Malformed when there are no long
     # metrics.

@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  class Face < Data.define(:tables, :kerning)
+  class Face < Data.define(:tables, :compositor)
     private_class_method :new, :[]
-    private :tables, :kerning
+    private :tables, :compositor
 
     def at(size) = Font.__send__(:new, Measures.new(metrics, size), compositor, letterforms)
 
@@ -29,8 +29,6 @@ module Fount
     def italic? = identity.italic?
 
     def variations = VariationTable.of(tables).defaults
-
-    private def compositor = Compositor.new(tables, kerning)
 
     private def letterforms = Letterforms.new(tables)
 

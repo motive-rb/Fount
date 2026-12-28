@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `Fount::Font#width` takes less than a tenth as long as in 0.6.3, and gives the same width, so you can lay out a paragraph while a window changes size, or ask where words are on each frame of a film. `letters` is faster too. A face reads each letter from its font file once, so the first text you measure in it can take longer than the rest.
+
 ## [0.6.3] - 2026-12-28
 
 ### Changed

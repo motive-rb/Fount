@@ -15,6 +15,13 @@ class LettersTest < Minitest::Test
 
   def test_there_is_one_entry_for_each_character_spaces_included = assert_equal ["A", " ", "V", " "], font.letters("A V ").map(&:string)
 
+  def test_a_caller_may_change_the_string_of_a_letter
+    font = font(LETTERS)
+    font.letters("A").first.string << "!"
+
+    assert_equal ["A"], font.letters("A").map(&:string)
+  end
+
   def test_an_empty_string_has_no_letters = assert_empty font.letters("")
 
   def test_the_first_letter_starts_at_0 = assert_equal 0.0, font.letters("AV").first.x
