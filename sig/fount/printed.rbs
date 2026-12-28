@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # What a Face and a Font print: their class, and what tells one from
+  # another, on one line. Printing never raises an error, so a part that can't
+  # be read from a damaged or missing font file is left out.
+  #
+  # A Data object lists its members when printed, in a Face's and a Font's the
+  # font file's tables, and pp and irb list them whatever #inspect gives.
+  module Printed : Object
+    # What can print #inspect, as PP does.
+    interface _Printer
+      # Prints +text+ as it is.
+      def text: (String text) -> void
+    end
+
+    # What the block gives, as words that can stand on one line of UTF-8, or
+    # "" when it raises an error.
+    def self.words: () { () -> _ToS } -> String
+
+    private def self.one_line: (String text) -> String
+
+    # The one line that stands for the object.
+    def inspect: () -> String
+
+    # The same line as #inspect.
+    def to_s: () -> String
+
+    # Prints #inspect for pp and irb.
+    def pretty_print: (_Printer printer) -> void
+
+    # The parts of the line after the class's name.
+    private def printed: () -> Array[String]
+
+    private def headed: (String line) -> String
+  end
+end

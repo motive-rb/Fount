@@ -5,6 +5,11 @@ module Fount
   # A face at a size, as a font of metal type was: its measures in the
   # unit of #size, which can be pixels, points, or any other.
   class Font < Data
+    # A font prints what its Face does, and its size:
+    #
+    #   #<Fount::Font Helvetica Neue Bold, weight 700, at 24.0>
+    include Printed
+
     # The font whose measures at its size are +measures+, and whose
     # widths +compositor+ sets, and whose outlines and paths +letterforms+
     # gives.
@@ -136,5 +141,7 @@ module Fount
 
     # How long a design unit is at the font's size.
     private def scale: () -> Float
+
+    private def printed: () -> Array[String]
   end
 end

@@ -8,6 +8,8 @@ module Fount
     private_class_method :new, :[]
     private :measures, :compositor, :letterforms
 
+    include Printed
+
     def em = measures.em
 
     def ascent = measures.ascent
@@ -31,5 +33,7 @@ module Fount
     private def run(text) = compositor.run(text)
 
     private def scale = measures.scale
+
+    private def printed = [*Caption.new(letterforms.tables).parts, "at #{em}"]
   end
 end

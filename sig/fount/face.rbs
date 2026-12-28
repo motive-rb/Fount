@@ -5,6 +5,12 @@ module Fount
   # One face of a typeface, such as Avenir Next Bold, as a font file
   # holds it.
   class Face < Data
+    # A face prints its family, its style, and its weight, and one from a
+    # variable font also the other settings it measures, by their tags:
+    #
+    #   #<Fount::Face Helvetica Neue Bold, weight 700>
+    include Printed
+
     # The face whose tables are +tables+, and whose text +compositor+
     # sets.
     private def self.new: (Tables tables, Compositor compositor) -> instance
@@ -146,5 +152,7 @@ module Fount
     private def identity: () -> Identity
 
     private def names: () -> FaceNames
+
+    private def printed: () -> Array[String]
   end
 end

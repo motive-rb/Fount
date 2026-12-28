@@ -8,6 +8,8 @@ module Fount
     private_class_method :new, :[]
     private :tables, :compositor
 
+    include Printed
+
     def at(size) = Font.__send__(:new, Measures.new(metrics, size), compositor, letterforms)
 
     def outline(character) = letterforms.outline(character, 1.0)
@@ -35,5 +37,7 @@ module Fount
     private def identity = Identity.new(tables)
 
     private def names = identity.names
+
+    private def printed = Caption.new(tables).parts
   end
 end

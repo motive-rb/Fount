@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The words that stand for a face in print: its family and style, its
+  # weight, and the other settings of a variable font that it measures.
+  class Caption < Data
+    # The words for the face whose tables are +tables+.
+    def self.new: (Tables tables) -> instance
+
+    def initialize: (tables: Tables) -> void
+
+    # The tables of the face that is printed.
+    attr_reader tables: Tables
+
+    # The words, leaving out any that can't be read from the font file.
+    def parts: () -> Array[String]
+
+    private def name: () -> String
+
+    private def family: () -> String
+
+    private def style: () -> String
+
+    private def weight: () -> String
+
+    private def settings: () -> String
+
+    private def others: () -> Hash[String, Float]
+
+    private def names: () -> FaceNames
+
+    private def identity: () -> Identity
+  end
+end

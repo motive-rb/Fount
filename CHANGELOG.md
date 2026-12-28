@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- A `Fount::Face` and a `Fount::Font` print on one line, such as `#<Fount::Font Helvetica Neue Bold, weight 700, at 24.0>`, where they printed every table read from the font file, hundreds of thousands of characters.
+
 ## [0.6.4] - 2026-12-28
 
 ### Changed
