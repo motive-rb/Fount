@@ -41,11 +41,18 @@ module Fount
       system_ui: ["Adwaita Sans", "Ubuntu Sans", "Cantarell", *SANS_SERIF].freeze,
     }.freeze
 
+    OPTION = Option.new(:family, MACOS, ["a family's name"])
+
     def self.on(platform) = new(platform.pick(macos: MACOS, windows: WINDOWS, others: OTHERS))
 
     def self.standard = on(Platform.standard)
 
-    def names(family) = family.is_a?(Symbol) ? families.fetch(family, []) : [family]
+    def names(family) = family.is_a?(Symbol) ? stand_ins(family) : [family]
+
+    private def stand_ins(generic)
+      OPTION.fetch(generic)
+      families.fetch(generic, [])
+    end
   end
   private_constant :GenericFamilies
 end

@@ -54,7 +54,9 @@ class GenericFamiliesTest < Minitest::Test
 
   def test_a_string_stands_for_the_family_of_that_name = assert_equal ["serif"], on("darwin25").names("serif")
 
-  def test_a_symbol_that_is_no_generic_family_stands_for_none = assert_empty on("darwin25").names(:emoji)
+  def test_a_symbol_that_is_no_generic_family_is_refused = assert_raises(ArgumentError) { on("darwin25").names(:emoji) }
+
+  def test_a_generic_family_that_the_system_has_no_usual_choice_for_stands_for_none = assert_empty on("mswin").names(:ui_serif)
 
   def test_the_standard_families_are_this_systems = assert_equal on(RbConfig::CONFIG["host_os"]), Fount.const_get(:GenericFamilies).standard
 end

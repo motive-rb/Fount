@@ -113,10 +113,16 @@ module Fount
     # A face with several names of an ID, for different platforms and
     # languages, meets the first or second preference when any of them does,
     # in any case. Gives the same Face each time it finds the same one.
-    # Raises KeyError when no face of the family is in the directories, or of
-    # any family that a generic family stands for there; for a Symbol that
-    # isn't one of the generic families; and for a width or a style that
-    # isn't one of those listed.
+    # Raises KeyError only when no face of the family is in the directories,
+    # or of any family that a generic family stands for there, so you can
+    # rescue it to fall back to another family. A width, a style, or a generic
+    # family that isn't one of those listed is an ArgumentError, which says
+    # what the argument takes.
+    #
+    # The library passes over a font file that it can't read as a font. It
+    # keeps what it has read, so a font file that has changed or gone since
+    # can raise Malformed, or a SystemCallError such as Errno::ENOENT, as
+    # FontFile#faces does.
     #
     #   library.face("Helvetica Neue", width: :condensed, weight: 700)
     #   library.face(:monospace, style: :italic)

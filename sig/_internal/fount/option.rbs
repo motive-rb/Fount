@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # An argument that takes one of a set of values.
+  #
+  # Private to Fount: a caller can't name it.
+  class Option < Data
+    # The argument +name+, which takes each key of +values+, and whatever else
+    # +others+ describes.
+    def self.new: (Symbol name, Hash[Symbol, untyped] values, ?Array[String] others) -> instance
+
+    def initialize: (name: Symbol, values: Hash[Symbol, untyped], ?others: Array[String]) -> void
+
+    # The argument's name.
+    attr_reader name: Symbol
+
+    # What each value it takes stands for.
+    attr_reader values: Hash[Symbol, untyped]
+
+    # What else it takes, in words.
+    attr_reader others: Array[String]
+
+    # What +value+ stands for, or ArgumentError when the argument doesn't
+    # take it.
+    def fetch: (untyped value) -> untyped
+
+    # Everything it takes, in words.
+    private def listed: () -> String
+
+    private def words: () -> Array[String]
+  end
+end

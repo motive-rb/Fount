@@ -9,7 +9,9 @@ module Fount
 
     STYLES = { normal: false, italic: true, oblique: true }.freeze
 
-    def self.of(style) = new(STYLES.fetch(style))
+    OPTION = Option.new(:style, STYLES)
+
+    def self.of(style) = new(OPTION.fetch(style))
 
     # A family without a face of the slant asked for gives its others.
     private def rank(listing) = (listing.italic == italic) ? 0 : 1

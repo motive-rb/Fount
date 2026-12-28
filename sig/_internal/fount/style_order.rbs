@@ -13,7 +13,10 @@ module Fount
     # italic faces from oblique ones.
     STYLES: Hash[Symbol, bool]
 
-    # The order for +style+: :normal, :italic, or :oblique. Raises KeyError
+    # The style argument, which takes each of STYLES.
+    OPTION: Option
+
+    # The order for +style+: :normal, :italic, or :oblique. ArgumentError
     # for a style STYLES lacks.
     def self.of: (Symbol style) -> StyleOrder
 

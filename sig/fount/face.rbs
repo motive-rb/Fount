@@ -4,6 +4,11 @@
 module Fount
   # One face of a typeface, such as Avenir Next Bold, as a font file
   # holds it.
+  #
+  # A Face reads its font file as it's needed, so a method that reads it can
+  # raise long after you found the face: Malformed for a file that isn't a
+  # sound font, and a SystemCallError, such as Errno::ENOENT, for one that
+  # can't be read.
   class Face
     private def self.new: () -> bot
 
@@ -42,6 +47,8 @@ module Fount
     # when the glyph runs more than 131,070 bytes of them in all, counting a
     # subroutine each time it's called. The glyph is read from the font's data
     # again at each call.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def outline: (String character) -> Outline
 
     # The face's family, such as "Avenir Next": its typographic family,
@@ -63,18 +70,26 @@ module Fount
     #
     # The faces of a collection can share their names, so the string is
     # a copy, which you may change.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def family: () -> String
 
     # The face's style, such as "Demi Bold Italic": its typographic
     # subfamily, or else its subfamily. Of several names of either, the one
     # that comes first in the order #family takes names in.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def style: () -> String
 
     # Each name of the face's family: its typographic family names and
     # family names, in every language and encoding the gem reads.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def families: () -> Array[String]
 
     # Whether any of #families is +name+, in any case.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def family?: (String name) -> bool
 
     # The face's weight class, from 1 to 1000: 400 is regular and 700
@@ -99,6 +114,8 @@ module Fount
     # so BoldItalic is Bold and Italic. When several names have a word for
     # a weight, the weight comes from the first of them, in the order #style
     # takes names in, and from that name's first such word.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def weight: () -> Integer
 
     # The face's width, as one of the keywords that Library#face takes, from
@@ -106,12 +123,16 @@ module Fount
     # the face's OS/2 table, from 1 to 9, as Library#face lists them. A class
     # below 1 gives :ultra_condensed, and one above 9 gives :ultra_expanded.
     # A face without an OS/2 table is :normal.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def width: () -> Symbol
 
     # Whether the face is italic or oblique: its OS/2 table or its font
     # header says so, its italic angle isn't 0, or one of its style names
     # has the word Italic, Oblique, Inclined, or Slanted. The style names
     # and their words are those #weight describes.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def italic?: () -> bool
 
     # The setting of each axis along which the font file's design varies, by
@@ -126,10 +147,11 @@ module Fount
     #
     # An axis whose lowest and highest settings are the same can't vary, so it
     # isn't here. The face of a font that doesn't vary has an empty Hash.
-    # Raises Malformed for a font file that ends before its last axis does.
     #
     #   library.face(:system_ui, weight: 700).variations["wght"] # => 400.0
     #   library.face("Times New Roman").variations               # => {}
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def variations: () -> Hash[String, Float]
 
     # Whether +other+ is the same face of the same font file: of a file of
@@ -162,11 +184,15 @@ module Fount
 
     # What tells the face from another, by name: `family`, `style`, `weight`,
     # `width`, `italic`, as #italic? says, and `variations`.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def to_h: () -> Hash[Symbol, untyped]
             | [K, V] () { (Symbol, untyped) -> [K, V] } -> Hash[K, V]
 
     # The values that #to_h gives for those of `keys` that it has, or all of
     # them when `keys` is `nil`, as pattern matching asks for them.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def deconstruct_keys: (Array[Symbol]? keys) -> Hash[Symbol, untyped]
   end
 end

@@ -4,28 +4,45 @@
 module Fount
   # A face's measures, in its design units, of which #units_per_em make
   # an em, as its tables give them. A Font gives them at a size.
+  #
+  # A Metrics reads its font file as it's needed, so a method that reads it can
+  # raise long after you found the face: Malformed for a file that isn't a
+  # sound font, and a SystemCallError, such as Errno::ENOENT, for one that
+  # can't be read.
   class Metrics
     private def self.new: () -> bot
 
     # How many design units make an em.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def units_per_em: () -> Integer
 
     # How far the face reaches above its baseline.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def ascender: () -> Integer
 
     # How far the face reaches below its baseline: a negative number.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def descender: () -> Integer
 
     # The gap between one line's descent and the next line's ascent.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def line_gap: () -> Integer
 
     # How tall the face's capital letters stand: the cap height its OS/2 table
     # gives, or the top of its H's outline when the table doesn't give one.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def cap_height: () -> Integer
 
     # How tall the face's lowercase letters without ascenders stand: the
     # x-height its OS/2 table gives, or the top of its x's outline when the
     # table doesn't give one.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def x_height: () -> Integer
 
     # The measures on one line: their class, and each measure:
@@ -43,11 +60,15 @@ module Fount
 
     # The measures, by the names of #units_per_em, #ascender, #descender,
     # #line_gap, #cap_height, and #x_height.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def to_h: () -> Hash[Symbol, untyped]
             | [K, V] () { (Symbol, untyped) -> [K, V] } -> Hash[K, V]
 
     # The values that #to_h gives for those of `keys` that it has, or all of
     # them when `keys` is `nil`, as pattern matching asks for them.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def deconstruct_keys: (Array[Symbol]? keys) -> Hash[Symbol, untyped]
   end
 end

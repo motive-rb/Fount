@@ -6,27 +6,16 @@ module Fount
   # as CSS Fonts 4's font matching does.
   #
   # Private to Fount: a caller can't name it.
-  class FaceTraits < Data
-    # The traits of +width+, +weight+, and +style+, by default CSS's initial
-    # values.
-    def self.new: (?width: Symbol, ?weight: Integer, ?style: Symbol) -> instance
+  class FaceTraits
+    @orders: Array[Narrowing]
 
+    # The traits of +width+, +weight+, and +style+, by default CSS's initial
+    # values. ArgumentError for a width or a style that its order doesn't
+    # take.
     def initialize: (?width: Symbol, ?weight: Integer, ?style: Symbol) -> void
 
-    # The width asked for, one of WidthOrder::WIDTHS.
-    attr_reader width: Symbol
-
-    # The weight asked for.
-    attr_reader weight: Integer
-
-    # The style asked for: :normal, :italic, or :oblique.
-    attr_reader style: Symbol
-
     # The listings of +listings+ whose width, style, and weight come closest
-    # to the traits, in the order they're in. Raises KeyError for a width
-    # WidthOrder::WIDTHS lacks or a style StyleOrder::STYLES lacks.
+    # to the traits, in the order they're in.
     def closest: (Array[Listing] listings) -> Array[Listing]
-
-    private def orders: () -> Array[Narrowing]
   end
 end

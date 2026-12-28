@@ -4,6 +4,11 @@
 module Fount
   # A face at a size, as a font of metal type was: its measures in the
   # unit of #em, its size, which can be pixels, points, or any other.
+  #
+  # A Font reads its font file as it's needed, so a method that reads it can
+  # raise long after you found the face: Malformed for a file that isn't a
+  # sound font, and a SystemCallError, such as Errno::ENOENT, for one that
+  # can't be read.
   class Font
     private def self.new: () -> bot
 
@@ -13,24 +18,34 @@ module Fount
     # How far the font reaches above its baseline: the face's ascender
     # in its horizontal header, rounded to a 65536th of an em, as Core
     # Text rounds it.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def ascent: () -> Float
 
     # How far the font reaches below its baseline, as a positive number,
     # rounded as #ascent is.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def descent: () -> Float
 
     # The gap between one line's descent and the next line's ascent,
     # rounded as #ascent is.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def line_gap: () -> Float
 
     # How tall the font's capital letters stand on its baseline: the cap
     # height its OS/2 table gives, or the top of its H's outline when the
     # table doesn't give one.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def cap_height: () -> Float
 
     # How tall the font's lowercase letters without ascenders stand on
     # its baseline: the x-height its OS/2 table gives, or the top of its
     # x's outline when the table doesn't give one.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def x_height: () -> Float
 
     # How wide +text+ is: the sum of its characters' advances and the
@@ -60,6 +75,8 @@ module Fount
     # its fonts of every size, so measure with one Face instead of reading its
     # font file again. It keeps a limited number, so its memory doesn't go on
     # growing.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def width: (String text) -> Float
 
     # A Letter for each character of +text+, in order, spaces included, with
@@ -77,6 +94,8 @@ module Fount
     # as Floats add up.
     #
     #   font.letters("AVA").map(&:x)
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def letters: (String text) -> Array[Letter]
 
     # The outline of +text+, as one Path: each letter drawn where #letters
@@ -102,6 +121,8 @@ module Fount
     # character of +text+. An empty string has an empty path.
     #
     #   font.path("Cutter").commands
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def path: (String text) -> Path
 
     # The outline of the glyph of +character+, at the font's size.
@@ -128,6 +149,8 @@ module Fount
     # when the glyph runs more than 131,070 bytes of them in all, counting a
     # subroutine each time it's called. The glyph is read from the font's data
     # again at each call.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def outline: (String character) -> Outline
 
     # Whether +other+ is a Font of an equal Face at the same size. A size
@@ -162,11 +185,15 @@ module Fount
     #   case font
     #   in { ascent:, descent: } then ascent + descent
     #   end
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def to_h: () -> Hash[Symbol, untyped]
             | [K, V] () { (Symbol, untyped) -> [K, V] } -> Hash[K, V]
 
     # The values that #to_h gives for those of `keys` that it has, or all of
     # them when `keys` is `nil`, as pattern matching asks for them.
+    #
+    # Raises Malformed and SystemCallError as this class describes.
     def deconstruct_keys: (Array[Symbol]? keys) -> Hash[Symbol, untyped]
   end
 end

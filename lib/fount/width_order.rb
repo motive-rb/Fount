@@ -9,7 +9,9 @@ module Fount
 
     WIDTHS = %i[ultra_condensed extra_condensed condensed semi_condensed normal semi_expanded expanded extra_expanded ultra_expanded].each.with_index(1).to_h.freeze
 
-    def self.of(width) = new(WIDTHS.fetch(width))
+    OPTION = Option.new(:width, WIDTHS)
+
+    def self.of(width) = new(OPTION.fetch(width))
 
     def self.keyword(width_class) = WIDTHS.invert.fetch(width_class.clamp(1, WIDTHS.size))
 

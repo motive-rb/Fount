@@ -22,8 +22,7 @@ module Fount
     # The listing that best matches the request, in the first family of
     # +names+ that has a face. The block gives the listings among which a
     # family's faces are, and is called for no family after that one. Raises
-    # KeyError when none of the families has a face, or for a width or style
-    # the traits don't know.
+    # KeyError when none of the families has a face.
     def among: (Array[String] names) { (String name) -> Array[Listing] } -> Listing
 
     # The best match in the first family of +names+ that has a face, or nil.

@@ -144,11 +144,17 @@ class LibraryTest < Minitest::Test
     assert_raises(KeyError) { library.face("Proof Serif") }
   end
 
-  def test_a_style_the_gem_doesnt_know_is_a_key_error
+  def test_a_style_it_doesnt_take_is_an_argument_error_that_says_what_it_takes
     family("Proof Sans", 400)
 
-    assert_raises(KeyError) { library.face("Proof Sans", style: :slanted) }
+    error = assert_raises(ArgumentError) { library.face("Proof Sans", style: :bold) }
+
+    assert_equal "style: takes :normal, :italic, or :oblique, and not :bold", error.message
   end
+
+  # A caller who falls back to another family on a KeyError would otherwise
+  # never see the mistake.
+  def test_a_style_it_doesnt_take_is_an_argument_error_though_the_family_isnt_there = assert_raises(ArgumentError) { library.face("Proof Serif", style: :bold) }
 
   def test_an_italic_face_is_found_when_italic_is_asked_for
     family("Proof Sans", 400, italic: [400])
@@ -298,10 +304,10 @@ class LibraryTest < Minitest::Test
     assert_equal [400, false], [face.weight, face.italic?]
   end
 
-  def test_a_width_the_gem_doesnt_know_is_a_key_error
-    family("Proof Sans", 400)
+  def test_a_width_it_doesnt_take_is_an_argument_error_that_says_what_it_takes
+    error = assert_raises(ArgumentError) { library.face("Proof Sans", width: "condensed") }
 
-    assert_raises(KeyError) { library.face("Proof Sans", width: :narrow) }
+    assert_equal 'width: takes :ultra_condensed, :extra_condensed, :condensed, :semi_condensed, :normal, :semi_expanded, :expanded, :extra_expanded, or :ultra_expanded, and not "condensed"', error.message
   end
 
   # A face without an OS/2 table, as Apple's Courier is, has no width class.
@@ -376,10 +382,12 @@ class LibraryTest < Minitest::Test
     assert_raises(KeyError) { library.face(:serif) }
   end
 
-  def test_a_symbol_that_is_no_generic_family_is_a_key_error
+  def test_a_symbol_that_is_no_generic_family_is_an_argument_error_that_says_what_it_takes
     family("emoji", 400)
 
-    assert_raises(KeyError) { library.face(:emoji) }
+    error = assert_raises(ArgumentError) { library.face(:emoji) }
+
+    assert_equal "family: takes a family's name, :serif, :sans_serif, :monospace, :cursive, :fantasy, :math, :system_ui, :ui_sans_serif, :ui_serif, :ui_monospace, or :ui_rounded, and not :emoji", error.message
   end
 
   # The listings of the faces of the family +name+ in the files cast for it.

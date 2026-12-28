@@ -39,6 +39,10 @@ module Fount
     # in its order.
     OTHERS: Hash[Symbol, Array[String]]
 
+    # The family argument, which takes a family's name or a generic family.
+    # macOS has a family for every generic family, so its keys list them.
+    OPTION: Option
+
     # The families of +platform+.
     def self.on: (Platform platform) -> GenericFamilies
 
@@ -54,8 +58,11 @@ module Fount
     attr_reader families: Hash[Symbol, Array[String]]
 
     # The names of the families that +family+ stands for: of those of a
-    # generic family given as a Symbol, and none for another Symbol. A
-    # String stands for the family of that name.
+    # generic family given as a Symbol, and none for one the platform has no
+    # usual choice for. A String stands for the family of that name.
+    # ArgumentError for a Symbol that isn't a generic family.
     def names: (String | Symbol family) -> Array[String]
+
+    private def stand_ins: (Symbol generic) -> Array[String]
   end
 end

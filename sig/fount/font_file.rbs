@@ -20,7 +20,9 @@ module Fount
     attr_reader path: String
 
     # The faces the file holds, in the order a collection lists them.
-    # Raises Malformed when the file isn't a font.
+    # Raises Malformed for a file that isn't a sound font, and Ruby's own
+    # errors, which are SystemCallErrors, such as Errno::ENOENT, for one that
+    # can't be read.
     def faces: () -> Array[Face]
 
     # The font file on one line: its class and its path:

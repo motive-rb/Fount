@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking:** `Fount::Font`, `Fount::Face`, `Fount::Metrics`, and `Fount::FontFile` no longer have `members` or `with`. `members` listed private parts, and `with` made a broken object. Get another size of a font with `face.at(size)`.
 - **Breaking:** `Fount::FontFile` has a public `path`, as you gave it, and no longer has `to_h` or pattern matching.
 - **Breaking:** A `Fount::Point` is made with `on_curve:`, and its `to_h` and pattern matching say `on_curve`, where they were `on_curve?:`. `on_curve?` still asks it.
+- **Breaking:** `Fount::Library#face` raises `ArgumentError`, not `KeyError`, for a width, a style, or a generic family that isn't one of those it takes, and its message lists them. `KeyError` now means only that no face of the family is there, so if you rescued it for a wrong argument, rescue `ArgumentError`.
 - **Breaking:** `Fount::Library#directories` gives a frozen array, the library's copy of what you gave it, so changing either no longer changes where the library looks.
 
 ### Fixed

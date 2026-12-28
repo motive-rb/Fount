@@ -14,7 +14,10 @@ module Fount
     # table.
     WIDTHS: Hash[Symbol, Integer]
 
-    # The order for +width+, one of WIDTHS. Raises KeyError for any other.
+    # The width argument, which takes each of WIDTHS.
+    OPTION: Option
+
+    # The order for +width+, one of WIDTHS. ArgumentError for any other.
     def self.of: (Symbol width) -> WidthOrder
 
     # The one of WIDTHS for +width_class+, or for the nearest class that has
