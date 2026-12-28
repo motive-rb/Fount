@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.6] - 2026-12-28
+
 ### Changed
 
 - A `Fount::Library` prints the folders it looks in, a `Fount::FontFile` its path, and a face's `metrics` their measures. Printing one never raises an error.
@@ -154,7 +156,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Face#metrics` gives a face's measures in its design units.
 - `Fount::Malformed` is raised for a file that can't be read as a font.
 
-[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.6.5...HEAD
+[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.6.6...HEAD
+[0.6.6]: https://github.com/motive-rb/Fount/releases/tag/v0.6.6
 [0.6.5]: https://github.com/motive-rb/Fount/releases/tag/v0.6.5
 [0.6.4]: https://github.com/motive-rb/Fount/releases/tag/v0.6.4
 [0.6.3]: https://github.com/motive-rb/Fount/releases/tag/v0.6.3
