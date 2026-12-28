@@ -7,6 +7,22 @@ module Fount
   #
   # Private to Fount: a caller can't name it.
   class CastLetter < Data
+    # Matches a character that Unicode says to ignore, its
+    # Default_Ignorable_Code_Point, such as a soft hyphen. Core Text gives it
+    # no width, whether or not the face has a glyph for it.
+    IGNORABLE: Regexp
+
+    # Whether the letter is such a character.
+    def ignorable?: () -> bool
+
+    # The letter's sort: an IgnorableSort for an ignorable one, and else a
+    # Sort as wide as +advances+ gives its glyph.
+    def sort: (HorizontalMetrics advances) -> (Sort | IgnorableSort)
+
+    # The letter's outline, its glyph's in +outlines+ at +scale+, and empty
+    # for an ignorable one.
+    def outline: (_Outlined outlines, Float scale) -> Outline
+
     # The letter of +string+ that the glyph which +map+ gives +character+
     # sets.
     def self.of: (String character, GroupMapping | SegmentMapping | Unmapped map, ?String string) -> CastLetter

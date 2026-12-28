@@ -14,7 +14,7 @@ module Fount
 
     def sorts(text) = Spellings.in(text.encode(Encoding::UTF_8)).flat_map { @sorts[it] }
 
-    private def cast(spelling) = letters(spelling).map { Sort.new(it, advances.advance(it.glyph)) }
+    private def cast(spelling) = letters(spelling).map { it.sort(advances) }
 
     private def letters(spelling) = CharacterMap.new(@tables["cmap"]).cast(spelling)
 

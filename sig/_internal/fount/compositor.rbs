@@ -19,7 +19,13 @@ module Fount
     # +text+ set in the face.
     def run: (String text) -> Run
 
-    private def kerning: (Array[Sort] sorts) -> Array[ValueRecord]
+    private def kerning: (Array[Sort | IgnorableSort] sorts) -> Array[ValueRecord]
+
+    # What kerning adds to each of +sorts+ that is kerned, in order.
+    private def by_run: (Array[Sort | IgnorableSort] sorts) -> Enumerator[ValueRecord, untyped]
+
+    # What kerning adds to each of +sorts+, run by run.
+    private def runs: (Array[Sort] sorts) -> Array[ValueRecord]
 
     private def kerned: (String script, Array[Integer] glyphs) -> Array[ValueRecord]
   end

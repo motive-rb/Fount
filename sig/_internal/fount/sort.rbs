@@ -33,5 +33,14 @@ module Fount
 
     # The index in the face of the glyph the sort sets.
     def glyph: () -> Integer
+
+    # The sort itself, which is kerned with its neighbors.
+    def kerned: () -> Array[Sort]
+
+    # What kerning adds to the sort, which the block gives.
+    def kerning: () { () -> ValueRecord } -> ValueRecord
+
+    # The sort's glyph, drawn at +at+.
+    def placed: ([Float, Float] at) -> PlacedGlyph
   end
 end

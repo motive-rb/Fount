@@ -9,7 +9,7 @@ module Fount
 
     def letters(scale) = moves(scale).map(&:letter)
 
-    def placed(scale) = moves(scale).map { it.placed(scale) }
+    def placed(scale) = moves(scale).filter_map { it.placed(scale) }
 
     private def moves(scale) = stops(scale).each_cons(2).map.with_index { |stops, index| move(index, stops) }
 

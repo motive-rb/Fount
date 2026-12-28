@@ -12,7 +12,14 @@ module Fount
 
     def run(text) = @type_case.sorts(text).then { Run.new(it, kerning(it)) }
 
-    private def kerning(sorts) =
+    private def kerning(sorts)
+      adjustments = by_run(sorts)
+      sorts.map { |sort| sort.kerning { adjustments.next } }
+    end
+
+    private def by_run(sorts) = runs(sorts.flat_map(&:kerned)).each
+
+    private def runs(sorts) =
       # Chrome sets each run of a script apart, so no pair kerns across two
       # runs.
       ScriptRuns.new(sorts).each.flat_map { |script, run| kerned(script, run.map(&:glyph)) }

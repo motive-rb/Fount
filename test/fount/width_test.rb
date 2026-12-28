@@ -17,6 +17,11 @@ class WidthTest < Minitest::Test
 
   def test_a_character_the_face_lacks_is_as_wide_as_its_missing_glyph = assert_in_delta 110.0, face(AV).at(100).width("AZ")
 
+  # Core Text gives a soft hyphen no width, though most faces have a glyph for it.
+  def test_a_soft_hyphen_has_no_width = assert_in_delta 118.0, face(AV.with(glyphs: { "A" => 600, "V" => 580, "\u00AD" => 333 })).at(100).width("A\u00ADV")
+
+  def test_a_word_joiner_the_face_lacks_has_no_width = assert_in_delta 118.0, face(AV).at(100).width("A\u2060V")
+
   def test_a_glyph_past_the_long_metrics_is_as_wide_as_the_last_of_them = assert_in_delta 120.0, face(Foundry.new(glyphs: { "A" => 600, "V" => 600 }, long_metrics: 2)).at(100).width("AV")
 
   def test_a_face_that_gives_no_glyph_an_advance_is_malformed = assert_raises(Fount::Malformed) { face(AV.with(long_metrics: 0)).at(100).width("AV") }

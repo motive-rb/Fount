@@ -9,12 +9,12 @@ module Fount
   class PenMove < Data
     # The move of the pen as it sets +sort+, which +kerning+ adjusts: from the
     # first of +stops+ to the second.
-    def self.new: (Sort sort, ValueRecord kerning, Array[Float] stops) -> instance
+    def self.new: (Sort | IgnorableSort sort, ValueRecord kerning, Array[Float] stops) -> instance
 
-    def initialize: (Sort sort, ValueRecord kerning, Array[Float] stops) -> void
+    def initialize: (Sort | IgnorableSort sort, ValueRecord kerning, Array[Float] stops) -> void
 
     # The sort the move sets.
-    attr_reader sort: Sort
+    attr_reader sort: Sort | IgnorableSort
 
     # What kerning adds to the sort.
     attr_reader kerning: ValueRecord
@@ -27,7 +27,7 @@ module Fount
     def letter: () -> Letter
 
     # The sort's glyph where it is drawn at +scale+.
-    def placed: (Float scale) -> PlacedGlyph
+    def placed: (Float scale) -> PlacedGlyph?
 
     private def from: () -> Float
 

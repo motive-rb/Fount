@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # The sort of a letter that Unicode says to ignore, such as a soft hyphen:
+  # it has a place among a line's sorts, takes no room, and prints nothing.
+  #
+  # Private to Fount: a caller can't name it.
+  class IgnorableSort < Data
+    # The sort of the letter +cast+.
+    def self.new: (CastLetter cast) -> instance
+
+    def initialize: (CastLetter cast) -> void
+
+    # The letter the sort stands for.
+    attr_reader cast: CastLetter
+
+    # +pen+, where the pen stays.
+    def set: (Float pen, ValueRecord kerning, Float scale) -> Float
+
+    # What of the text the sort stands for, as a copy.
+    def string: () -> String
+
+    # No sorts: the letters on either side of it are kerned with each other.
+    def kerned: () -> Array[Sort]
+
+    # What kerning adds to the sort: nothing, without asking the block.
+    def kerning: () ?{ () -> ValueRecord } -> ValueRecord
+
+    # Nil: there is no glyph to draw.
+    def placed: ([Float, Float] at) -> nil
+  end
+end

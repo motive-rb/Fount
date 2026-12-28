@@ -5,7 +5,7 @@
 
 module Fount
   class Letterforms < Data.define(:tables)
-    def outline(character, scale) = Outlines.of(tables).outline(glyph(character), scale)
+    def outline(character, scale) = letter(character).outline(Outlines.of(tables), scale)
 
     def path(placed, scale) = Path.new(commands(placed, shapes(placed.map(&:glyph), scale)))
 
@@ -17,9 +17,9 @@ module Fount
       glyphs.uniq.to_h { [it, outlines.outline(it, scale)] }
     end
 
-    private def glyph(character) = glyphs(character).then { it.one? ? it.sum : raise(ArgumentError, "an outline is of 1 character, not #{it.size}") }
+    private def letter(character) = cast(character).then { it.one? ? it.first : raise(ArgumentError, "an outline is of 1 character, not #{it.size}") }
 
-    private def glyphs(text) = CharacterMap.new(tables["cmap"]).glyphs(text)
+    private def cast(text) = CharacterMap.new(tables["cmap"]).cast(text)
   end
   private_constant :Letterforms
 end

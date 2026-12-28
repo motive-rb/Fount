@@ -18,6 +18,12 @@ module Fount
     def script = cast.script
 
     def glyph = cast.glyph
+
+    def kerned = [self]
+
+    def kerning = yield
+
+    def placed(at) = PlacedGlyph.new(glyph, at)
   end
   private_constant :Sort
 end

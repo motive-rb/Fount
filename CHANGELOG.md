@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A character that Unicode says to ignore, such as a soft hyphen, a zero-width space or joiner, a word joiner, or a variation selector, takes no room and draws nothing. `Fount::Font#width` could count the width of a hyphen or of the face's missing glyph for one, so text pasted from a web page came out too wide, and centered text stood off center. `letters` still gives a `Fount::Letter` for each, with an advance of 0, the letters on either side are kerned as though it weren't there, and `outline` gives one an empty outline.
+
 ## [0.7.2] - 2026-12-28
 
 ### Changed

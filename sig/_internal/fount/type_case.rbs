@@ -12,15 +12,15 @@ module Fount
 
     @tables: Tables
 
-    @sorts: Hash[String, Array[Sort]]
+    @sorts: Hash[String, Array[Sort | IgnorableSort]]
 
     # The type case of the face whose tables are +tables+.
     def initialize: (Tables tables) -> void
 
     # The sorts that set +text+, a string in any encoding, in order.
-    def sorts: (String text) -> Array[Sort]
+    def sorts: (String text) -> Array[Sort | IgnorableSort]
 
-    private def cast: (String spelling) -> Array[Sort]
+    private def cast: (String spelling) -> Array[Sort | IgnorableSort]
 
     private def letters: (String spelling) -> Array[CastLetter]
 

@@ -19,7 +19,10 @@ module Fount
       # spellings it has set, so a long one would take up its memory.
       (cluster.length > LONGEST) ? cluster.chars : [cluster]
 
-    def self.clusters(text) = text.split(/(\p{Cf})/).flat_map { it.to_s.grapheme_clusters }
+    def self.clusters(text) =
+      # A format character or an ignorable one, such as a variation selector,
+      # is a spelling of its own, so it keeps no letter from being composed.
+      text.split(/(\p{Cf}|\p{Default_Ignorable_Code_Point})/).flat_map { it.to_s.grapheme_clusters }
 
     private_class_method :spelled, :clusters
   end

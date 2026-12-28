@@ -7,12 +7,12 @@ module Fount
   # Private to Fount: a caller can't name it.
   class Run < Data
     # The run of +sorts+, with +kerning+ added to them, one for each.
-    def self.new: (Array[Sort] sorts, Array[ValueRecord] kerning) -> instance
+    def self.new: (Array[Sort | IgnorableSort] sorts, Array[ValueRecord] kerning) -> instance
 
-    def initialize: (Array[Sort] sorts, Array[ValueRecord] kerning) -> void
+    def initialize: (Array[Sort | IgnorableSort] sorts, Array[ValueRecord] kerning) -> void
 
     # A sort for each letter of the string.
-    attr_reader sorts: Array[Sort]
+    attr_reader sorts: Array[Sort | IgnorableSort]
 
     # What kerning adds to each sort.
     attr_reader kerning: Array[ValueRecord]

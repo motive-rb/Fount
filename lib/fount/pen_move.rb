@@ -7,7 +7,7 @@ module Fount
   class PenMove < Data.define(:sort, :kerning, :stops)
     def letter = Letter.new(string: sort.string, x: from, advance: to - from)
 
-    def placed(scale) = PlacedGlyph.new(sort.glyph, kerning.shift(from, scale))
+    def placed(scale) = sort.placed(kerning.shift(from, scale))
 
     private def from = stops.fetch(0)
 
