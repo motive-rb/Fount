@@ -6,6 +6,11 @@ module Fount
   # .ttf or .otf file, or a font collection, such as a .ttc file, which
   # holds several.
   class FontFile < Data
+    # A font file prints its path:
+    #
+    #   #<Fount::FontFile "/Library/Fonts/Arial Unicode.ttf">
+    include Printed
+
     # The font file at +path+, which is read only when its faces are.
     def self.new: (String path) -> instance
 
@@ -17,5 +22,7 @@ module Fount
     # The faces the file holds, in the order a collection lists them.
     # Raises Malformed when the file isn't a font.
     def faces: () -> Array[Face]
+
+    private def printed: () -> Array[String]
   end
 end

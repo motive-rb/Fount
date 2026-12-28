@@ -5,6 +5,12 @@ module Fount
   # The faces of the font files in some directories, found by family,
   # width, weight, and style.
   class Library
+    # A library prints the folders it looks in, and printing it doesn't read
+    # their fonts:
+    #
+    #   #<Fount::Library "/System/Library/Fonts", "/Library/Fonts">
+    include Printed
+
     @directories: Array[String]
 
     @generic_families: GenericFamilies
@@ -135,5 +141,7 @@ module Fount
     private def listings: (String family) -> Array[Listing]
 
     private def files: () -> Array[ListedFile]
+
+    private def printed: () -> Array[String]
   end
 end

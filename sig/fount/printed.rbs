@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Fount
-  # What a Face and a Font print: their class, and what tells one from
+  # What Fount's objects that hold a font file, or what finds one, print: their class, and what tells one from
   # another, on one line. Printing never raises an error, so a part that can't
   # be read from a damaged or missing font file is left out.
   #
@@ -30,7 +30,7 @@ module Fount
     # Prints #inspect for pp and irb.
     def pretty_print: (_Printer printer) -> void
 
-    # The parts of the line after the class's name.
+    # The parts of the line after the class's name. Empty ones are left out.
     private def printed: () -> Array[String]
 
     private def headed: (String line) -> String

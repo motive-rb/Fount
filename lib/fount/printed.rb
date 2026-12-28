@@ -19,7 +19,7 @@ module Fount
 
     private_class_method :one_line
 
-    def inspect = "#<#{headed(printed.join(', '))}>"
+    def inspect = "#<#{headed(printed.reject(&:empty?).join(', '))}>"
 
     def to_s = inspect
 

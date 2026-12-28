@@ -44,6 +44,30 @@ class PrintingTest < Minitest::Test
     assert_equal ["#<Fount::Face>", "#<Fount::Font at 24.0>"], [face.inspect, face.at(24).inspect]
   end
 
+  def test_a_library_a_font_file_and_metrics_print_the_same_with_puts = others.each { assert_equal it.inspect, it.to_s }
+
+  def test_a_library_a_font_file_and_metrics_print_the_same_in_irb = others.each { assert_equal "#{it.inspect}\n", PP.pp(it, +"") }
+
+  def test_a_library_prints_the_folders_it_looks_in = assert_equal '#<Fount::Library "/fonts", "/more fonts">', Fount::Library.new(["/fonts", "/more fonts"]).inspect
+
+  def test_a_library_without_folders_prints_its_class = assert_equal "#<Fount::Library>", Fount::Library.new([]).inspect
+
+  def test_a_library_that_has_printed_hasnt_read_its_fonts
+    library = Fount::Library.new([@folder])
+    library.inspect
+    cast(BOLD.cast)
+
+    assert_equal 700, library.face("Proof Sans").weight
+  end
+
+  def test_a_font_file_prints_its_path = assert_equal '#<Fount::FontFile "/fonts/proof.ttf">', Fount::FontFile.new("/fonts/proof.ttf").inspect
+
+  def test_a_faces_metrics_print_its_measures = assert_equal "#<Fount::Metrics units_per_em 1000, ascender 800, descender -200, line_gap 0, cap_height 700, x_height 500>", face.metrics.inspect
+
+  def test_metrics_leave_out_a_measure_that_cant_be_read = assert_equal "#<Fount::Metrics units_per_em 1000, cap_height 700, x_height 500>", damaged("hhea" => "").metrics.inspect
+
+  private def others = [Fount::Library.new([@folder]), Fount::FontFile.new("proof.ttf"), face.metrics]
+
   private def both = [face(BOLD), face(BOLD).at(24)]
 
   private def damaged(tables) = Fount::FontFile.new(cast(Foundry.sfnt(BOLD.tables.merge(tables), at: 0))).faces.first

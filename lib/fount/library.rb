@@ -5,6 +5,8 @@
 
 module Fount
   class Library
+    include Printed
+
     attr_reader :directories
 
     def initialize(directories = FontDirectories.standard.all)
@@ -26,5 +28,7 @@ module Fount
       files.select { it.family?(family) }.flat_map(&:listings)
 
     private def files = @files ||= directories.flat_map { FontFolder.new(it).files }
+
+    private def printed = directories.map { |directory| Printed.words { directory.to_s.inspect } }
   end
 end

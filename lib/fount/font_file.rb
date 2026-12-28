@@ -7,6 +7,10 @@ module Fount
   class FontFile < Data.define(:path)
     private :path
 
+    include Printed
+
     def faces = FaceSet.of(Source.new(path)).faces
+
+    private def printed = [Printed.words { path.to_s.inspect }]
   end
 end

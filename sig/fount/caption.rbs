@@ -13,7 +13,7 @@ module Fount
     # The tables of the face that is printed.
     attr_reader tables: Tables
 
-    # The words, leaving out any that can't be read from the font file.
+    # The words, with "" for any that can't be read from the font file.
     def parts: () -> Array[String]
 
     private def name: () -> String

@@ -8,6 +8,10 @@ module Fount
     private_class_method :new, :[]
     private :tables
 
+    MEASURES = %i[units_per_em ascender descender line_gap cap_height x_height].freeze
+
+    include Printed
+
     def units_per_em = header.units_per_em
 
     def ascender = lines.ascender
@@ -25,5 +29,7 @@ module Fount
     private def lines = HorizontalHeader.new(tables["hhea"])
 
     private def os2_table = tables.found("OS/2")&.then { OS2Table.new(it) }
+
+    private def printed = MEASURES.map { |measure| Printed.words { "#{measure} #{public_send(measure)}" } }
   end
 end

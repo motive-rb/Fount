@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- A `Fount::Library` prints the folders it looks in, a `Fount::FontFile` its path, and a face's `metrics` their measures. Printing one never raises an error.
+
 ## [0.6.5] - 2026-12-28
 
 ### Changed

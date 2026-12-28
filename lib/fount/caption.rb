@@ -5,7 +5,7 @@
 
 module Fount
   class Caption < Data.define(:tables)
-    def parts = [name, weight, settings].reject(&:empty?)
+    def parts = [name, weight, settings]
 
     private def name = [family, style].reject(&:empty?).join(" ")
 
