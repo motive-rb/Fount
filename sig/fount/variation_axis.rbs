@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # One axis along which a variable font's glyphs vary, such as weight.
+  #
+  # Private to Fount: a caller can't name it.
+  class VariationAxis < Data
+    # The axis whose record in the font variations table starts +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The table's bytes, from the axis's record on.
+    attr_reader bytes: Bytes
+
+    # The axis's four-letter tag, such as "wght".
+    def tag: () -> String
+
+    # The setting of the font's default instance.
+    def default: () -> Float
+
+    # Whether the axis has more than one setting.
+    def varies?: () -> bool
+
+    private def setting: (Integer at) -> Float
+
+    private def fraction: (Integer at) -> Float
+  end
+end

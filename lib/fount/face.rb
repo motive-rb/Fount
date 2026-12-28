@@ -28,6 +28,8 @@ module Fount
 
     def italic? = identity.italic?
 
+    def variations = VariationTable.of(tables).defaults
+
     private def compositor = Compositor.new(tables, kerning)
 
     private def letterforms = Letterforms.new(tables)

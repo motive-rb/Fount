@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Fount::Face#variations` gives the weight, width, and other settings of a variable font that a face measures and draws, by the tag of each axis, such as `{ "wght" => 400.0 }`. It's empty for a font that doesn't vary, so when you ask `Fount::Library#face` for a weight, check `variations.any?`: when it's true, the font file may have that weight although the face is of another.
+
 ## [0.6.1] - 2026-12-27
 
 ### Fixed

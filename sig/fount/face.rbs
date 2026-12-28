@@ -122,6 +122,24 @@ module Fount
     # and their words are those #weight describes.
     def italic?: () -> bool
 
+    # The setting of each axis along which the font file's design varies, by
+    # the axis's tag, for the instance of the font that the face measures and
+    # draws. Tags include "wght" for weight, "wdth" for width, and "opsz" for
+    # optical size. Fount measures and draws a variable font's default
+    # instance, so these are its default settings.
+    #
+    # Look here when you ask Library#face for a weight or a width: a face with
+    # any variations may be of another one, though the font file has the one
+    # you asked for.
+    #
+    # An axis whose lowest and highest settings are the same can't vary, so it
+    # isn't here. The face of a font that doesn't vary has an empty Hash.
+    # Raises Malformed for a font file that ends before its last axis does.
+    #
+    #   library.face(:system_ui, weight: 700).variations["wght"] # => 400.0
+    #   library.face("Times New Roman").variations               # => {}
+    def variations: () -> Hash[String, Float]
+
     private def compositor: () -> Compositor
 
     private def letterforms: () -> Letterforms

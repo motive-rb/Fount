@@ -85,7 +85,10 @@ module Fount
     # weight asked of a family that is installed as variable fonts gives that
     # face. macOS installs the families of :system_ui and of the ui generic
     # families that way: :ui_monospace gives a face of weight 295, and the
-    # others one of weight 400, whatever weight you ask for.
+    # others one of weight 400, whatever weight you ask for. When you ask for a
+    # weight or a width, look at the face's Face#variations: when it has any,
+    # the face may not be what you asked for, and its settings say which
+    # weight and width it measures.
     #
     # +width+ is one of CSS's keywords for a font's width, and each stands
     # for a width class of a face's OS/2 table: :ultra_condensed (1),

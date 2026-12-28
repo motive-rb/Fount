@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  # A face's font variations table, 'fvar', which lists the axes of a
+  # variable font.
+  #
+  # Private to Fount: a caller can't name it.
+  class VariationTable < Data
+    # The bytes of a table without axes.
+    NO_AXES: Bytes
+
+    # The table of the face whose tables are +tables+, or one without axes
+    # when the face has none.
+    def self.of: (Tables tables) -> VariationTable
+
+    # The table whose bytes are +bytes+.
+    def self.new: (Bytes bytes) -> instance
+
+    def initialize: (Bytes bytes) -> void
+
+    # The table's bytes.
+    attr_reader bytes: Bytes
+
+    # The default instance's setting of each axis that varies, by the
+    # axis's tag.
+    def defaults: () -> Hash[String, Float]
+
+    private def axes: () -> Array[VariationAxis]
+
+    private def axis: (Integer at) -> VariationAxis
+
+    private def count: () -> Integer
+
+    private def stride: () -> Integer
+  end
+end
