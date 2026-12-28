@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The reference has a page for each class you can use, and for no private class or module. It's made from the signatures, so it no longer shows the source of Fount's methods.
+
 ## [0.7.1] - 2026-12-28
 
 ### Changed
