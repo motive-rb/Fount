@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-28
+
 ### Changed
 
 - When you type-check against Fount, you get the signatures of the classes you can use, and of no private class or module. Each of those classes declares what you can call on it, such as `inspect` and `to_h`. If your signatures name a private one, such as `Fount::Printed::_Printer`, take it out.
@@ -166,7 +168,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Face#metrics` gives a face's measures in its design units.
 - `Fount::Malformed` is raised for a file that can't be read as a font.
 
-[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/motive-rb/Fount/releases/tag/v0.7.1
 [0.7.0]: https://github.com/motive-rb/Fount/releases/tag/v0.7.0
 [0.6.6]: https://github.com/motive-rb/Fount/releases/tag/v0.6.6
 [0.6.5]: https://github.com/motive-rb/Fount/releases/tag/v0.6.5
