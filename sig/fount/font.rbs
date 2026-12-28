@@ -5,37 +5,7 @@ module Fount
   # A face at a size, as a font of metal type was: its measures in the
   # unit of #size, which can be pixels, points, or any other.
   class Font < Data
-    # A font prints what its Face does, and its size:
-    #
-    #   #<Fount::Font Helvetica Neue Bold, weight 700, at 24.0>
-    include Printed
-
-    # to_h and pattern matching give the font's measures, by the names of
-    # #em, #ascent, #descent, #line_gap, #cap_height, and #x_height:
-    #
-    #   case font
-    #   in { ascent:, descent: } then ascent + descent
-    #   end
-    include Readable
-
-    private def self.readable: () -> Array[Symbol]
-
-    # The font whose measures at its size are +measures+, and whose
-    # widths +compositor+ sets, and whose outlines and paths +letterforms+
-    # gives.
-    private def self.new: (Measures measures, Compositor compositor, Letterforms letterforms) -> instance
-
-    def initialize: (Measures measures, Compositor compositor, Letterforms letterforms) -> void
-
-    # The face's measures at the font's size.
-    private attr_reader measures: Measures
-
-    # What sets text in the face, in design units: the advance of each of
-    # its characters' glyphs, and the kerning after each.
-    private attr_reader compositor: Compositor
-
-    # The shapes of the face's characters.
-    private attr_reader letterforms: Letterforms
+    private def self.new: () -> bot
 
     # How long an em is: the size.
     def em: () -> Float
@@ -146,12 +116,31 @@ module Fount
     # again at each call.
     def outline: (String character) -> Outline
 
-    # +text+ set in the face, in design units.
-    private def run: (String text) -> Run
+    # The font on one line: its class, what its Face prints, and its size:
+    #
+    #   #<Fount::Font Helvetica Neue Bold, weight 700, at 24.0>
+    #
+    # A part that can't be read from a damaged or missing font file is left
+    # out, so printing never raises an error.
+    def inspect: () -> String
 
-    # How long a design unit is at the font's size.
-    private def scale: () -> Float
+    # The same line as #inspect.
+    def to_s: () -> String
 
-    private def printed: () -> Array[String]
+    # Prints #inspect for `pp` and `irb`, in place of what the object holds.
+    def pretty_print: (untyped printer) -> void
+
+    # The font's measures, by the names of #em, #ascent, #descent, #line_gap,
+    # #cap_height, and #x_height, so you can match them:
+    #
+    #   case font
+    #   in { ascent:, descent: } then ascent + descent
+    #   end
+    def to_h: () -> Hash[Symbol, untyped]
+            | [K, V] () { (Symbol, untyped) -> [K, V] } -> Hash[K, V]
+
+    # The values that #to_h gives for those of `keys` that it has, or all of
+    # them when `keys` is `nil`, as pattern matching asks for them.
+    def deconstruct_keys: (Array[Symbol]? keys) -> Hash[Symbol, untyped]
   end
 end

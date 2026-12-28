@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- When you type-check against Fount, you get the signatures of the classes you can use, and of no private class or module. Each of those classes declares what you can call on it, such as `inspect` and `to_h`. If your signatures name a private one, such as `Fount::Printed::_Printer`, take it out.
+
 ## [0.7.0] - 2026-12-28
 
 ### Changed

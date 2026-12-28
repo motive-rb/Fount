@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  class Library
+    include Printed
+
+    @directories: Array[String]
+
+    @generic_families: GenericFamilies
+
+    @files: Array[ListedFile]?
+
+    @faces: Hash[Listing, Face]
+
+    private def kept: (Listing listing) -> Face
+
+    private def listing: (FaceRequest request) -> Listing
+
+    private def listings: (String family) -> Array[Listing]
+
+    private def files: () -> Array[ListedFile]
+
+    private def printed: () -> Array[String]
+  end
+end

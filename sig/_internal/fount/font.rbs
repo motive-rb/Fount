@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  class Font
+    include Printed
+    include Readable
+
+    private def self.readable: () -> Array[Symbol]
+
+    # The font whose measures at its size are `measures`, whose widths
+    # `compositor` sets, and whose outlines and paths `letterforms` gives.
+    # Only Face#at makes one.
+    def initialize: (Measures measures, Compositor compositor, Letterforms letterforms) -> void
+
+    # The face's measures at the font's size.
+    private attr_reader measures: Measures
+
+    # What sets text in the face, in design units: the advance of each of
+    # its characters' glyphs, and the kerning after each.
+    private attr_reader compositor: Compositor
+
+    # The shapes of the face's characters.
+    private attr_reader letterforms: Letterforms
+
+    # +text+ set in the face, in design units.
+    private def run: (String text) -> Run
+
+    # How long a design unit is at the font's size.
+    private def scale: () -> Float
+
+    private def printed: () -> Array[String]
+  end
+end

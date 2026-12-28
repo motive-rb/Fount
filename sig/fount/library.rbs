@@ -5,20 +5,6 @@ module Fount
   # The faces of the font files in some directories, found by family,
   # width, weight, and style.
   class Library
-    # A library prints the folders it looks in, and printing it doesn't read
-    # their fonts:
-    #
-    #   #<Fount::Library "/System/Library/Fonts", "/Library/Fonts">
-    include Printed
-
-    @directories: Array[String]
-
-    @generic_families: GenericFamilies
-
-    @files: Array[ListedFile]?
-
-    @faces: Hash[Listing, Face]
-
     # The faces in +directories+, by default the standard font
     # directories of the system Ruby runs on.
     #
@@ -134,14 +120,17 @@ module Fount
     #   library.face(:monospace, style: :italic)
     def face: (String | Symbol family, ?width: Symbol, ?weight: Integer, ?style: Symbol) -> Face
 
-    private def kept: (Listing listing) -> Face
+    # The library on one line: its class, and the folders it looks in:
+    #
+    #   #<Fount::Library "/System/Library/Fonts", "/Library/Fonts">
+    #
+    # Printing a library doesn't read their fonts.
+    def inspect: () -> String
 
-    private def listing: (FaceRequest request) -> Listing
+    # The same line as #inspect.
+    def to_s: () -> String
 
-    private def listings: (String family) -> Array[Listing]
-
-    private def files: () -> Array[ListedFile]
-
-    private def printed: () -> Array[String]
+    # Prints #inspect for `pp` and `irb`, in place of what the object holds.
+    def pretty_print: (untyped printer) -> void
   end
 end

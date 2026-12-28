@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  class Face
+    include Printed
+    include Readable
+
+    private def self.readable: () -> Array[Symbol]
+
+    # The face whose tables are `tables`, and whose text `compositor`
+    # sets. Only its font file makes one.
+    def initialize: (Tables tables, Compositor compositor) -> void
+
+    # The face's tables, each read from the font file when first needed.
+    private attr_reader tables: Tables
+
+    # What sets text in the face, at any size. It keeps what it has read.
+    private attr_reader compositor: Compositor
+
+    private def letterforms: () -> Letterforms
+
+    private def identity: () -> Identity
+
+    private def names: () -> FaceNames
+
+    private def printed: () -> Array[String]
+  end
+end

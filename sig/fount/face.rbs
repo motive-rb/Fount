@@ -5,30 +5,7 @@ module Fount
   # One face of a typeface, such as Avenir Next Bold, as a font file
   # holds it.
   class Face < Data
-    # A face prints its family, its style, and its weight, and one from a
-    # variable font also the other settings it measures, by their tags:
-    #
-    #   #<Fount::Face Helvetica Neue Bold, weight 700>
-    include Printed
-
-    # to_h and pattern matching give what tells the face from another:
-    # +family+, +style+, +weight+, +width+, +italic+, as #italic? says, and
-    # +variations+.
-    include Readable
-
-    private def self.readable: () -> Array[Symbol]
-
-    # The face whose tables are +tables+, and whose text +compositor+
-    # sets.
-    private def self.new: (Tables tables, Compositor compositor) -> instance
-
-    def initialize: (Tables tables, Compositor compositor) -> void
-
-    # The face's tables, each read from the font file when first needed.
-    private attr_reader tables: Tables
-
-    # What sets text in the face, at any size. It keeps what it has read.
-    private attr_reader compositor: Compositor
+    private def self.new: () -> bot
 
     # The face at +size+, in any unit: the Font that measures it.
     #
@@ -154,12 +131,28 @@ module Fount
     #   library.face("Times New Roman").variations               # => {}
     def variations: () -> Hash[String, Float]
 
-    private def letterforms: () -> Letterforms
+    # The face on one line: its class, family, style, and weight, and for a
+    # face from a variable font, the other settings it measures, by their tags:
+    #
+    #   #<Fount::Face Helvetica Neue Bold, weight 700>
+    #
+    # A part that can't be read from a damaged or missing font file is left
+    # out, so printing never raises an error.
+    def inspect: () -> String
 
-    private def identity: () -> Identity
+    # The same line as #inspect.
+    def to_s: () -> String
 
-    private def names: () -> FaceNames
+    # Prints #inspect for `pp` and `irb`, in place of what the object holds.
+    def pretty_print: (untyped printer) -> void
 
-    private def printed: () -> Array[String]
+    # What tells the face from another, by name: `family`, `style`, `weight`,
+    # `width`, `italic`, as #italic? says, and `variations`.
+    def to_h: () -> Hash[Symbol, untyped]
+            | [K, V] () { (Symbol, untyped) -> [K, V] } -> Hash[K, V]
+
+    # The values that #to_h gives for those of `keys` that it has, or all of
+    # them when `keys` is `nil`, as pattern matching asks for them.
+    def deconstruct_keys: (Array[Symbol]? keys) -> Hash[Symbol, untyped]
   end
 end

@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Fount
+  class Metrics
+    include Printed
+    include Readable
+
+    private def self.readable: () -> Array[Symbol]
+
+    # The measures that the tables of `tables` give. Only a face makes one.
+    def initialize: (Tables tables) -> void
+
+    # The face's tables.
+    private attr_reader tables: Tables
+
+    private def header: () -> Header
+
+    private def lines: () -> HorizontalHeader
+
+    private def os2_table: () -> OS2Table?
+
+    private def printed: () -> Array[String]
+  end
+end

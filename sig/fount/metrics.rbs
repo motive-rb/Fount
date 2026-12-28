@@ -5,23 +5,7 @@ module Fount
   # A face's measures, in its design units, of which #units_per_em make
   # an em, as its tables give them. A Font gives them at a size.
   class Metrics < Data
-    # Metrics print their measures:
-    #
-    #   #<Fount::Metrics units_per_em 1000, ascender 800, ...>
-    include Printed
-
-    # to_h and pattern matching give the measures.
-    include Readable
-
-    private def self.readable: () -> Array[Symbol]
-
-    # The measures that the tables of +tables+ give.
-    private def self.new: (Tables tables) -> instance
-
-    def initialize: (Tables tables) -> void
-
-    # The face's tables.
-    private attr_reader tables: Tables
+    private def self.new: () -> bot
 
     # How many design units make an em.
     def units_per_em: () -> Integer
@@ -35,20 +19,35 @@ module Fount
     # The gap between one line's descent and the next line's ascent.
     def line_gap: () -> Integer
 
-    # How tall the face's capital letters stand, as LetterHeight gives it
-    # for H.
+    # How tall the face's capital letters stand: the cap height its OS/2 table
+    # gives, or the top of its H's outline when the table doesn't give one.
     def cap_height: () -> Integer
 
-    # How tall the face's lowercase letters without ascenders stand, as
-    # LetterHeight gives it for x.
+    # How tall the face's lowercase letters without ascenders stand: the
+    # x-height its OS/2 table gives, or the top of its x's outline when the
+    # table doesn't give one.
     def x_height: () -> Integer
 
-    private def header: () -> Header
+    # The measures on one line: their class, and each measure:
+    #
+    #   #<Fount::Metrics units_per_em 1000, ascender 800, ...>
+    #
+    # A measure that can't be read from a damaged font file is left out.
+    def inspect: () -> String
 
-    private def lines: () -> HorizontalHeader
+    # The same line as #inspect.
+    def to_s: () -> String
 
-    private def os2_table: () -> OS2Table?
+    # Prints #inspect for `pp` and `irb`, in place of what the object holds.
+    def pretty_print: (untyped printer) -> void
 
-    private def printed: () -> Array[String]
+    # The measures, by the names of #units_per_em, #ascender, #descender,
+    # #line_gap, #cap_height, and #x_height.
+    def to_h: () -> Hash[Symbol, untyped]
+            | [K, V] () { (Symbol, untyped) -> [K, V] } -> Hash[K, V]
+
+    # The values that #to_h gives for those of `keys` that it has, or all of
+    # them when `keys` is `nil`, as pattern matching asks for them.
+    def deconstruct_keys: (Array[Symbol]? keys) -> Hash[Symbol, untyped]
   end
 end
