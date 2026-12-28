@@ -20,14 +20,16 @@ module Fount
 
     def x_height = measures.x_height
 
-    def width(text) = compositor.run(text).width(measures.scale)
+    def width(text) = run(text).width(scale)
 
-    def letters(text) = compositor.run(text).letters(measures.scale)
+    def letters(text) = run(text).letters(scale)
 
-    def path(text) = letterforms.path(placed(text), measures.scale)
+    def path(text) = letterforms.path(run(text).placed(scale), scale)
 
-    def outline(character) = letterforms.outline(character, measures.scale)
+    def outline(character) = letterforms.outline(character, scale)
 
-    private def placed(text) = compositor.run(text).placed(measures.scale)
+    private def run(text) = compositor.run(text)
+
+    private def scale = measures.scale
   end
 end

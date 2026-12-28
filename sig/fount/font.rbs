@@ -131,7 +131,10 @@ module Fount
     # again at each call.
     def outline: (String character) -> Outline
 
-    # The glyphs of +text+, where a path draws them.
-    private def placed: (String text) -> Array[PlacedGlyph]
+    # +text+ set in the face, in design units.
+    private def run: (String text) -> Run
+
+    # How long a design unit is at the font's size.
+    private def scale: () -> Float
   end
 end
