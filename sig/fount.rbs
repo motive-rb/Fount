@@ -4,7 +4,44 @@
 # Type measured from the typeface itself: a face's ascent, descent, line
 # gap, cap height, and x-height at any size, the width of a string in it and
 # where each of its letters stands, and the outlines of a character and of a
-# string, read from its font file in pure Ruby. It never draws, never
-# rasterizes, and never shapes text.
+# string, read from its font file in pure Ruby. It doesn't draw, rasterize,
+# or shape text.
+#
+# ## What stays, and what can change
+#
+# A font's measures are those that its font file records, and the same
+# version of Fount gives the same measures of the same file everywhere.
+#
+# A minor release can bring measures nearer to where the platform sets the
+# type, so that a width, a Letter, or a Path differs from what an earlier
+# version gave. It can also let Library#face match more of what a font file
+# has, so that the same arguments give another Face. The changelog says when
+# that happens, and in which way.
+#
+# If you need a layout to stay the same to the last digit, keep to one
+# version of Fount, such as with `gem "fount", "1.0.0"` in your
+# Gemfile.
+#
+# ## Where Fount's measures differ from the platform's
+#
+# The platform is what draws your type, such as Core Text on a Mac. Fount's
+# measures differ from where it sets the type in these ways:
+#
+# - **Joined letters.** The platform joins some letters, such as "fi" drawn
+#   as one shape in many typefaces, and the letters of Arabic, whose shapes
+#   depend on their neighbors. Fount measures and draws each character apart.
+# - **Marks.** A face can say where to attach a mark, such as an accent, to
+#   its letter. Unless the face has a glyph for the whole letter, Fount sets
+#   the mark as a character of its own, and doesn't move it to there.
+# - **Right-to-left text.** A path's letters go from left to right in the
+#   order of the characters, so Hebrew or Arabic comes out reversed.
+# - **Variable fonts.** Fount measures and draws a variable font's default
+#   instance, though the font file has other weights and widths.
+# - **Kerning.** Fount follows the pair adjustments of the `kern` feature of
+#   a font's GPOS table, and the pairs of format 0 of its `kern` table. A face
+#   with other rules, such as macOS's Apple Chancery, can be wider or narrower
+#   than the platform sets it.
+# - **Missing characters.** The platform may draw a character the face lacks
+#   in another face. Fount measures and draws the face's missing glyph.
 module Fount
 end

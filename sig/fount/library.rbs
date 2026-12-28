@@ -82,7 +82,10 @@ module Fount
     # others one of weight 400, whatever weight you ask for. When you ask for a
     # weight or a width, look at the face's Face#variations: when it has any,
     # the face may not be what you asked for, and its settings say which
-    # weight and width it measures.
+    # weight and width it measures. A later minor release can match more of
+    # what a font file has: see {What stays, and what can
+    # change}[rdoc-ref:Fount]. For the other ways a face's measures differ,
+    # see {Where Fount's measures differ from the platform's}[rdoc-ref:Fount].
     #
     # +width+ is one of CSS's keywords for a font's width, and each stands
     # for a width class of a face's OS/2 table: :ultra_condensed (1),

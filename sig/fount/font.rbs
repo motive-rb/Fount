@@ -48,9 +48,11 @@ module Fount
     # Raises Malformed and SystemCallError as this class describes.
     def x_height: () -> Float
 
-    # How wide +text+ is: the sum of its characters' advances and the
-    # kerning between each pair of them. A character the face lacks is as
-    # wide as the face's missing glyph.
+    # How wide +text+ is: how far it moves the pen, by its characters'
+    # advances and the kerning between them. A character the face lacks is as
+    # wide as the face's missing glyph. The platform can set some text wider or
+    # narrower: see {Where Fount's measures differ from the
+    # platform's}[rdoc-ref:Fount].
     #
     # A character that Unicode says to ignore, its
     # Default_Ignorable_Code_Point, such as a soft hyphen, a zero-width
@@ -85,6 +87,9 @@ module Fount
     # them. Kerning counts as it does in #width, whichever letter of a pair
     # the font file records it for. An empty string has no letters. A
     # character the face lacks has the advance of the face's missing glyph.
+    # The platform can set some letters elsewhere: see {Where Fount's measures
+    # differ from the platform's}[rdoc-ref:Fount].
+    #
     # A character that Unicode says to ignore, which #width describes, has a
     # Letter of its own with an advance of 0, so you can count every
     # character.
@@ -101,21 +106,15 @@ module Fount
     # The outline of +text+, as one Path: each letter drawn where #letters
     # says it starts, shifted as the pair kerning of the font file's GPOS
     # table says. That kerning can shift where a letter is drawn, across or
-    # up, without moving the pen. A Mac draws the letters there too, for text
-    # that goes from left to right without letters it joins or marks it
-    # attaches.
+    # up, without moving the pen. The platform draws some text otherwise, such
+    # as text that goes from right to left, which comes out reversed here: see
+    # {Where Fount's measures differ from the platform's}[rdoc-ref:Fount].
     #
     # The path starts at 0 on the baseline of +text+, so a string's path is
     # the same wherever you draw it. A character with nothing to draw, such as
     # a space, adds no commands, and neither does a character that Unicode says
     # to ignore, which #width describes. A character the face lacks has the
     # outline of the face's missing glyph.
-    #
-    # The letters go from left to right in the order of the characters, so
-    # right-to-left text, such as Hebrew, comes out reversed. Fount doesn't
-    # join letters, such as "fi", or attach a combining mark to its letter:
-    # an accent stands over its letter where the face has a glyph for the
-    # whole letter, as #width describes.
     #
     # Raises Unsupported and Malformed as #outline does, for the glyph of any
     # character of +text+. An empty string has an empty path.
