@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Fount is on RubyGems.org: run `gem install fount`, or `bundle add fount` in a project with a `Gemfile`.
+
 ## [0.9.0] - 2026-12-28
 
 ### Changed
