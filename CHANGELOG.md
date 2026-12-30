@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-30
+
 ### Added
 
 - Fount is on RubyGems.org: run `gem install fount`, or `bundle add fount` in a project with a `Gemfile`.
@@ -204,7 +206,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fount::Face#metrics` gives a face's measures in its design units.
 - `Fount::Malformed` is raised for a file that can't be read as a font.
 
-[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Fount/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/motive-rb/Fount/releases/tag/v0.9.1
 [0.9.0]: https://github.com/motive-rb/Fount/releases/tag/v0.9.0
 [0.8.0]: https://github.com/motive-rb/Fount/releases/tag/v0.8.0
 [0.7.3]: https://github.com/motive-rb/Fount/releases/tag/v0.7.3
